@@ -106,7 +106,7 @@ function draw(){
   const L=V.filter(v=>cur==='Tutti'||v.c===cur);
   chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
   count.textContent=L.length+(L.length===1?' video':' video');
-  grid.innerHTML=L.map(v=>`<a class="v" href="https://www.youtube.com/shorts/${esc(v.id)}" target="_blank" rel="noopener"><span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/oardefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'"><span class="tag">${esc(v.c)}</span><span class="pl"></span></span><h3>${esc(v.t)}</h3></a>`).join('');
+  grid.innerHTML=L.map(v=>`<a class="v" href="https://www.youtube.com/shorts/${esc(v.id)}" target="_blank" rel="noopener"><span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/oardefault.jpg" onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'"><span class="tag">${esc(v.c)}</span><span class="pl"></span></span><h3>${esc(v.t)}</h3></a>`).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;history.replaceState(null,'',cur==='Tutti'?location.pathname:'#'+cur);draw()});
 draw();
