@@ -171,7 +171,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <a class="brand" href="#top"><b><svg width="16" height="16" style="vertical-align:-2px"><use href="#b"/></svg> TREND</b> LAMPO</a>
     <div class="links">
       <a href="#approfondimenti">Approfondimenti</a>
-      <a href="#ultimi">Ultimi Short</a>
+      <a href="/video.html">Video</a>
       <a href="#notizie">Di cosa parliamo</a>
       <a href="#metodo">Come lavoriamo</a>
       <a href="#contatti">Contatti</a>
@@ -252,7 +252,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
   <div class="in">
     <div class="lhead">
       <h2 class="disp">Ultimi Short</h2>
-      <a class="btn dark" href="https://www.tiktok.com/@trendlampo" target="_blank" rel="noopener"><svg><use href="#tt"/></svg>Tutti i video</a>
+      <a class="btn dark" href="/video.html">Tutti i video →</a>
     </div>
     <div class="vids" id="vids"></div>
   </div>
@@ -355,22 +355,22 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 
 <script>
 {
-  const V='https://www.tiktok.com/@trendlampo/video/';
+  const V='https://www.youtube.com/shorts/';
   const vids=[
-    ['7714760894684695830','Servizio','Tregua fiscale: fino al 31 dicembre niente avvisi bonari','2 dic, 18:32'],
-    ['7714756828713864470','Sport','Napoli, stop trasferte fino a fine campionato','2 dic, 18:16'],
-    ['7714748454811012374','Servizio','Bollo auto 2027: chi non paga, senza fare domanda','2 dic, 17:44'],
-    ['7714742310239489302','Servizio','I 21 ospedali migliori d’Italia: nessuno al Sud','2 dic, 17:20'],
-    ['7714713238457339158','Spettacolo','Geolier re di Spotify 2026','2 dic, 15:27'],
-    ['7714695551043800342','Servizio','Vacanze di Natale: le date regione per regione','2 dic, 14:18'],
-    ['7714664343161326870','Servizio','Moto tra le auto in coda: in Francia arriva il cartello SR54','2 dic, 12:17'],
-    ['7714648203576069398','Servizio','Euro digitale: la BCE ha deciso quando parte la prova','2 dic, 11:15'],
-    ['7714632911273725206','Servizio','Bollette del gas: l’inverno più caro di sempre','2 dic, 10:15'],
-    ['7714623051660365058','Servizio','Scioperi di dicembre: tutte le date','2 dic, 09:37']
+    ["CXikrQwj3c0","Servizio","Sigarette: aumenti fino a 50 centesimi. Ecco quali 🚬"],
+    ["LsuzokowAKk","Servizio","Tregua fiscale: a dicembre niente lettere dal Fisco ✉️"],
+    ["e_3RTdxspa8","Sport","Napoli, stop trasferte fino a fine campionato 🚫⚽"],
+    ["MxycVVBfAxg","Servizio","Bollo auto 2027: chi non paga (senza domanda) 🚗"],
+    ["Lhj-_8AX6uU","Servizio","I 21 ospedali migliori d'Italia: nessuno al Sud 🏥"],
+    ["RN_cFBeCquA","Spettacolo","Geolier re di Spotify 2026 👑"],
+    ["aHOqCJ3GkD8","Servizio","Vacanze di Natale: le date regione per regione 🎄"],
+    ["_QbdBIkBHac","Attualità","Warren Buffett: 160 miliardi e ai figli quasi niente 💸"],
+    ["tTPvZgtNN3k","Servizio","Moto tra le auto in coda: arriva il cartello SR54 🏍️"],
+    ["_QZbriW-a2s","Servizio","Euro digitale: la BCE fissa la data della prova 💶"]
   ];
   const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const cls={Servizio:'s',Sport:'sp',Spettacolo:'sh'};
-  document.getElementById('vids').innerHTML=vids.map(([id,t,h,w])=>`<a class="v ${cls[t]}" href="${V}${id}" target="_blank" rel="noopener"><span class="tag">${esc(t)}</span><span class="play" aria-hidden="true"></span><h3>${esc(h)}</h3><span class="when">${esc(w)} · TikTok</span></a>`).join('');
+  const cls={Servizio:'s',Sport:'sp',Spettacolo:'sh',Attualità:'s'};
+  document.getElementById('vids').innerHTML=vids.map(([id,t,h])=>`<a class="v ${cls[t]}" href="${V}${id}" target="_blank" rel="noopener"><span class="tag">${esc(t)}</span><span class="play" aria-hidden="true"></span><h3>${esc(h)}</h3><span class="when">Guarda su YouTube</span></a>`).join('');
   const yr=document.getElementById('yr');
   yr.textContent=String(new Date().getFullYear());
   const cp=document.getElementById('cp'),ok=document.getElementById('ok');

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutti i video | Trend Lampo</title>
+<meta name="description" content="Tutti gli Short di Trend Lampo: notizie di servizio, sport, spettacolo e attualità in meno di un minuto.">
+<link rel="canonical" href="https://trendlampo.it/video.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#FFD400;--k:#0b0b0b;--w:#fff;--g:#f3f1ea;--m:#4a4a46}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--w);color:var(--k);font:500 17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{background:var(--k);color:var(--w)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{text-decoration:none;font-weight:900;font-style:italic;font-size:20px}
+.brand b{background:var(--y);color:var(--k);padding:2px 8px;border-radius:4px}
+nav .back{margin-left:auto;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:6px}
+nav .back:hover{background:#222}
+header{background:var(--y);padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header .in,main{max-width:760px;margin:0 auto}
+.kick{display:inline-block;background:var(--k);color:var(--y);font-weight:900;font-size:14px;padding:3px 10px;border-radius:4px}
+h1{font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:1.05;font-size:clamp(34px,6vw,56px);margin:14px 0 12px;text-wrap:balance}
+.dek{font-size:19px;margin:0;max-width:44ch}
+.meta{margin-top:16px;font-size:14px;color:#3a3a36}
+main{padding:28px max(5vw,16px) 56px}
+h2{font-weight:900;font-style:italic;font-size:clamp(24px,3.4vw,30px);line-height:1.15;margin:40px 0 12px}
+p{margin:0 0 14px}
+.box{background:var(--g);border-radius:14px;padding:18px 20px;margin:18px 0}
+.box strong{font-weight:900}
+.podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.p{background:var(--k);color:var(--w);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.p .n{font-weight:900;font-style:italic;font-size:30px;color:var(--y);line-height:1}
+.p .s{font-weight:700;line-height:1.25}
+.p .c{font-size:14px;color:#cfcfc8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ddd8c8;vertical-align:top}
+th{font-weight:900}
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:8px}
+.yt{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:900;border:3px solid var(--k)}
+.btn.d{background:var(--k);color:var(--w)}
+.btn.l{background:var(--y);color:var(--k)}
+.src{font-size:15px;color:var(--m)}
+.src li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{background:var(--k);color:#cfcfc8;font-size:14px;padding:24px max(5vw,16px)}
+footer .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--y);text-decoration:none;font-weight:700}
+@media(max-width:600px){.podio{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+
+header .in,main{max-width:1240px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 24px}
+.chips button{font:inherit;font-weight:900;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--k);background:var(--w);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--k);color:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.v{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--k)}
+.v .th{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#1a1a1a;border:3px solid var(--k)}
+.v img{width:100%;height:100%;object-fit:cover;display:block}
+.v .tag{position:absolute;top:8px;left:8px;background:var(--y);color:var(--k);font-weight:900;font-size:12px;padding:2px 8px;border-radius:4px}
+.v .pl{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.65);display:grid;place-items:center}
+.v .pl::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.v h3{font-size:15px;line-height:1.3;margin:0;font-weight:700}
+.v:hover .th,.v:focus-visible .th{outline:3px solid var(--y);outline-offset:2px}
+.count{color:var(--m);font-size:15px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<nav aria-label="Menu">
+  <div class="in">
+    <a class="brand" href="/"><b>⚡ TREND</b> LAMPO</a>
+    <a class="back" href="/">← Torna alla home</a>
+  </div>
+</nav>
+<header>
+  <div class="in">
+    <span class="kick">Archivio</span>
+    <h1>Tutti i video di Trend Lampo</h1>
+    <p class="dek">Le notizie che servono, in meno di un minuto. Tocca un video per guardarlo su YouTube.</p>
+  </div>
+</header>
+<main>
+  <div class="chips" role="group" aria-label="Filtra per argomento" id="chips"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  <div class="in">
+    <span><strong style="color:#fff;font-style:italic">⚡ TREND LAMPO</strong> · Notizie lampo dall'Italia</span>
+    <a href="https://www.youtube.com/@trendlampo?sub_confirmation=1" target="_blank" rel="noopener">Iscriviti al canale</a>
+  </div>
+</footer>
+<script>
+{
+const V=[{"id": "CXikrQwj3c0", "c": "Servizio", "t": "Sigarette: aumenti fino a 50 centesimi. Ecco quali 🚬"}, {"id": "LsuzokowAKk", "c": "Servizio", "t": "Tregua fiscale: a dicembre niente lettere dal Fisco ✉️"}, {"id": "e_3RTdxspa8", "c": "Sport", "t": "Napoli, stop trasferte fino a fine campionato 🚫⚽"}, {"id": "MxycVVBfAxg", "c": "Servizio", "t": "Bollo auto 2027: chi non paga (senza domanda) 🚗"}, {"id": "Lhj-_8AX6uU", "c": "Servizio", "t": "I 21 ospedali migliori d'Italia: nessuno al Sud 🏥"}, {"id": "RN_cFBeCquA", "c": "Spettacolo", "t": "Geolier re di Spotify 2026 👑"}, {"id": "aHOqCJ3GkD8", "c": "Servizio", "t": "Vacanze di Natale: le date regione per regione 🎄"}, {"id": "_QbdBIkBHac", "c": "Attualità", "t": "Warren Buffett: 160 miliardi e ai figli quasi niente 💸"}, {"id": "tTPvZgtNN3k", "c": "Servizio", "t": "Moto tra le auto in coda: arriva il cartello SR54 🏍️"}, {"id": "_QZbriW-a2s", "c": "Servizio", "t": "Euro digitale: la BCE fissa la data della prova 💶"}, {"id": "oqyjpwp3_C4", "c": "Sport", "t": "Jorginho positivo all'antidoping: rischia 4 anni 😱"}, {"id": "t-RXQ8Qh73s", "c": "Servizio", "t": "Bollette del gas: l'inverno più caro di sempre 🔥"}, {"id": "ULvXpYVwONg", "c": "Servizio", "t": "Scioperi di dicembre: tutte le date da segnare 🚆"}, {"id": "xmXcp864-Eg", "c": "Servizio", "t": "3 ondate di gelo a dicembre: ecco le date ❄️"}, {"id": "sJff91DZ-JA", "c": "Sport", "t": "La Ducati vuole Raúl Fernández… ma il team dice NO! 🏍️"}, {"id": "NWfl71av138", "c": "Spettacolo", "t": "Il colore del 2027 è AQUA SPLASH 🌊"}, {"id": "aTHLWRZXWe8", "c": "Servizio", "t": "Pensioni +3,2% da gennaio: quanto prendi in più 💶"}, {"id": "oaNdo3zHWcA", "c": "Servizio", "t": "Benzina e diesel scendono ancora: quanto paghi oggi ⛽"}, {"id": "oNTg64tHWj4", "c": "Servizio", "t": "Luce: da oggi cambi fornitore in 24 ore ⚡"}, {"id": "i9H5CursnCc", "c": "Servizio", "t": "NASpI: soldi in più a dicembre senza domanda 💶"}, {"id": "YbgDwXeKZVo", "c": "Sport", "t": "UFFICIALE: Krösche è il nuovo CEO of Football del Milan ⚡"}, {"id": "EkCmdr3AKo0", "c": "Servizio", "t": "Carta Dedicata a te: 500€ a rischio se non la usi entro il 16/12 ⚠️"}, {"id": "PAp1MxrLGaU", "c": "Servizio", "t": "Pensioni dicembre: +154,94€ e tredicesima 💶"}, {"id": "EfLyjDBpwdw", "c": "Servizio", "t": "Multe più basse: le nuove cifre 💶"}, {"id": "4xNe03GojAM", "c": "Servizio", "t": "Tornano i carabinieri ausiliari: basta la licenza media 🚔"}, {"id": "3xRAdlY3XKY", "c": "Servizio", "t": "Nuovo Codice della strada: patente fino a 65 anni e multe in 45 giorni 🚗"}, {"id": "6Jft1kIpoPI", "c": "Servizio", "t": "Sciopero generale 4 dicembre: treni, aerei e orari garantiti 🚆✈️"}, {"id": "JjcwzxCgnW8", "c": "Servizio", "t": "Variante canadese PJ.2.1: cosa sappiamo davvero 🦠"}, {"id": "dhEO31HsEJQ", "c": "Attualità", "t": "Terremoto 7.4 in Alaska, scatta l'allerta tsunami 🌊"}, {"id": "7se9S9gska8", "c": "Attualità", "t": "Uno scorpione grande come un cane 🦂"}, {"id": "D6a8XkwTVVA", "c": "Sport", "t": "L'Italia vince la quarta Coppa Davis di fila! 🏆"}, {"id": "P0-2F7XfdWg", "c": "Sport", "t": "Musetti rimonta, Italia 1-0 in Coppa Davis! 🎾"}, {"id": "GvLcFBMKHKE", "c": "Sport", "t": "Il Napoli si ferma a Reggio Emilia: Sassuolo-Napoli 0-0 ⚡"}, {"id": "MqT4ajcGeHY", "c": "Sport", "t": "Márquez chiude con un 2° posto, vince Raúl Fernández a Valencia ⚡"}, {"id": "2cwWXZp0oQg", "c": "Sport", "t": "L'Udinese batte la Fiorentina: Lovric decide l'1-0 ⚡"}, {"id": "vKcSDS6VZC0", "c": "Spettacolo", "t": "Ornella Muti fuori da Ballando! 💃"}, {"id": "O0VcsNbVWSU", "c": "Sport", "t": "Lazio, 11 vittorie e zero sconfitte: Torino-Lazio 1-2 ⚡"}, {"id": "EwTj-XV18PA", "c": "Sport", "t": "Italia–Spagna, finale Coppa Davis: c'è Alcaraz! 🇮🇹🎾"}];
+const cats=['Tutti','Servizio','Sport','Spettacolo','Attualità'];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid'),chips=document.getElementById('chips'),count=document.getElementById('count');
+let cur='Tutti';
+try{const h=decodeURIComponent(location.hash.slice(1));if(cats.includes(h))cur=h}catch(e){}
+function draw(){
+  const L=V.filter(v=>cur==='Tutti'||v.c===cur);
+  chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+  count.textContent=L.length+(L.length===1?' video':' video');
+  grid.innerHTML=L.map(v=>`<a class="v" href="https://www.youtube.com/shorts/${esc(v.id)}" target="_blank" rel="noopener"><span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/oardefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'"><span class="tag">${esc(v.c)}</span><span class="pl"></span></span><h3>${esc(v.t)}</h3></a>`).join('');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;history.replaceState(null,'',cur==='Tutti'?location.pathname:'#'+cur);draw()});
+draw();
+}
+</script>
+<script data-goatcounter="https://trendlampo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
