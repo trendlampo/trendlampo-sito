@@ -1,0 +1,21 @@
+{
+  "name": "Trend Lampo",
+  "short_name": "Trend Lampo",
+  "description": "Le notizie che servono, in meno di un minuto: bollette, pensioni, bonus, scioperi, meteo, sport e spettacolo.",
+  "lang": "it",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0b",
+  "theme_color": "#FFD400",
+  "categories": ["news"],
+  "icons": [
+    {"src": "/icone/icona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icone/icona-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Tutti gli Short", "url": "/video.html", "icons": [{"src": "/icone/icona-192.png", "sizes": "192x192"}]}
+  ]
+}

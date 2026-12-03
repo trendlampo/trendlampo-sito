@@ -68,6 +68,14 @@ header .in,main{max-width:1240px}
 .v:hover .th,.v:focus-visible .th{outline:3px solid var(--y);outline-offset:2px}
 .count{color:var(--m);font-size:15px;margin:0 0 10px}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFD400">
+<link rel="icon" type="image/png" sizes="48x48" href="/icone/favicon-48.png">
+<link rel="apple-touch-icon" href="/icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trend Lampo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 <body>
 <nav aria-label="Menu">
@@ -112,6 +120,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 draw();
 }
 </script>
+<script src="/app.js" defer></script>
 <script data-goatcounter="https://trendlampo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
