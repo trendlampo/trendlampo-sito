@@ -71,6 +71,15 @@ nav .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max
 .ticker span{margin-right:42px}
 @keyframes run{to{transform:translateX(-100%)}}
 
+/* deep */
+.deep{background:var(--w)}
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.art{display:flex;flex-direction:column;gap:8px;background:var(--y);color:var(--k);border:3px solid var(--k);border-radius:14px;padding:20px;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.art:hover,.art:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--k);outline:none}
+.art .tag{align-self:flex-start;background:var(--k);color:var(--y);font-weight:900;font-size:13px;padding:2px 8px;border-radius:4px}
+.art p{margin:0;font-size:15px}
+.art .when{margin-top:auto;font-weight:900;font-size:14px}
+
 /* latest */
 .latest{background:var(--g)}
 .lhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
@@ -161,6 +170,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
   <div class="in">
     <a class="brand" href="#top"><b><svg width="16" height="16" style="vertical-align:-2px"><use href="#b"/></svg> TREND</b> LAMPO</a>
     <div class="links">
+      <a href="#approfondimenti">Approfondimenti</a>
       <a href="#ultimi">Ultimi Short</a>
       <a href="#notizie">Di cosa parliamo</a>
       <a href="#metodo">Come lavoriamo</a>
@@ -216,6 +226,21 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 <div class="ticker" aria-hidden="true"><div>
   <span>⚡ Pensioni</span><span>⚡ Bollette</span><span>⚡ Codice della strada</span><span>⚡ Scioperi</span><span>⚡ Bonus e scadenze</span><span>⚡ Prezzi</span><span>⚡ Salute</span><span>⚡ Meteo estremo</span><span>⚡ Sport</span><span>⚡ Spettacolo</span>
 </div></div>
+
+<section class="deep band" id="approfondimenti">
+  <div class="in">
+    <h2 class="disp">Approfondimenti</h2>
+    <p style="margin-top:14px">Le notizie dei nostri Short, spiegate con calma: cifre, date, a chi spetta, cosa fare e le fonti.</p>
+    <div class="arts">
+      <a class="art" href="/approfondimenti/eduscopio-2026-napoli.html">
+        <span class="tag">Scuola</span>
+        <h3>Eduscopio 2026: le scuole migliori di Napoli e provincia</h3>
+        <p>Sannazaro primo tra i classici in città, Convitto Vittorio Emanuele II tra gli scientifici. In provincia vince il Pitagora di Pozzuoli.</p>
+        <span class="when">3 dicembre 2026 · Leggi →</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <section class="latest band" id="ultimi">
   <div class="in">
