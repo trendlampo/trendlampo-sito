@@ -151,6 +151,33 @@ footer{background:var(--k);color:#cfcfc8;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer a{color:var(--y);text-decoration:none;font-weight:700}
 
+
+/* 3D (stile grafico 2.0) */
+.h3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .in{position:relative;z-index:1}
+.hero.is3d .bolt{display:none}
+.h3d-flash{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
+.h3d-flash.on{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.75}100%{opacity:0}}
+.hero h1 span{transform-origin:left center;animation:slam .55s cubic-bezier(.2,1.4,.4,1) both}
+.hero h1 span:nth-child(2){animation-delay:.18s}
+.hero h1 span:nth-child(3){animation-delay:.36s;color:var(--k)}
+.hero h1 span:nth-child(3) b{background:var(--k);color:var(--y);padding:0 .12em;border-radius:6px;font-weight:900}
+@keyframes slam{0%{opacity:0;transform:scale(2.2) rotate(-2deg)}55%{opacity:1;transform:scale(.96)}70%{transform:scale(1.02) translateX(-3px)}82%{transform:translateX(3px)}100%{transform:none}}
+.lead,.hero .btns{animation:rise .6s cubic-bezier(.2,1,.3,1) .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.stage{perspective:1000px}
+.phone{transform:rotateY(var(--ry,-14deg)) rotateX(var(--rx,6deg)) rotate(3deg);transform-style:preserve-3d;transition:transform .25s ease-out;animation:phonein 1s cubic-bezier(.2,1.3,.4,1) .35s backwards;box-shadow:18px 24px 40px rgba(0,0,0,.28),0 0 0 2px #000}
+@keyframes phonein{from{opacity:0;transform:translateY(120px) rotateY(-50deg) rotateX(20deg) rotate(3deg)}}
+.sub .w{display:inline-block;padding:0 2px;border-radius:4px;color:#cfcfcf;transition:background .12s,color .12s}
+.sub .w.done{color:#fff}.sub .w.done.k{color:var(--y)}
+.sub .w.now{background:var(--y);color:#000}.sub .w.now.k{background:#e0141e;color:#fff}
+.stamp{position:absolute;top:31%;right:6%;z-index:2;background:#e0141e;color:#fff;font-weight:900;font-style:italic;font-size:15px;padding:4px 10px;border:3px solid #fff;border-radius:6px;transform:rotate(-12deg) scale(0);opacity:0}
+.stamp.on{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(2.6)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+.art,.sc{transform-style:preserve-3d}
+@media(hover:hover){.art,.sc{transition:transform .15s,box-shadow .15s}}
+
 @media(max-width:900px){
 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .soc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -165,7 +192,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 .grid,.soc{grid-template-columns:minmax(0,1fr)}
 .sc{min-height:0}
 }
-@media(prefers-reduced-motion:reduce){.ticker div,.prog i{animation:none}.btn,.sc{transition:none}}
+@media(prefers-reduced-motion:reduce){.ticker div,.prog i,.hero h1 span,.lead,.hero .btns,.phone,.stamp.on{animation:none}.stamp.on{opacity:1;transform:rotate(-12deg)}.btn,.sc,.phone{transition:none}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFD400">
@@ -205,7 +232,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 <header class="hero band" id="top">
   <div class="in">
     <div class="hero-txt">
-      <h1 class="disp"><span>La notizia</span><span>che ti serve,</span><span>in un lampo.</span></h1>
+      <h1 class="disp"><span>La notizia</span><span>che ti serve,</span><span>in un <b>lampo</b>.</span></h1>
       <p class="lead">Short da 30-45 secondi su quello che sta succedendo in Italia adesso. Fatti verificati, cifre esatte, fonti in descrizione.</p>
       <div class="btns">
         <a class="btn dark" href="https://www.youtube.com/@trendlampo" target="_blank" rel="noopener"><svg><use href="#yt"/></svg>Guarda su YouTube</a>
@@ -237,7 +264,8 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
             </svg>
           </div>
           <div class="chip">COSA CAMBIA<br><em>DA DOMANI</em></div>
-          <div class="sub">Ecco a chi spetta e <span>cosa fare</span></div>
+          <div class="stamp" id="stamp">UFFICIALE</div>
+          <div class="sub" id="kara">Ecco a chi spetta e <span>cosa fare</span></div>
           <div class="src">Fonti in descrizione</div>
         </div>
       </div>
@@ -454,6 +482,49 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
       ok.textContent='Indirizzo selezionato: copialo con Ctrl+C.';
     }
   });
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="/hero3d.js"></script>
+<script>
+{
+  // telefono che si inclina con il mouse o il dito
+  const ph=document.querySelector('.phone'),st=document.querySelector('.stage');
+  const fine=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ph&&!fine){
+    addEventListener('pointermove',e=>{
+      const r=st.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+      ph.style.setProperty('--ry',(-14+x*26).toFixed(1)+'deg');ph.style.setProperty('--rx',(6-y*18).toFixed(1)+'deg');
+    },{passive:true});
+    // al tocco sul telefono e con lo scorrimento: piccola inclinazione
+    addEventListener('scroll',()=>{const y=Math.min(scrollY,400)/400;ph.style.setProperty('--rx',(6+y*14).toFixed(1)+'deg');},{passive:true});
+  }
+  // sottotitoli parola per parola, come negli Short
+  const k=document.getElementById('kara'),stamp=document.getElementById('stamp');
+  if(k){
+    const words=[['Ecco',0],['a',0],['chi',0],['spetta',1],['e',0],['cosa',0],['fare',1]];
+    k.innerHTML=words.map(([w,key])=>`<span class="w${key?' k':''}">${w}</span>`).join(' ');
+    const ws=[...k.querySelectorAll('.w')];
+    if(fine){ws.forEach(w=>w.classList.add('done'));stamp.classList.add('on');}
+    else{
+      let i=0;
+      const tick=()=>{
+        ws.forEach((w,j)=>{w.classList.toggle('now',j===i);w.classList.toggle('done',j<i);});
+        if(i===3){stamp.classList.remove('on');void stamp.offsetWidth;stamp.classList.add('on');}
+        i++; if(i>ws.length+3){i=0;stamp.classList.remove('on');}
+        setTimeout(tick,i===0?600:380);
+      };
+      setTimeout(tick,1400);
+    }
+  }
+  // card degli approfondimenti e dei social: inclinazione 3D al passaggio del mouse
+  if(!fine&&matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.art,.sc').forEach(c=>{
+      c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translate(-3px,-3px)`;c.style.boxShadow=`${6-x*6}px ${6-y*6}px 0 #0b0b0b`;});
+      c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.boxShadow='';});
+    });
+  }
 }
 </script>
 <script src="/app.js" defer></script>
