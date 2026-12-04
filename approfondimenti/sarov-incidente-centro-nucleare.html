@@ -65,6 +65,27 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 .lu:hover,.lu:focus-visible{background:#222;outline:3px solid var(--y);outline-offset:2px}
 .lu.tel{background:var(--y);color:var(--k)}.lu.tel b{color:var(--k)}.lu.tel span{color:#3a3a36}
 @media(max-width:600px){.ul{grid-template-columns:minmax(0,1fr)}}
+/* apertura 3D (stile grafico 2.0) */
+.z3d{position:relative;height:210px;margin:0 0 16px;border-radius:18px;overflow:hidden}
+.z3d canvas{position:absolute;inset:0;width:100%;height:100%}
+.z3d.night{background:radial-gradient(120% 90% at 50% 15%,#2a3a56,#07090d)}
+.z3d.off{display:none}
+.z3d-stamp{position:absolute;right:12px;bottom:14px;z-index:2;background:#e0141e;color:#fff;font-weight:900;font-style:italic;font-size:17px;padding:5px 12px;border:3px solid #fff;border-radius:6px;transform:rotate(-10deg) scale(0);opacity:0;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.z3d-stamp.on{animation:z3s .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes z3s{0%{opacity:0;transform:rotate(-10deg) scale(2.6)}100%{opacity:1;transform:rotate(-10deg) scale(1)}}
+.z3d-flash{position:absolute;inset:0;z-index:1;background:#fff;opacity:0;pointer-events:none}
+.z3d-flash.on{animation:z3f .45s ease-out}
+@keyframes z3f{0%{opacity:.7}100%{opacity:0}}
+header:has(.z3d) h1{transform-origin:left center;animation:z3h .55s cubic-bezier(.2,1.4,.4,1) .15s both}
+@keyframes z3h{0%{opacity:0;transform:scale(1.8) rotate(-2deg)}60%{opacity:1;transform:scale(.97)}80%{transform:translateX(3px)}100%{transform:none}}
+@media(min-width:1000px){
+.z3d-stamp{top:18px;bottom:auto}
+header:has(.z3d) .in{max-width:1140px;display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:44px;align-items:center}
+header:has(.z3d) .in>*:not(.z3d){grid-column:1}
+header:has(.z3d) .in>.kick{justify-self:start}
+.z3d{grid-column:2;grid-row:1/span 6;height:380px;margin:0}
+}
+@media(prefers-reduced-motion:reduce){header:has(.z3d) h1,.z3d-stamp.on,.z3d-flash.on{animation:none}.z3d-stamp.on{opacity:1;transform:rotate(-10deg)}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFD400">
@@ -85,6 +106,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 
 <header>
   <div class="in">
+    <div class="z3d" aria-hidden="true" data-tema="globo" data-timbro="COSA SAPPIAMO"></div>
     <span class="kick">Mondo · Informazione</span>
     <h1>Incidente nel centro nucleare russo di Sarov: cosa sappiamo</h1>
     <p class="dek">Un incendio in un reparto non nucleare del principale centro russo per le armi atomiche. Le autorità russe parlano di cinque vittime e assicurano che le radiazioni sono nella norma.</p>
@@ -152,5 +174,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 </footer>
 <script src="/app.js" defer></script>
 <script data-goatcounter="https://trendlampo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="/art3d.js"></script>
 </body>
 </html>
