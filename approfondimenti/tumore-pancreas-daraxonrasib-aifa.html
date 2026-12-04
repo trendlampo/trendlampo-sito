@@ -55,6 +55,16 @@ footer{background:var(--k);color:#cfcfc8;font-size:14px;padding:24px max(5vw,16p
 footer .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--y);text-decoration:none;font-weight:700}
 @media(max-width:600px){.podio{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+.utili{border:3px solid var(--k);border-radius:14px;padding:16px 18px 18px;margin:22px 0;background:#fffbe0}
+.utili h2{margin:0 0 4px;font-size:24px}
+.utili p{font-size:15px;color:var(--m);margin:0 0 10px}
+.ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lu{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:12px 14px;border-radius:10px;background:var(--k);color:var(--w);text-decoration:none;border:2px solid var(--k)}
+.lu b{font-weight:900;font-style:italic;color:var(--y);font-size:17px;line-height:1.25}
+.lu span{font-size:14px;color:#dcdcd4;line-height:1.35}
+.lu:hover,.lu:focus-visible{background:#222;outline:3px solid var(--y);outline-offset:2px}
+.lu.tel{background:var(--y);color:var(--k)}.lu.tel b{color:var(--k)}.lu.tel span{color:#3a3a36}
+@media(max-width:600px){.ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFD400">
@@ -84,6 +94,15 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 
 <main>
   <div class="box"><strong>Importante.</strong> Questo articolo spiega una notizia: non è un consiglio medico. Ogni decisione sulle cure va presa con il proprio oncologo.</div>
+
+  <section class="utili" aria-labelledby="link-utili">
+    <h2 id="link-utili">🔗 Link utili</h2>
+    <p>Vai direttamente dove ti serve: si aprono i siti ufficiali.</p>
+    <div class="ul">
+      <a class="lu" href="https://www.aifa.gov.it/-/daraxonrasib-il-percorso-per-l-accesso-precoce-ai-sensi-della-legge-648/1996" target="_blank" rel="noopener"><b>AIFA: il percorso del daraxonrasib ↗</b><span>La pagina ufficiale dell'Agenzia Italiana del Farmaco sulla legge 648/1996</span></a>
+      <a class="lu" href="https://www.aifa.gov.it/documents/20142/3346516/Comunicato_AIFA_n.43-2026.pdf" target="_blank" rel="noopener"><b>AIFA: comunicato n. 43/2026 ↗</b><span>Il comunicato del 26 novembre 2026 (PDF)</span></a>
+    </div>
+  </section>
 
   <h2>Cosa ha deciso l'Aifa</h2>
   <p>Il 3 dicembre 2026 l'Agenzia italiana del farmaco (Aifa), dopo una riunione straordinaria della sua Commissione scientifica ed economica, ha inserito il <strong>daraxonrasib</strong> nell'elenco dei medicinali erogabili ai sensi della <strong>legge 648/1996</strong>, il percorso di accesso anticipato ai farmaci innovativi.</p>

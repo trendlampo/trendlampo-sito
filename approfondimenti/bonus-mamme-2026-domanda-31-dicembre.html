@@ -55,6 +55,16 @@ footer{background:var(--k);color:#cfcfc8;font-size:14px;padding:24px max(5vw,16p
 footer .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--y);text-decoration:none;font-weight:700}
 @media(max-width:600px){.podio{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+.utili{border:3px solid var(--k);border-radius:14px;padding:16px 18px 18px;margin:22px 0;background:#fffbe0}
+.utili h2{margin:0 0 4px;font-size:24px}
+.utili p{font-size:15px;color:var(--m);margin:0 0 10px}
+.ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lu{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:12px 14px;border-radius:10px;background:var(--k);color:var(--w);text-decoration:none;border:2px solid var(--k)}
+.lu b{font-weight:900;font-style:italic;color:var(--y);font-size:17px;line-height:1.25}
+.lu span{font-size:14px;color:#dcdcd4;line-height:1.35}
+.lu:hover,.lu:focus-visible{background:#222;outline:3px solid var(--y);outline-offset:2px}
+.lu.tel{background:var(--y);color:var(--k)}.lu.tel b{color:var(--k)}.lu.tel span{color:#3a3a36}
+@media(max-width:600px){.ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFD400">
@@ -84,6 +94,17 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 
 <main>
   <div class="box"><strong>In breve.</strong> 60 euro per ogni mese (o frazione di mese) di lavoro nel 2026, fino a 12 mesi: massimo 720 euro, pagati in un'unica soluzione. Spetta alle lavoratrici dipendenti o autonome con almeno 2 figli e reddito da lavoro fino a 40.000 euro. La domanda va fatta all'INPS <strong>entro il 31 dicembre 2026</strong>.</div>
+
+  <section class="utili" aria-labelledby="link-utili">
+    <h2 id="link-utili">🔗 Link utili</h2>
+    <p>Vai direttamente dove ti serve: si aprono i siti ufficiali.</p>
+    <div class="ul">
+      <a class="lu" href="https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.nuovo-bonus-mamme-2026.html" target="_blank" rel="noopener"><b>Fai la domanda all'INPS ↗</b><span>Scheda ufficiale "Nuovo Bonus mamme 2026" con il servizio online</span></a>
+      <a class="lu" href="https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.stato-di-una-pratica-o-di-una-domanda.html" target="_blank" rel="noopener"><b>Controlla la tua domanda ↗</b><span>INPS: stato di una pratica o di una domanda</span></a>
+      <a class="lu tel" href="tel:803164"><b>Chiama l'INPS da fisso: 803 164 📞</b><span>Gratuito. Lun-ven 8-20, sabato 8-14</span></a>
+      <a class="lu tel" href="tel:+3906164164"><b>Chiama l'INPS da cellulare: 06 164 164 📞</b><span>A pagamento secondo il tuo operatore</span></a>
+    </div>
+  </section>
 
   <div class="podio">
     <div class="p"><span class="n">60 €</span><span class="s">per ogni mese di lavoro</span><span class="c">anche per una frazione di mese</span></div>

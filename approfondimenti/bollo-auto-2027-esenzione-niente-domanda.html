@@ -55,6 +55,16 @@ footer{background:var(--k);color:#cfcfc8;font-size:14px;padding:24px max(5vw,16p
 footer .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--y);text-decoration:none;font-weight:700}
 @media(max-width:600px){.podio{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+.utili{border:3px solid var(--k);border-radius:14px;padding:16px 18px 18px;margin:22px 0;background:#fffbe0}
+.utili h2{margin:0 0 4px;font-size:24px}
+.utili p{font-size:15px;color:var(--m);margin:0 0 10px}
+.ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lu{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:12px 14px;border-radius:10px;background:var(--k);color:var(--w);text-decoration:none;border:2px solid var(--k)}
+.lu b{font-weight:900;font-style:italic;color:var(--y);font-size:17px;line-height:1.25}
+.lu span{font-size:14px;color:#dcdcd4;line-height:1.35}
+.lu:hover,.lu:focus-visible{background:#222;outline:3px solid var(--y);outline-offset:2px}
+.lu.tel{background:var(--y);color:var(--k)}.lu.tel b{color:var(--k)}.lu.tel span{color:#3a3a36}
+@media(max-width:600px){.ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFD400">
@@ -84,6 +94,17 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 
 <main>
   <div class="box"><strong>In breve.</strong> Nel 2027 niente bollo per le auto fino a <strong>80 kW</strong> (circa 109 CV) a benzina o gasolio, anche ibride o a doppia alimentazione, intestate a persone fisiche e regolarmente assicurate. <strong>Una sola per persona.</strong> La legge non prevede né un modulo né una scadenza per fare domanda. Il bollo con scadenza <strong>entro il 31 dicembre 2026</strong> va pagato lo stesso.</div>
+
+  <section class="utili" aria-labelledby="link-utili">
+    <h2 id="link-utili">🔗 Link utili</h2>
+    <p>Vai direttamente dove ti serve: si aprono i siti ufficiali.</p>
+    <div class="ul">
+      <a class="lu" href="https://aci.gov.it/servizio/calcola-online-il-bollo-ed-il-superbollo/" target="_blank" rel="noopener"><b>Calcola il tuo bollo ↗</b><span>ACI: inserisci la targa e vedi quanto paghi</span></a>
+      <a class="lu" href="https://aci.gov.it/servizio/bollonet-paga-il-bollo/" target="_blank" rel="noopener"><b>Paga il bollo online ↗</b><span>ACI Bollonet, per il bollo che scade nel 2026</span></a>
+      <a class="lu" href="https://aci.gov.it/approfondimento/guida-al-bollo-auto/" target="_blank" rel="noopener"><b>Guida al bollo Regione per Regione ↗</b><span>ACI: scadenze, esenzioni e uffici della tua Regione</span></a>
+      <a class="lu" href="https://aci.gov.it/approfondimento/guida-al-bollo-auto/regioni-e-province-autonome-convenzionate/regione-campania/" target="_blank" rel="noopener"><b>Bollo in Campania ↗</b><span>ACI: regole e agevolazioni della Regione Campania</span></a>
+    </div>
+  </section>
 
   <div class="podio">
     <div class="p"><span class="n">80 kW</span><span class="s">potenza massima</span><span class="c">circa 109 cavalli</span></div>

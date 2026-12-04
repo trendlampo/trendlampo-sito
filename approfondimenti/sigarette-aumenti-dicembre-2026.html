@@ -55,6 +55,16 @@ footer{background:var(--k);color:#cfcfc8;font-size:14px;padding:24px max(5vw,16p
 footer .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--y);text-decoration:none;font-weight:700}
 @media(max-width:600px){.podio{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+.utili{border:3px solid var(--k);border-radius:14px;padding:16px 18px 18px;margin:22px 0;background:#fffbe0}
+.utili h2{margin:0 0 4px;font-size:24px}
+.utili p{font-size:15px;color:var(--m);margin:0 0 10px}
+.ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lu{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:12px 14px;border-radius:10px;background:var(--k);color:var(--w);text-decoration:none;border:2px solid var(--k)}
+.lu b{font-weight:900;font-style:italic;color:var(--y);font-size:17px;line-height:1.25}
+.lu span{font-size:14px;color:#dcdcd4;line-height:1.35}
+.lu:hover,.lu:focus-visible{background:#222;outline:3px solid var(--y);outline-offset:2px}
+.lu.tel{background:var(--y);color:var(--k)}.lu.tel b{color:var(--k)}.lu.tel span{color:#3a3a36}
+@media(max-width:600px){.ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFD400">
@@ -84,6 +94,15 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 
 <main>
   <div class="box"><strong>In breve.</strong> Non è un aumento generale: i prezzi cambiano solo per i prodotti per cui produttori e importatori hanno chiesto una modifica tra il 1° e il 15 novembre 2026. Il rincaro più forte è di 50 centesimi a confezione, sul tabacco riscaldato Nuso.</div>
+
+  <section class="utili" aria-labelledby="link-utili">
+    <h2 id="link-utili">🔗 Link utili</h2>
+    <p>Vai direttamente dove ti serve: si aprono i siti ufficiali.</p>
+    <div class="ul">
+      <a class="lu tel" href="tel:800554088"><b>Telefono Verde contro il Fumo: 800 554 088 📞</b><span>Istituto Superiore di Sanità. Gratuito e anonimo, lun-ven 10-16</span></a>
+      <a class="lu" href="https://smettodifumare.iss.it/" target="_blank" rel="noopener"><b>Smetto di fumare (ISS) ↗</b><span>Trova il Centro Antifumo più vicino a te</span></a>
+    </div>
+  </section>
 
   <h2>Cosa è cambiato e da quando</h2>
   <p>L'Agenzia delle Dogane e dei Monopoli (ADM) ha aggiornato i prezzi di vendita al pubblico con la <strong>determinazione n. 720400 del 24 novembre 2026</strong>. Il nuovo listino è <strong>in vigore dal 26 novembre 2026</strong>.</p>
