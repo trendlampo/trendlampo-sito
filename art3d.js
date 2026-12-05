@@ -308,6 +308,33 @@ const TEMI = {
         g.rotation.y = -0.45 + Math.sin(s * 0.5) * 0.2; g.rotation.x = 0.18;
       }
     };
+  },
+
+  // CASA: una casetta arriva con un rimbalzo, accanto si costruisce una pila di pratiche (condono, edilizia, affitti, mutui)
+  casa() {
+    const g = new THREE.Group(), house = new THREE.Group(); g.add(house);
+    const walls = new THREE.Mesh(new RoundedBoxGeometry(2.6, 1.8, 2.0, 3, 0.08), new THREE.MeshPhysicalMaterial({ color: 0xf4efe4, roughness: 0.6, clearcoat: 0.3 }));
+    walls.position.y = 0.9; house.add(walls);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.1, 1.2, 4), new THREE.MeshPhysicalMaterial({ color: 0xc0502a, roughness: 0.5, clearcoat: 0.4 }));
+    roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.78); roof.position.y = 2.4; house.add(roof);
+    const winM = new THREE.MeshStandardMaterial({ color: 0xfff1c0, emissive: 0xffc860, emissiveIntensity: 1.4 });
+    [-0.7, 0.7].forEach(x => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.05), winM); w.position.set(x, 1.1, 1.01); house.add(w); });
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.95, 0.05), M.black()); door.position.set(0, 0.48, 1.01); house.add(door);
+    const folders = [];
+    for (let i = 0; i < 7; i++) {
+      const f = new THREE.Mesh(new RoundedBoxGeometry(1.1, 0.2, 0.8, 2, 0.03), new THREE.MeshPhysicalMaterial({ color: i % 2 ? 0xd9a441 : 0xf3e6c4, roughness: 0.7 }));
+      f.userData.y = 0.1 + i * 0.22; f.userData.r = (Math.random() - 0.5) * 0.4; g.add(f); folders.push(f);
+    }
+    return {
+      group: g, radius: 2.6,
+      update(s) {
+        const a = clamp01((s - 0.1) / 0.8);
+        house.position.set(-0.6, -1.3 + (1 - easeBack(a)) * 8, 0); house.visible = a > 0;
+        folders.forEach((f, i) => { const t = clamp01((s - 0.7 - i * 0.12) / 0.4);
+          f.position.set(2.1, -1.3 + f.userData.y + (1 - easeBack(t)) * 6, 0.6); f.rotation.y = f.userData.r; f.visible = t > 0; });
+        g.rotation.y = -0.5 + Math.sin(s * 0.5) * 0.2; g.rotation.x = 0.15;
+      }
+    };
   }
 };
 
