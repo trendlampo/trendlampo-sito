@@ -310,6 +310,36 @@ const TEMI = {
     };
   },
 
+  // LENTE: fascicolo che cade sul tavolo e una lente d'ingrandimento che ci scorre sopra (cronaca, inchieste)
+  lente() {
+    const g = new THREE.Group(), docs = new THREE.Group(); g.add(docs); g.userData.night = true;
+    const cover = new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.12, 2.2, 2, 0.03), new THREE.MeshPhysicalMaterial({ color: 0xd9a441, roughness: 0.7 }));
+    docs.add(cover);
+    const label = canvasTex(512, 160, (c, w, h) => { c.fillStyle = '#f7f3ea'; c.fillRect(0, 0, w, h); c.fillStyle = '#c8141e'; c.font = '900 italic 92px Montserrat, Arial Black, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('FASCICOLO', w / 2, h / 2 + 4); });
+    for (let i = 0; i < 4; i++) {
+      const sh = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.03, 2.0), new THREE.MeshPhysicalMaterial({ color: 0xf7f3ea, roughness: 0.8 }));
+      sh.position.set((i - 1.5) * 0.04, 0.09 + i * 0.035, (i - 1.5) * 0.03); sh.rotation.y = (i - 1.5) * 0.03; docs.add(sh);
+    }
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.62), new THREE.MeshStandardMaterial({ map: label, roughness: 0.8 }));
+    lab.rotation.x = -Math.PI / 2; lab.position.set(0, 0.24, -0.45); docs.add(lab);
+    const lens = new THREE.Group(); g.add(lens);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.09, 24, 64), M.black()); lens.add(ring);
+    const glass = new THREE.Mesh(new THREE.CircleGeometry(0.72, 48), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, roughness: 0.02, thickness: 0.3, ior: 1.5, transparent: true, opacity: 0.35 })); lens.add(glass);
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 1.4, 20), M.black()); handle.rotation.z = Math.PI / 4; handle.position.set(0.98, -0.98, 0); lens.add(handle);
+    const tip = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.03, 12, 64), M.gold()); tip.position.z = 0.06; lens.add(tip);
+    return {
+      group: g, radius: 2.4, night: true,
+      update(s) {
+        const a = clamp01((s - 0.05) / 0.7);
+        docs.position.set(0, -0.8 + (1 - easeBack(a)) * 7, 0); docs.rotation.set(0.75, -0.35, 0); docs.visible = a > 0;
+        const b = clamp01((s - 0.6) / 0.8);
+        lens.visible = b > 0;
+        lens.position.set(-2.6 + 2.4 * easeOut(b) + Math.sin(s * 0.9) * 0.35, 0.1 + Math.cos(s * 0.7) * 0.15, 1.3);
+        lens.rotation.set(-0.35, 0.2, Math.sin(s * 0.8) * 0.12);
+        g.rotation.y = Math.sin(s * 0.4) * 0.15;
+      }
+    };
+  },
   // CASA: una casetta arriva con un rimbalzo, accanto si costruisce una pila di pratiche (condono, edilizia, affitti, mutui)
   casa() {
     const g = new THREE.Group(), house = new THREE.Group(); g.add(house);
