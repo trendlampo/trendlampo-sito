@@ -71,6 +71,14 @@
  ],
  "articoli": [
   {
+   "file": "incidente-frosinone-mare-sonnino-ferrari-alfa-romeo.html",
+   "sezione": "societa",
+   "sotto": "Cronaca",
+   "titolo": "Frontale sulla Frosinone-Mare: muore un 35enne",
+   "testo": "Ferrari 348 contro Alfa Romeo Spider sulla SS699 a Sonnino. Morto Alessandro Colasanti, grave il passeggero. Cause da chiarire.",
+   "data": "2026-12-06"
+  },
+  {
    "file": "antonelli-gp-abu-dhabi-2026-orari-tv8-griglia.html",
    "sezione": "sport",
    "sotto": "Formula 1",
@@ -208,6 +216,11 @@
   }
  ],
  "video": [
+  {
+   "id": "vzOY3Pnhr-8",
+   "sezione": "societa",
+   "titolo": "Frontale sulla Frosinone-Mare: muore un 35enne ⚠️"
+  },
   {
    "id": "CyptL8I90v0",
    "sezione": "economia",

@@ -96,6 +96,33 @@ const TEMI = {
     };
   },
 
+  // CARTELLO: segnale stradale di pericolo (triangolo rosso con !) che arriva di notte, con luci blu lampeggianti sullo sfondo
+  cartello() {
+    const g = new THREE.Group(), sign = new THREE.Group(); g.add(sign);
+    const tri = (r, d, mat, z) => {
+      const s = new THREE.Shape(); for (let k = 0; k < 3; k++) { const a = Math.PI / 2 + k * 2 * Math.PI / 3; k ? s.lineTo(Math.cos(a) * r, Math.sin(a) * r) : s.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+      const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.06, bevelSegments: 3 }), mat); m.position.z = z; return m;
+    };
+    sign.add(tri(1.9, 0.08, new THREE.MeshPhysicalMaterial({ color: 0xe0141e, roughness: 0.35, clearcoat: 1 }), 0));
+    sign.add(tri(1.32, 0.04, M.white(), 0.1));
+    const bar = new THREE.Mesh(new RoundedBoxGeometry(0.22, 0.95, 0.06, 2, 0.08), M.black()); bar.position.set(0, 0.15, 0.17); sign.add(bar);
+    const dot = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 24), M.black()); dot.rotation.x = Math.PI / 2; dot.position.set(0, -0.55, 0.17); sign.add(dot);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.2, 16), M.chrome()); pole.position.set(0, -2.4, -0.08); sign.add(pole);
+    const blueM = new THREE.MeshStandardMaterial({ color: 0x2060ff, emissive: 0x2a6bff, emissiveIntensity: 3 });
+    const blues = [[-3.2, -1.8, -6], [3.4, -1.6, -7], [-2.4, -2.2, -9]].map(p => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), blueM.clone()); b.position.set(...p); g.add(b); return b; });
+    return {
+      group: g, radius: 2.8, night: true,
+      update(s) {
+        const a = clamp01((s - 0.1) / 1.0);
+        sign.position.z = -(1 - easeOut(a)) * 30; sign.position.y = 0.6;
+        const d = Math.max(0, s - 1.0);
+        sign.rotation.z = Math.sin(d * 4) * 0.08 * Math.exp(-d * 1.2);
+        sign.rotation.y = -0.25 + Math.sin(s * 0.5) * 0.25;
+        blues.forEach((b, i) => { b.material.emissiveIntensity = ((Math.floor(s * 4) + i) % 2) ? 0.3 : 3.5; });
+      }
+    };
+  },
+
   // MONETA: una moneta grande arriva girando, sotto una pila di monete si costruisce una alla volta
   moneta(opt) {
     const g = new THREE.Group(), sym = opt.simbolo || '€';
