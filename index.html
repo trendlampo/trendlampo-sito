@@ -94,6 +94,20 @@ nav .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max
 .art p{margin:0;font-size:15px}
 .art .when{margin-top:auto;font-weight:900;font-size:14px}
 
+/* sezioni (generato) */
+.sez{margin-top:44px}
+.sez-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;border-bottom:4px solid var(--k);padding-bottom:8px}
+.sez-h h3{font-size:clamp(28px,3.4vw,36px);margin:0}.sez-h h3 a{text-decoration:none}
+.sez-all{margin-left:auto;font-weight:900;text-decoration:none}
+.sez-c{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.sez-c a{text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border:2px solid var(--k);border-radius:999px}
+.sez-c a:hover{background:var(--y)}
+.sez .arts{margin-top:14px}
+.sez-v{display:grid;gap:8px;margin-top:14px}
+.sez-v a{display:block;background:var(--k);color:var(--w);text-decoration:none;font-weight:700;border-radius:10px;padding:12px 14px}
+.links a[aria-current=page]{background:var(--y);color:var(--k)}
+/* fine sezioni */
+
 /* latest */
 .latest{background:var(--g)}
 .lhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
@@ -219,11 +233,13 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
   <div class="in">
     <a class="brand" href="#top"><b><svg width="16" height="16" style="vertical-align:-2px"><use href="#b"/></svg> TREND</b> LAMPO</a>
     <div class="links">
-      <a href="#approfondimenti">Approfondimenti</a>
+      <a href="/economia/">Economia</a>
+      <a href="/societa/">Società</a>
+      <a href="/salute/">Salute</a>
+      <a href="/auto-e-strade/">Auto e Strade</a>
+      <a href="/mondo/">Mondo</a>
+      <a href="/sport/">Sport</a>
       <a href="/video.html">Video</a>
-      <a href="#notizie">Di cosa parliamo</a>
-      <a href="#metodo">Come lavoriamo</a>
-      <a href="#contatti">Contatti</a>
       <a class="cta" href="https://www.youtube.com/@trendlampo?sub_confirmation=1" target="_blank" rel="noopener">Iscriviti</a>
     </div>
   </div>
@@ -277,108 +293,58 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
   <span>⚡ Pensioni</span><span>⚡ Bollette</span><span>⚡ Codice della strada</span><span>⚡ Scioperi</span><span>⚡ Bonus e scadenze</span><span>⚡ Prezzi</span><span>⚡ Salute</span><span>⚡ Meteo estremo</span><span>⚡ Sport</span><span>⚡ Spettacolo</span>
 </div></div>
 
+<!-- SEZIONI:INIZIO (generato da strumenti/genera_sezioni.py, non modificare a mano) -->
 <section class="deep band" id="approfondimenti">
   <div class="in">
-    <h2 class="disp">Approfondimenti</h2>
-    <p style="margin-top:14px">Le notizie dei nostri Short, spiegate con calma: cifre, date, a chi spetta, cosa fare e le fonti.</p>
+    <h2 class="disp">Le notizie per sezione</h2>
+    <p style="margin-top:14px">Gli approfondimenti dei nostri Short, divisi per argomento: cifre, date, a chi spetta, cosa fare e le fonti.</p>
+  <div class="sez" id="economia">
+    <div class="sez-h"><h3 class="disp"><a href="/economia/">Economia</a></h3><a class="sez-all" href="/economia/">Tutto su Economia →</a></div>
+    <div class="sez-c"><a href="/economia/#Pensioni">Pensioni</a><a href="/economia/#Bonus">Bonus</a><a href="/economia/#Casa e tasse">Casa e tasse</a><a href="/economia/#Prezzi e bollette">Prezzi e bollette</a><a href="/economia/#Lavoro">Lavoro</a><a href="/economia/#Soldi e cripto">Soldi e cripto</a><a href="/economia/#Truffe">Truffe</a></div>
     <div class="arts">
-      <a class="art" href="/approfondimenti/kiyosaki-vende-tutte-le-criptovalute-allarme-ia.html">
-        <span class="tag">Soldi</span>
-        <h3>Kiyosaki vende tutte le criptovalute: "Sono fuori al 100%"</h3>
-        <p>L'autore di "Padre ricco, padre povero" esce dalle cripto per paura degli attacchi con l'IA. Bitcoin a circa 44.000 dollari. Le critiche e come evitare le truffe.</p>
+      <a class="art" href="/approfondimenti/kiyosaki-vende-tutte-le-criptovalute-allarme-ia.html" data-sub="Soldi e cripto">
+        <span class="tag">Soldi e cripto</span>
+        <h3>Kiyosaki vende tutte le criptovalute: &quot;Sono fuori al 100%&quot;</h3>
+        <p>L&#x27;autore di &quot;Padre ricco, padre povero&quot; esce dalle cripto per paura degli attacchi con l&#x27;IA. Bitcoin a circa 44.000 dollari. Le critiche e come evitare le truffe.</p>
         <span class="when">6 dicembre 2026 · Leggi →</span>
       </a>
-      <a class="art" href="/approfondimenti/antonelli-gp-abu-dhabi-2026-orari-tv8-griglia.html">
-        <span class="tag">Sport</span>
-        <h3>Antonelli, ultima gara da campione: orari e dove vedere il GP di Abu Dhabi</h3>
-        <p>Via alle 14:00, diretta Sky e NOW, gratis su TV8 alle 17:00. Kimi parte 2° a 0,117 da Hadjar. Griglia e festa a Imola.</p>
-        <span class="when">6 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/garlasco-garofano-indagato-false-informazioni-pm.html">
-        <span class="tag">Cronaca</span>
-        <h3>Garlasco, indagato anche il generale Garofano</h3>
-        <p>L'ex comandante del RIS di Parma iscritto per false informazioni ai pm, dopo il tenente colonnello Marino. Lui: "Nessun avviso". Cosa sappiamo e cosa no.</p>
-        <span class="when">5 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/truffa-prenotazioni-ristorante-200-euro.html">
-        <span class="tag">Truffe</span>
-        <h3>"Versa 200 euro o perdi il tavolo": la truffa delle prenotazioni al ristorante</h3>
-        <p>Messaggi falsi con i dati veri della prenotazione dopo l'attacco alla piattaforma Superb: 300 ristoranti coinvolti. Come riconoscerli e cosa fare.</p>
-        <span class="when">5 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/imu-saldo-16-dicembre-2026-calcolatrice.html">
-        <span class="tag">Calcolatrice</span>
-        <h3>Saldo IMU entro il 16 dicembre: chi paga, chi no e quanto</h3>
-        <p>Prima casa esente (tranne A/1, A/8, A/9), sotto 12 euro non si paga, –25% a canone concordato. Con la calcolatrice per sapere quanto ti resta da pagare.</p>
-        <span class="when">5 dicembre 2026 · Calcola →</span>
-      </a>
-      <a class="art" href="/approfondimenti/condono-edilizio-2027-silenzio-assenso.html">
-        <span class="tag">Casa</span>
-        <h3>Condono edilizio 2027: cosa prevede l'accordo e cosa cambia</h3>
+      <a class="art" href="/approfondimenti/condono-edilizio-2027-silenzio-assenso.html" data-sub="Casa e tasse">
+        <span class="tag">Casa e tasse</span>
+        <h3>Condono edilizio 2027: cosa prevede l&#x27;accordo e cosa cambia</h3>
         <p>Vecchie domande del 1985, 1994 e 2003: Comuni entro il 31 dicembre 2028, poi silenzio-assenso. Costo medio 2.022 euro. Non è ancora legge.</p>
         <span class="when">5 dicembre 2026 · Leggi →</span>
       </a>
-      <a class="art" href="/approfondimenti/gratta-e-vinci-probabilita-miliardario.html">
-        <span class="tag">Servizio</span>
+      <a class="art" href="/approfondimenti/gratta-e-vinci-probabilita-miliardario.html" data-sub="Soldi e cripto">
+        <span class="tag">Soldi e cripto</span>
         <h3>Gratta e Vinci: la matematica che nessuno ti dice</h3>
         <p>A Fondi 500.000 euro con il Miliardario da 5 euro. Ma il premio esce 1 volta su 6 milioni e su 100 euro giocati ne tornano 73: i numeri ufficiali ADM.</p>
         <span class="when">5 dicembre 2026 · Leggi →</span>
       </a>
-      <a class="art" href="/approfondimenti/atreju-2026-programma-giorno-per-giorno.html">
+      <a class="art" href="/approfondimenti/imu-saldo-16-dicembre-2026-calcolatrice.html" data-sub="Casa e tasse">
+        <span class="tag">Casa e tasse</span>
+        <h3>Saldo IMU entro il 16 dicembre: chi paga, chi no e quanto</h3>
+        <p>Prima casa esente (tranne A/1, A/8, A/9), sotto 12 euro non si paga, –25% a canone concordato. Con la calcolatrice per sapere quanto ti resta da pagare.</p>
+        <span class="when">5 dicembre 2026 · Leggi →</span>
+      </a>
+    </div>
+  </div>
+  <div class="sez" id="societa">
+    <div class="sez-h"><h3 class="disp"><a href="/societa/">Società</a></h3><a class="sez-all" href="/societa/">Tutto su Società →</a></div>
+    <div class="sez-c"><a href="/societa/#Cronaca">Cronaca</a><a href="/societa/#Scuola">Scuola</a><a href="/societa/#Politica">Politica</a><a href="/societa/#Scioperi e trasporti">Scioperi e trasporti</a><a href="/societa/#Meteo">Meteo</a><a href="/societa/#Spettacolo">Spettacolo</a></div>
+    <div class="arts">
+      <a class="art" href="/approfondimenti/garlasco-garofano-indagato-false-informazioni-pm.html" data-sub="Cronaca">
+        <span class="tag">Cronaca</span>
+        <h3>Garlasco, indagato anche il generale Garofano</h3>
+        <p>L&#x27;ex comandante del RIS di Parma iscritto per false informazioni ai pm, dopo il tenente colonnello Marino. Lui: &quot;Nessun avviso&quot;. Cosa sappiamo e cosa no.</p>
+        <span class="when">5 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/atreju-2026-programma-giorno-per-giorno.html" data-sub="Politica">
         <span class="tag">Politica</span>
         <h3>Atreju 2026: il programma giorno per giorno, chi parla e di cosa</h3>
         <p>Al Circo Massimo dal 4 al 13 dicembre, ingresso gratuito. Meloni sabato 5 alle 18; tra gli ospiti anche Conte, Renzi, Calenda e Magi. Tutti gli orari.</p>
         <span class="when">4 dicembre 2026 · Leggi →</span>
       </a>
-      <a class="art" href="/approfondimenti/musetti-australian-open-2027-testa-di-serie.html">
-        <span class="tag">Sport</span>
-        <h3>Sinner salta l'Australian Open 2027 e ora rischia anche Musetti</h3>
-        <p>Musetti è n. 27 con 1.785 punti e a gennaio difende i 165 della finale di Hong Kong. Se scende oltre il n. 33 non sarà testa di serie a Melbourne.</p>
-        <span class="when">4 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/bitcoin-allarme-nsa-crittografia-truffe.html">
-        <span class="tag">Soldi</span>
-        <h3>Bitcoin al minimo da 2 anni dopo l'allarme su IA e crittografia: c'è pericolo?</h3>
-        <p>L'NSA avverte su IA e computer quantistici, Bitcoin a -12% in 24 ore. Nessun attacco reso pubblico, Binance: fondi al sicuro. Occhio ai finti wallet anti-quantistici.</p>
-        <span class="when">4 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/sarov-incidente-centro-nucleare.html">
-        <span class="tag">Mondo</span>
-        <h3>Incidente nel centro nucleare russo di Sarov: cosa sappiamo</h3>
-        <p>Incendio in un reparto non nucleare, 5 vittime secondo le autorità russe. Radiazioni nella norma secondo Mosca. Sarov è a oltre 2.500 km dall'Italia.</p>
-        <span class="when">4 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/ape-sociale-2027-requisiti.html">
-        <span class="tag">Pensioni</span>
-        <h3>Ape sociale 2027: pensione anticipata a 63 anni e mezzo, cosa cambia</h3>
-        <p>Fino a 1.500 euro al mese per disoccupati, caregiver, invalidi e lavori gravosi. La novità per chi lavora dal 1996 non è ancora legge. Verifica se ti spetta.</p>
-        <span class="when">4 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/bollo-auto-2027-esenzione-niente-domanda.html">
-        <span class="tag">Auto</span>
-        <h3>Bollo auto 2027: per l'esenzione non serve nessuna domanda</h3>
-        <p>Auto fino a 80 kW a benzina o diesel, anche ibride, una per persona. Ma il bollo che scade entro il 31 dicembre 2026 va pagato.</p>
-        <span class="when">4 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/bonus-mamme-2026-domanda-31-dicembre.html">
-        <span class="tag">Bonus</span>
-        <h3>Bonus mamme 2026: fino a 720 euro, domanda entro il 31 dicembre</h3>
-        <p>60 euro per ogni mese di lavoro alle lavoratrici con almeno 2 figli e reddito fino a 40.000 euro. Non è automatico: va chiesto all'INPS.</p>
-        <span class="when">3 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/tumore-pancreas-daraxonrasib-aifa.html">
-        <span class="tag">Salute</span>
-        <h3>Tumore al pancreas: via libera Aifa al daraxonrasib, gratis in tutta Italia</h3>
-        <p>Per chi ha un tumore al pancreas metastatico già trattato con chemioterapia. Sopravvivenza mediana da 6,6 a 13,2 mesi nello studio.</p>
-        <span class="when">3 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/sigarette-aumenti-dicembre-2026.html">
-        <span class="tag">Prezzi</span>
-        <h3>Sigarette e tabacco: aumenti fino a 50 centesimi, ecco quali</h3>
-        <p>Nuovo listino dei Monopoli dal 26 novembre: Nuso +50 centesimi, Yesmoke e Chiaravalle da +10 a +30. Le altre marche non cambiano.</p>
-        <span class="when">3 dicembre 2026 · Leggi →</span>
-      </a>
-      <a class="art" href="/approfondimenti/eduscopio-2026-napoli.html">
+      <a class="art" href="/approfondimenti/eduscopio-2026-napoli.html" data-sub="Scuola">
         <span class="tag">Scuola</span>
         <h3>Eduscopio 2026: le scuole migliori di Napoli e provincia</h3>
         <p>Sannazaro primo tra i classici in città, Convitto Vittorio Emanuele II tra gli scientifici. In provincia vince il Pitagora di Pozzuoli.</p>
@@ -386,13 +352,69 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
       </a>
     </div>
   </div>
+  <div class="sez" id="salute">
+    <div class="sez-h"><h3 class="disp"><a href="/salute/">Salute</a></h3><a class="sez-all" href="/salute/">Tutto su Salute →</a></div>
+    <div class="sez-c"><a href="/salute/#Farmaci">Farmaci</a><a href="/salute/#Ospedali">Ospedali</a><a href="/salute/#Prevenzione">Prevenzione</a></div>
+    <div class="arts">
+      <a class="art" href="/approfondimenti/tumore-pancreas-daraxonrasib-aifa.html" data-sub="Farmaci">
+        <span class="tag">Farmaci</span>
+        <h3>Tumore al pancreas: via libera dell&#x27;Aifa al daraxonrasib, gratis in tutta Italia</h3>
+        <p>Per chi ha un tumore al pancreas metastatico già trattato con chemioterapia. Sopravvivenza mediana da 6,6 a 13,2 mesi nello studio.</p>
+        <span class="when">3 dicembre 2026 · Leggi →</span>
+      </a>
+    </div>
+  </div>
+  <div class="sez" id="auto-e-strade">
+    <div class="sez-h"><h3 class="disp"><a href="/auto-e-strade/">Auto e Strade</a></h3><a class="sez-all" href="/auto-e-strade/">Tutto su Auto e Strade →</a></div>
+    <div class="sez-c"><a href="/auto-e-strade/#Codice della strada">Codice della strada</a><a href="/auto-e-strade/#Bollo">Bollo</a><a href="/auto-e-strade/#Multe">Multe</a><a href="/auto-e-strade/#Carburanti">Carburanti</a></div>
+    <div class="arts">
+      <a class="art" href="/approfondimenti/bollo-auto-2027-esenzione-niente-domanda.html" data-sub="Bollo">
+        <span class="tag">Bollo</span>
+        <h3>Bollo auto 2027: per l&#x27;esenzione non serve nessuna domanda</h3>
+        <p>Auto fino a 80 kW a benzina o diesel, anche ibride, una per persona. Ma il bollo che scade entro il 31 dicembre 2026 va pagato.</p>
+        <span class="when">4 dicembre 2026 · Leggi →</span>
+      </a>
+    </div>
+  </div>
+  <div class="sez" id="mondo">
+    <div class="sez-h"><h3 class="disp"><a href="/mondo/">Mondo</a></h3><a class="sez-all" href="/mondo/">Tutto su Mondo →</a></div>
+    <div class="sez-c"><a href="/mondo/#Esteri">Esteri</a><a href="/mondo/#Emergenze">Emergenze</a></div>
+    <div class="arts">
+      <a class="art" href="/approfondimenti/sarov-incidente-centro-nucleare.html" data-sub="Esteri">
+        <span class="tag">Esteri</span>
+        <h3>Incidente nel centro nucleare russo di Sarov: cosa sappiamo</h3>
+        <p>Incendio in un reparto non nucleare, 5 vittime secondo le autorità russe. Radiazioni nella norma secondo Mosca. Sarov è a oltre 2.500 km dall&#x27;Italia.</p>
+        <span class="when">4 dicembre 2026 · Leggi →</span>
+      </a>
+    </div>
+  </div>
+  <div class="sez" id="sport">
+    <div class="sez-h"><h3 class="disp"><a href="/sport/">Sport</a></h3><a class="sez-all" href="/sport/">Tutto su Sport →</a></div>
+    <div class="sez-c"><a href="/sport/#Formula 1">Formula 1</a><a href="/sport/#Tennis">Tennis</a><a href="/sport/#Moto">Moto</a><a href="/sport/#Calcio">Calcio</a></div>
+    <div class="arts">
+      <a class="art" href="/approfondimenti/antonelli-gp-abu-dhabi-2026-orari-tv8-griglia.html" data-sub="Formula 1">
+        <span class="tag">Formula 1</span>
+        <h3>Antonelli, ultima gara da campione: orari e dove vedere il GP di Abu Dhabi</h3>
+        <p>Via alle 14:00, diretta Sky e NOW, gratis su TV8 alle 17:00. Kimi parte 2° a 0,117 da Hadjar. Griglia e festa a Imola.</p>
+        <span class="when">6 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/musetti-australian-open-2027-testa-di-serie.html" data-sub="Tennis">
+        <span class="tag">Tennis</span>
+        <h3>Sinner salta l&#x27;Australian Open 2027 e ora rischia anche Musetti</h3>
+        <p>Musetti è n. 27 con 1.785 punti e a gennaio difende i 165 della finale di Hong Kong. Se scende oltre il n. 33 non sarà testa di serie a Melbourne.</p>
+        <span class="when">4 dicembre 2026 · Leggi →</span>
+      </a>
+    </div>
+  </div>
+  </div>
 </section>
+<!-- SEZIONI:FINE -->
 
 <section class="latest band" id="ultimi">
   <div class="in">
     <div class="lhead">
       <h2 class="disp">Ultimi Short</h2>
-      <a class="btn dark" href="/video.html">Tutti i video →</a>
+      <a class="btn dark" href="/video.html">Tutti i video, per sezione →</a>
     </div>
     <div class="vids" id="vids"></div>
   </div>
@@ -497,34 +519,34 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
 {
   const V='https://www.youtube.com/shorts/';
   const vids=[
-    ["7Ui4OKK7WTc","Servizio","Kiyosaki vende TUTTE le cripto: \"Sono fuori al 100%\" 💰"],
-    ["Rw3S6Q4jpsU","Sport","Antonelli, ultima gara da campione: orari e dove vederla 🏎️"],
-    ["zemNc94KOd0","Attualità","Garlasco, indagato anche il generale Garofano"],
-    ["KfwpP6buWhs","Servizio","\"Versa 200€ o perdi il tavolo\": la truffa dei ristoranti ⚠️"],
-    ["AOxfA864dw0","Servizio","Saldo IMU entro il 16 dicembre: chi paga e chi no 🏠"],
-    ["2d8Fycq9NJE","Servizio","Condono edilizio: c'è l'accordo, ma NON è ancora legge 🏠"],
-    ["BaYjsrKm7zQ","Servizio","Vince 500.000€ al Gratta e Vinci e sviene: le vere probabilità 🎟️"],
-    ["R3CF9rXNrCc","Sport","Sinner out, ora rischia anche Musetti 🎾"],
-    ["v1E_Y83wOi4","Servizio","Bitcoin a picco: allarme IA sulla crittografia ⚠️"],
-    ["jx_yVmUcXdY","Attualità","Incidente nucleare in Russia: c'è pericolo per noi? ☢️"],
-    ["RBeWhLmv-bM","Servizio","Ape sociale 2027: pensione a 63 anni e mezzo 👴"],
-    ["LF-kJiVAFgc","Servizio","Bollo auto 2027: NON devi fare domanda 🚗"],
-    ["MFAuSS3ENAY","Servizio","Bonus mamme: fino a 720 euro, domanda entro il 31 dicembre 💶"],
-    ["26jQJxgxAJI","Servizio","Ponte dell'Immacolata: sole, ma che freddo! ❄️"],
-    ["m1WA4xGcie4","Servizio","Tumore al pancreas: nuovo farmaco gratis in tutta Italia 💊"],
-    ["CXikrQwj3c0","Servizio","Sigarette: aumenti fino a 50 centesimi. Ecco quali 🚬"],
-    ["LsuzokowAKk","Servizio","Tregua fiscale: a dicembre niente lettere dal Fisco ✉️"],
-    ["e_3RTdxspa8","Sport","Napoli, stop trasferte fino a fine campionato 🚫⚽"],
-    ["MxycVVBfAxg","Servizio","Bollo auto 2027: chi non paga (senza domanda) 🚗"],
-    ["Lhj-_8AX6uU","Servizio","I 21 ospedali migliori d'Italia: nessuno al Sud 🏥"],
-    ["RN_cFBeCquA","Spettacolo","Geolier re di Spotify 2026 👑"],
-    ["aHOqCJ3GkD8","Servizio","Vacanze di Natale: le date regione per regione 🎄"],
-    ["_QbdBIkBHac","Attualità","Warren Buffett: 160 miliardi e ai figli quasi niente 💸"],
-    ["tTPvZgtNN3k","Servizio","Moto tra le auto in coda: arriva il cartello SR54 🏍️"],
-    ["_QZbriW-a2s","Servizio","Euro digitale: la BCE fissa la data della prova 💶"]
+    ["7Ui4OKK7WTc", "Economia", "Kiyosaki vende TUTTE le cripto: \"Sono fuori al 100%\" 💰"],
+    ["Rw3S6Q4jpsU", "Sport", "Antonelli, ultima gara da campione: orari e dove vederla 🏎️"],
+    ["zemNc94KOd0", "Società", "Garlasco, indagato anche il generale Garofano"],
+    ["KfwpP6buWhs", "Economia", "\"Versa 200€ o perdi il tavolo\": la truffa dei ristoranti ⚠️"],
+    ["AOxfA864dw0", "Economia", "Saldo IMU entro il 16 dicembre: chi paga e chi no 🏠"],
+    ["2d8Fycq9NJE", "Economia", "Condono edilizio: c'è l'accordo, ma NON è ancora legge 🏠"],
+    ["BaYjsrKm7zQ", "Economia", "Vince 500.000€ al Gratta e Vinci e sviene: le vere probabilità 🎟️"],
+    ["R3CF9rXNrCc", "Sport", "Sinner out, ora rischia anche Musetti 🎾"],
+    ["v1E_Y83wOi4", "Economia", "Bitcoin a picco: allarme IA sulla crittografia ⚠️"],
+    ["jx_yVmUcXdY", "Mondo", "Incidente nucleare in Russia: c'è pericolo per noi? ☢️"],
+    ["RBeWhLmv-bM", "Economia", "Ape sociale 2027: pensione a 63 anni e mezzo 👴"],
+    ["LF-kJiVAFgc", "Auto e Strade", "Bollo auto 2027: NON devi fare domanda 🚗"],
+    ["MFAuSS3ENAY", "Economia", "Bonus mamme: fino a 720 euro, domanda entro il 31 dicembre 💶"],
+    ["26jQJxgxAJI", "Società", "Ponte dell'Immacolata: sole, ma che freddo! ❄️"],
+    ["m1WA4xGcie4", "Salute", "Tumore al pancreas: nuovo farmaco gratis in tutta Italia 💊"],
+    ["CXikrQwj3c0", "Economia", "Sigarette: aumenti fino a 50 centesimi. Ecco quali 🚬"],
+    ["LsuzokowAKk", "Economia", "Tregua fiscale: a dicembre niente lettere dal Fisco ✉️"],
+    ["e_3RTdxspa8", "Sport", "Napoli, stop trasferte fino a fine campionato 🚫⚽"],
+    ["MxycVVBfAxg", "Auto e Strade", "Bollo auto 2027: chi non paga (senza domanda) 🚗"],
+    ["Lhj-_8AX6uU", "Salute", "I 21 ospedali migliori d'Italia: nessuno al Sud 🏥"],
+    ["RN_cFBeCquA", "Società", "Geolier re di Spotify 2026 👑"],
+    ["aHOqCJ3GkD8", "Società", "Vacanze di Natale: le date regione per regione 🎄"],
+    ["_QbdBIkBHac", "Economia", "Warren Buffett: 160 miliardi e ai figli quasi niente 💸"],
+    ["tTPvZgtNN3k", "Auto e Strade", "Moto tra le auto in coda: arriva il cartello SR54 🏍️"],
+    ["_QZbriW-a2s", "Economia", "Euro digitale: la BCE fissa la data della prova 💶"]
   ];
   const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const cls={Servizio:'s',Sport:'sp',Spettacolo:'sh',Attualità:'s'};
+  const cls={'Economia':'s','Società':'s','Salute':'s','Auto e Strade':'s','Mondo':'s','Sport':'sp'};
   document.getElementById('vids').innerHTML=vids.map(([id,t,h])=>`<a class="v ${cls[t]}" href="${V}${id}" target="_blank" rel="noopener"><span class="tag">${esc(t)}</span><span class="play" aria-hidden="true"></span><h3>${esc(h)}</h3><span class="when">Guarda su YouTube</span></a>`).join('');
   const yr=document.getElementById('yr');
   yr.textContent=String(new Date().getFullYear());

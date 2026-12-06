@@ -1,0 +1,477 @@
+{
+ "sezioni": [
+  {
+   "id": "economia",
+   "nome": "Economia",
+   "desc": "Pensioni, bonus, tasse, bollette e soldi: le notizie che toccano il tuo portafoglio, con le cifre e cosa fare.",
+   "sotto": [
+    "Pensioni",
+    "Bonus",
+    "Casa e tasse",
+    "Prezzi e bollette",
+    "Lavoro",
+    "Soldi e cripto",
+    "Truffe"
+   ]
+  },
+  {
+   "id": "societa",
+   "nome": "Società",
+   "desc": "Cronaca, scuola, politica, scioperi e meteo: quello che succede in Italia e cosa cambia per te.",
+   "sotto": [
+    "Cronaca",
+    "Scuola",
+    "Politica",
+    "Scioperi e trasporti",
+    "Meteo",
+    "Spettacolo"
+   ]
+  },
+  {
+   "id": "salute",
+   "nome": "Salute",
+   "desc": "Farmaci, ospedali, virus e prevenzione: solo notizie verificate su fonti ufficiali.",
+   "sotto": [
+    "Farmaci",
+    "Ospedali",
+    "Prevenzione"
+   ]
+  },
+  {
+   "id": "auto-e-strade",
+   "nome": "Auto e Strade",
+   "desc": "Codice della strada, bollo, multe e carburanti: cosa devi sapere prima di metterti al volante.",
+   "sotto": [
+    "Codice della strada",
+    "Bollo",
+    "Multe",
+    "Carburanti"
+   ]
+  },
+  {
+   "id": "mondo",
+   "nome": "Mondo",
+   "desc": "Le notizie dall'estero che arrivano anche da noi: cosa è successo e se c'è pericolo.",
+   "sotto": [
+    "Esteri",
+    "Emergenze"
+   ]
+  },
+  {
+   "id": "sport",
+   "nome": "Sport",
+   "desc": "Formula 1, tennis, moto e il calcio quando riguarda tutti: risultati, orari e dove vederli.",
+   "sotto": [
+    "Formula 1",
+    "Tennis",
+    "Moto",
+    "Calcio"
+   ]
+  }
+ ],
+ "articoli": [
+  {
+   "file": "antonelli-gp-abu-dhabi-2026-orari-tv8-griglia.html",
+   "sezione": "sport",
+   "sotto": "Formula 1",
+   "titolo": "Antonelli, ultima gara da campione: orari e dove vedere il GP di Abu Dhabi",
+   "testo": "Via alle 14:00, diretta Sky e NOW, gratis su TV8 alle 17:00. Kimi parte 2° a 0,117 da Hadjar. Griglia e festa a Imola.",
+   "data": "2026-12-06"
+  },
+  {
+   "file": "kiyosaki-vende-tutte-le-criptovalute-allarme-ia.html",
+   "sezione": "economia",
+   "sotto": "Soldi e cripto",
+   "titolo": "Kiyosaki vende tutte le criptovalute: \"Sono fuori al 100%\"",
+   "testo": "L'autore di \"Padre ricco, padre povero\" esce dalle cripto per paura degli attacchi con l'IA. Bitcoin a circa 44.000 dollari. Le critiche e come evitare le truffe.",
+   "data": "2026-12-06"
+  },
+  {
+   "file": "condono-edilizio-2027-silenzio-assenso.html",
+   "sezione": "economia",
+   "sotto": "Casa e tasse",
+   "titolo": "Condono edilizio 2027: cosa prevede l'accordo e cosa cambia",
+   "testo": "Vecchie domande del 1985, 1994 e 2003: Comuni entro il 31 dicembre 2028, poi silenzio-assenso. Costo medio 2.022 euro. Non è ancora legge.",
+   "data": "2026-12-05"
+  },
+  {
+   "file": "garlasco-garofano-indagato-false-informazioni-pm.html",
+   "sezione": "societa",
+   "sotto": "Cronaca",
+   "titolo": "Garlasco, indagato anche il generale Garofano",
+   "testo": "L'ex comandante del RIS di Parma iscritto per false informazioni ai pm, dopo il tenente colonnello Marino. Lui: \"Nessun avviso\". Cosa sappiamo e cosa no.",
+   "data": "2026-12-05"
+  },
+  {
+   "file": "gratta-e-vinci-probabilita-miliardario.html",
+   "sezione": "economia",
+   "sotto": "Soldi e cripto",
+   "titolo": "Gratta e Vinci: la matematica che nessuno ti dice",
+   "testo": "A Fondi 500.000 euro con il Miliardario da 5 euro. Ma il premio esce 1 volta su 6 milioni e su 100 euro giocati ne tornano 73: i numeri ufficiali ADM.",
+   "data": "2026-12-05"
+  },
+  {
+   "file": "imu-saldo-16-dicembre-2026-calcolatrice.html",
+   "sezione": "economia",
+   "sotto": "Casa e tasse",
+   "titolo": "Saldo IMU entro il 16 dicembre: chi paga, chi no e quanto",
+   "testo": "Prima casa esente (tranne A/1, A/8, A/9), sotto 12 euro non si paga, –25% a canone concordato. Con la calcolatrice per sapere quanto ti resta da pagare.",
+   "data": "2026-12-05"
+  },
+  {
+   "file": "truffa-prenotazioni-ristorante-200-euro.html",
+   "sezione": "economia",
+   "sotto": "Truffe",
+   "titolo": "\"Versa 200 euro o perdi il tavolo\": la truffa delle prenotazioni al ristorante",
+   "testo": "Messaggi falsi con i dati veri della prenotazione dopo l'attacco alla piattaforma Superb: 300 ristoranti coinvolti. Come riconoscerli e cosa fare.",
+   "data": "2026-12-05"
+  },
+  {
+   "file": "ape-sociale-2027-requisiti.html",
+   "sezione": "economia",
+   "sotto": "Pensioni",
+   "titolo": "Ape sociale 2027: pensione anticipata a 63 anni e mezzo, cosa cambia",
+   "testo": "Fino a 1.500 euro al mese per disoccupati, caregiver, invalidi e lavori gravosi. La novità per chi lavora dal 1996 non è ancora legge. Verifica se ti spetta.",
+   "data": "2026-12-04"
+  },
+  {
+   "file": "atreju-2026-programma-giorno-per-giorno.html",
+   "sezione": "societa",
+   "sotto": "Politica",
+   "titolo": "Atreju 2026: il programma giorno per giorno, chi parla e di cosa",
+   "testo": "Al Circo Massimo dal 4 al 13 dicembre, ingresso gratuito. Meloni sabato 5 alle 18; tra gli ospiti anche Conte, Renzi, Calenda e Magi. Tutti gli orari.",
+   "data": "2026-12-04"
+  },
+  {
+   "file": "bitcoin-allarme-nsa-crittografia-truffe.html",
+   "sezione": "economia",
+   "sotto": "Soldi e cripto",
+   "titolo": "Bitcoin al minimo da 2 anni dopo l'allarme su IA e crittografia: c'è pericolo?",
+   "testo": "L'NSA avverte su IA e computer quantistici, Bitcoin a -12% in 24 ore. Nessun attacco reso pubblico, Binance: fondi al sicuro. Occhio ai finti wallet anti-quantistici.",
+   "data": "2026-12-04"
+  },
+  {
+   "file": "bollo-auto-2027-esenzione-niente-domanda.html",
+   "sezione": "auto-e-strade",
+   "sotto": "Bollo",
+   "titolo": "Bollo auto 2027: per l'esenzione non serve nessuna domanda",
+   "testo": "Auto fino a 80 kW a benzina o diesel, anche ibride, una per persona. Ma il bollo che scade entro il 31 dicembre 2026 va pagato.",
+   "data": "2026-12-04"
+  },
+  {
+   "file": "musetti-australian-open-2027-testa-di-serie.html",
+   "sezione": "sport",
+   "sotto": "Tennis",
+   "titolo": "Sinner salta l'Australian Open 2027 e ora rischia anche Musetti",
+   "testo": "Musetti è n. 27 con 1.785 punti e a gennaio difende i 165 della finale di Hong Kong. Se scende oltre il n. 33 non sarà testa di serie a Melbourne.",
+   "data": "2026-12-04"
+  },
+  {
+   "file": "sarov-incidente-centro-nucleare.html",
+   "sezione": "mondo",
+   "sotto": "Esteri",
+   "titolo": "Incidente nel centro nucleare russo di Sarov: cosa sappiamo",
+   "testo": "Incendio in un reparto non nucleare, 5 vittime secondo le autorità russe. Radiazioni nella norma secondo Mosca. Sarov è a oltre 2.500 km dall'Italia.",
+   "data": "2026-12-04"
+  },
+  {
+   "file": "bonus-mamme-2026-domanda-31-dicembre.html",
+   "sezione": "economia",
+   "sotto": "Bonus",
+   "titolo": "Bonus mamme 2026: fino a 720 euro, ma va chiesto entro il 31 dicembre",
+   "testo": "60 euro per ogni mese di lavoro alle lavoratrici con almeno 2 figli e reddito fino a 40.000 euro. Non è automatico: va chiesto all'INPS.",
+   "data": "2026-12-03"
+  },
+  {
+   "file": "eduscopio-2026-napoli.html",
+   "sezione": "societa",
+   "sotto": "Scuola",
+   "titolo": "Eduscopio 2026: le scuole migliori di Napoli e provincia",
+   "testo": "Sannazaro primo tra i classici in città, Convitto Vittorio Emanuele II tra gli scientifici. In provincia vince il Pitagora di Pozzuoli.",
+   "data": "2026-12-03"
+  },
+  {
+   "file": "sigarette-aumenti-dicembre-2026.html",
+   "sezione": "economia",
+   "sotto": "Prezzi e bollette",
+   "titolo": "Sigarette e tabacco: aumenti fino a 50 centesimi, ecco quali",
+   "testo": "Nuovo listino dei Monopoli dal 26 novembre: Nuso +50 centesimi, Yesmoke e Chiaravalle da +10 a +30. Le altre marche non cambiano.",
+   "data": "2026-12-03"
+  },
+  {
+   "file": "tumore-pancreas-daraxonrasib-aifa.html",
+   "sezione": "salute",
+   "sotto": "Farmaci",
+   "titolo": "Tumore al pancreas: via libera dell'Aifa al daraxonrasib, gratis in tutta Italia",
+   "testo": "Per chi ha un tumore al pancreas metastatico già trattato con chemioterapia. Sopravvivenza mediana da 6,6 a 13,2 mesi nello studio.",
+   "data": "2026-12-03"
+  }
+ ],
+ "video": [
+  {
+   "id": "7Ui4OKK7WTc",
+   "sezione": "economia",
+   "titolo": "Kiyosaki vende TUTTE le cripto: \"Sono fuori al 100%\" 💰"
+  },
+  {
+   "id": "Rw3S6Q4jpsU",
+   "sezione": "sport",
+   "titolo": "Antonelli, ultima gara da campione: orari e dove vederla 🏎️"
+  },
+  {
+   "id": "zemNc94KOd0",
+   "sezione": "societa",
+   "titolo": "Garlasco, indagato anche il generale Garofano"
+  },
+  {
+   "id": "KfwpP6buWhs",
+   "sezione": "economia",
+   "titolo": "\"Versa 200€ o perdi il tavolo\": la truffa dei ristoranti ⚠️"
+  },
+  {
+   "id": "AOxfA864dw0",
+   "sezione": "economia",
+   "titolo": "Saldo IMU entro il 16 dicembre: chi paga e chi no 🏠"
+  },
+  {
+   "id": "2d8Fycq9NJE",
+   "sezione": "economia",
+   "titolo": "Condono edilizio: c'è l'accordo, ma NON è ancora legge 🏠"
+  },
+  {
+   "id": "BaYjsrKm7zQ",
+   "sezione": "economia",
+   "titolo": "Vince 500.000€ al Gratta e Vinci e sviene: le vere probabilità 🎟️"
+  },
+  {
+   "id": "R3CF9rXNrCc",
+   "sezione": "sport",
+   "titolo": "Sinner out, ora rischia anche Musetti 🎾"
+  },
+  {
+   "id": "v1E_Y83wOi4",
+   "sezione": "economia",
+   "titolo": "Bitcoin a picco: allarme IA sulla crittografia ⚠️"
+  },
+  {
+   "id": "jx_yVmUcXdY",
+   "sezione": "mondo",
+   "titolo": "Incidente nucleare in Russia: c'è pericolo per noi? ☢️"
+  },
+  {
+   "id": "RBeWhLmv-bM",
+   "sezione": "economia",
+   "titolo": "Ape sociale 2027: pensione a 63 anni e mezzo 👴"
+  },
+  {
+   "id": "LF-kJiVAFgc",
+   "sezione": "auto-e-strade",
+   "titolo": "Bollo auto 2027: NON devi fare domanda 🚗"
+  },
+  {
+   "id": "MFAuSS3ENAY",
+   "sezione": "economia",
+   "titolo": "Bonus mamme: fino a 720 euro, domanda entro il 31 dicembre 💶"
+  },
+  {
+   "id": "26jQJxgxAJI",
+   "sezione": "societa",
+   "titolo": "Ponte dell'Immacolata: sole, ma che freddo! ❄️"
+  },
+  {
+   "id": "m1WA4xGcie4",
+   "sezione": "salute",
+   "titolo": "Tumore al pancreas: nuovo farmaco gratis in tutta Italia 💊"
+  },
+  {
+   "id": "CXikrQwj3c0",
+   "sezione": "economia",
+   "titolo": "Sigarette: aumenti fino a 50 centesimi. Ecco quali 🚬"
+  },
+  {
+   "id": "LsuzokowAKk",
+   "sezione": "economia",
+   "titolo": "Tregua fiscale: a dicembre niente lettere dal Fisco ✉️"
+  },
+  {
+   "id": "e_3RTdxspa8",
+   "sezione": "sport",
+   "titolo": "Napoli, stop trasferte fino a fine campionato 🚫⚽"
+  },
+  {
+   "id": "MxycVVBfAxg",
+   "sezione": "auto-e-strade",
+   "titolo": "Bollo auto 2027: chi non paga (senza domanda) 🚗"
+  },
+  {
+   "id": "Lhj-_8AX6uU",
+   "sezione": "salute",
+   "titolo": "I 21 ospedali migliori d'Italia: nessuno al Sud 🏥"
+  },
+  {
+   "id": "RN_cFBeCquA",
+   "sezione": "societa",
+   "titolo": "Geolier re di Spotify 2026 👑"
+  },
+  {
+   "id": "aHOqCJ3GkD8",
+   "sezione": "societa",
+   "titolo": "Vacanze di Natale: le date regione per regione 🎄"
+  },
+  {
+   "id": "_QbdBIkBHac",
+   "sezione": "economia",
+   "titolo": "Warren Buffett: 160 miliardi e ai figli quasi niente 💸"
+  },
+  {
+   "id": "tTPvZgtNN3k",
+   "sezione": "auto-e-strade",
+   "titolo": "Moto tra le auto in coda: arriva il cartello SR54 🏍️"
+  },
+  {
+   "id": "_QZbriW-a2s",
+   "sezione": "economia",
+   "titolo": "Euro digitale: la BCE fissa la data della prova 💶"
+  },
+  {
+   "id": "oqyjpwp3_C4",
+   "sezione": "sport",
+   "titolo": "Jorginho positivo all'antidoping: rischia 4 anni 😱"
+  },
+  {
+   "id": "t-RXQ8Qh73s",
+   "sezione": "economia",
+   "titolo": "Bollette del gas: l'inverno più caro di sempre 🔥"
+  },
+  {
+   "id": "ULvXpYVwONg",
+   "sezione": "societa",
+   "titolo": "Scioperi di dicembre: tutte le date da segnare 🚆"
+  },
+  {
+   "id": "xmXcp864-Eg",
+   "sezione": "societa",
+   "titolo": "3 ondate di gelo a dicembre: ecco le date ❄️"
+  },
+  {
+   "id": "sJff91DZ-JA",
+   "sezione": "sport",
+   "titolo": "La Ducati vuole Raúl Fernández… ma il team dice NO! 🏍️"
+  },
+  {
+   "id": "NWfl71av138",
+   "sezione": "societa",
+   "titolo": "Il colore del 2027 è AQUA SPLASH 🌊"
+  },
+  {
+   "id": "aTHLWRZXWe8",
+   "sezione": "economia",
+   "titolo": "Pensioni +3,2% da gennaio: quanto prendi in più 💶"
+  },
+  {
+   "id": "oaNdo3zHWcA",
+   "sezione": "auto-e-strade",
+   "titolo": "Benzina e diesel scendono ancora: quanto paghi oggi ⛽"
+  },
+  {
+   "id": "oNTg64tHWj4",
+   "sezione": "economia",
+   "titolo": "Luce: da oggi cambi fornitore in 24 ore ⚡"
+  },
+  {
+   "id": "i9H5CursnCc",
+   "sezione": "economia",
+   "titolo": "NASpI: soldi in più a dicembre senza domanda 💶"
+  },
+  {
+   "id": "YbgDwXeKZVo",
+   "sezione": "sport",
+   "titolo": "UFFICIALE: Krösche è il nuovo CEO of Football del Milan ⚡"
+  },
+  {
+   "id": "EkCmdr3AKo0",
+   "sezione": "economia",
+   "titolo": "Carta Dedicata a te: 500€ a rischio se non la usi entro il 16/12 ⚠️"
+  },
+  {
+   "id": "PAp1MxrLGaU",
+   "sezione": "economia",
+   "titolo": "Pensioni dicembre: +154,94€ e tredicesima 💶"
+  },
+  {
+   "id": "EfLyjDBpwdw",
+   "sezione": "auto-e-strade",
+   "titolo": "Multe più basse: le nuove cifre 💶"
+  },
+  {
+   "id": "4xNe03GojAM",
+   "sezione": "societa",
+   "titolo": "Tornano i carabinieri ausiliari: basta la licenza media 🚔"
+  },
+  {
+   "id": "3xRAdlY3XKY",
+   "sezione": "auto-e-strade",
+   "titolo": "Nuovo Codice della strada: patente fino a 65 anni e multe in 45 giorni 🚗"
+  },
+  {
+   "id": "6Jft1kIpoPI",
+   "sezione": "societa",
+   "titolo": "Sciopero generale 4 dicembre: treni, aerei e orari garantiti 🚆✈️"
+  },
+  {
+   "id": "JjcwzxCgnW8",
+   "sezione": "salute",
+   "titolo": "Variante canadese PJ.2.1: cosa sappiamo davvero 🦠"
+  },
+  {
+   "id": "dhEO31HsEJQ",
+   "sezione": "mondo",
+   "titolo": "Terremoto 7.4 in Alaska, scatta l'allerta tsunami 🌊"
+  },
+  {
+   "id": "7se9S9gska8",
+   "sezione": "mondo",
+   "titolo": "Uno scorpione grande come un cane 🦂"
+  },
+  {
+   "id": "D6a8XkwTVVA",
+   "sezione": "sport",
+   "titolo": "L'Italia vince la quarta Coppa Davis di fila! 🏆"
+  },
+  {
+   "id": "P0-2F7XfdWg",
+   "sezione": "sport",
+   "titolo": "Musetti rimonta, Italia 1-0 in Coppa Davis! 🎾"
+  },
+  {
+   "id": "GvLcFBMKHKE",
+   "sezione": "sport",
+   "titolo": "Il Napoli si ferma a Reggio Emilia: Sassuolo-Napoli 0-0 ⚡"
+  },
+  {
+   "id": "MqT4ajcGeHY",
+   "sezione": "sport",
+   "titolo": "Márquez chiude con un 2° posto, vince Raúl Fernández a Valencia ⚡"
+  },
+  {
+   "id": "2cwWXZp0oQg",
+   "sezione": "sport",
+   "titolo": "L'Udinese batte la Fiorentina: Lovric decide l'1-0 ⚡"
+  },
+  {
+   "id": "vKcSDS6VZC0",
+   "sezione": "societa",
+   "titolo": "Ornella Muti fuori da Ballando! 💃"
+  },
+  {
+   "id": "O0VcsNbVWSU",
+   "sezione": "sport",
+   "titolo": "Lazio, 11 vittorie e zero sconfitte: Torino-Lazio 1-2 ⚡"
+  },
+  {
+   "id": "EwTj-XV18PA",
+   "sezione": "sport",
+   "titolo": "Italia–Spagna, finale Coppa Davis: c'è Alcaraz! 🇮🇹🎾"
+  }
+ ]
+}
