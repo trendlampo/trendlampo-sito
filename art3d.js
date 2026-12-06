@@ -114,7 +114,7 @@ const TEMI = {
       group: g, radius: 2.8, night: true,
       update(s) {
         const a = clamp01((s - 0.1) / 1.0);
-        sign.position.z = -(1 - easeOut(a)) * 30; sign.position.y = 0.6;
+        sign.position.z = -(1 - easeOut(a)) * 30; sign.position.y = 0.05; sign.position.x = -0.5;
         const d = Math.max(0, s - 1.0);
         sign.rotation.z = Math.sin(d * 4) * 0.08 * Math.exp(-d * 1.2);
         sign.rotation.y = -0.25 + Math.sin(s * 0.5) * 0.25;
