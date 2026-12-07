@@ -368,6 +368,31 @@ const TEMI = {
     };
   },
   // CASA: una casetta arriva con un rimbalzo, accanto si costruisce una pila di pratiche (condono, edilizia, affitti, mutui)
+  // CARTA: carta prepagata gialla che arriva girando, con chip e striscia "NUOVO IBAN"
+  carta() {
+    const g = new THREE.Group(), card = new THREE.Group(); g.add(card);
+    const face = canvasTex(1024, 640, (c, w, h) => {
+      c.fillStyle = '#ffb300'; c.fillRect(0, 0, w, h);
+      const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, 'rgba(255,255,255,.35)'); gr.addColorStop(.5, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#0a2f8a'; c.fillRect(0, 400, w, 120);
+      c.fillStyle = '#fff'; c.font = '900 italic 64px Montserrat, sans-serif'; c.fillText('IBAN', 40, 484);
+      c.fillStyle = '#FFD400'; c.font = '700 52px Montserrat, sans-serif'; c.fillText('IT00 X000 0000 0000', 250, 480);
+      c.fillStyle = '#0a2f8a'; c.font = '900 italic 96px Montserrat, sans-serif'; c.textAlign = 'right'; c.fillText('NUOVO', w - 50, 210);
+    });
+    const body = new THREE.Mesh(new RoundedBoxGeometry(4.28, 2.7, 0.06, 4, 0.03), [M.gold(), M.gold(), M.gold(), M.gold(), new THREE.MeshPhysicalMaterial({ map: face, roughness: 0.35, clearcoat: 1 }), M.gold()]);
+    card.add(body);
+    const chip = new THREE.Mesh(new RoundedBoxGeometry(0.75, 0.58, 0.03, 2, 0.06), M.gold()); chip.position.set(-1.35, 0.45, 0.04); card.add(chip);
+    return {
+      group: g, radius: 2.6,
+      update(s) {
+        const a = clamp01((s - 0.1) / 1.1);
+        card.position.set(0, 0.1 + Math.sin(s * 1.2) * 0.08, -35 * (1 - easeBack(a)));
+        card.rotation.y = (1 - easeOut(a)) * 9 + Math.sin(s * 0.7) * 0.25 - 0.15;
+        card.rotation.x = 0.12 + Math.sin(s * 0.9) * 0.05; card.rotation.z = -0.06;
+      }
+    };
+  },
+
   casa() {
     const g = new THREE.Group(), house = new THREE.Group(); g.add(house);
     const walls = new THREE.Mesh(new RoundedBoxGeometry(2.6, 1.8, 2.0, 3, 0.08), new THREE.MeshPhysicalMaterial({ color: 0xf4efe4, roughness: 0.6, clearcoat: 0.3 }));
