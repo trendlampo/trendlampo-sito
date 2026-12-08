@@ -71,6 +71,14 @@
  ],
  "articoli": [
   {
+   "file": "autovelox-2026-multe-velocita-tabella.html",
+   "sezione": "auto-e-strade",
+   "sotto": "Multe",
+   "titolo": "Autovelox 2026: quanto paghi se vai troppo veloce?",
+   "testo": "La tabella delle multe strada per strada, da 42 a 845 euro. Sconto entro 5 giorni, aumento di notte, limiti con pioggia e nebbia.",
+   "data": "2026-12-08"
+  },
+  {
    "file": "stipendio-netto-2026-tabella-lordo-netto.html",
    "sezione": "economia",
    "sotto": "Lavoro",
@@ -280,6 +288,11 @@
   }
  ],
  "video": [
+  {
+   "id": "98S47YLhAi8",
+   "sezione": "auto-e-strade",
+   "titolo": "Autovelox 2026: quanto paghi se vai troppo veloce? 🚗"
+  },
   {
    "id": "0pEvXYuiwGY",
    "sezione": "economia",
