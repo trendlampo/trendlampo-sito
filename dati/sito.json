@@ -71,6 +71,14 @@
  ],
  "articoli": [
   {
+   "file": "pensione-netta-2026-tabella-lordo-netto.html",
+   "sezione": "economia",
+   "sotto": "Pensioni",
+   "titolo": "Pensione 2026: quanto ti arriva davvero?",
+   "testo": "La tabella dal lordo al netto: con 1.000 euro lordi al mese ne arrivano 898. Con calcolatore.",
+   "data": "2026-12-08"
+  },
+  {
    "file": "autovelox-2026-multe-velocita-tabella.html",
    "sezione": "auto-e-strade",
    "sotto": "Multe",
@@ -288,6 +296,11 @@
   }
  ],
  "video": [
+  {
+   "id": "lU__xzXKrtI",
+   "sezione": "economia",
+   "titolo": "Pensione 2026: quanto ti arriva davvero? 💶"
+  },
   {
    "id": "Pe0R8TUkUZY",
    "sezione": "auto-e-strade",
