@@ -71,6 +71,38 @@
  ],
  "articoli": [
   {
+   "file": "stipendio-netto-2026-tabella-lordo-netto.html",
+   "sezione": "economia",
+   "sotto": "Lavoro",
+   "titolo": "Stipendio: quanto ti arriva davvero? La tabella dal lordo al netto",
+   "testo": "Da 20.000 a 50.000 euro lordi all'anno: quanto arriva in banca ogni mese con le regole 2026. Con 30.000 euro, 1.848 al mese.",
+   "data": "2026-12-08"
+  },
+  {
+   "file": "carta-300-euro-over-75-manovra-2027.html",
+   "sezione": "economia",
+   "sotto": "Pensioni",
+   "titolo": "Over 75: carta da 300 euro per curarsi",
+   "testo": "A chi spetta la carta sanitaria della Manovra 2027, cosa non si sa ancora e perché per ora non è legge.",
+   "data": "2026-12-07"
+  },
+  {
+   "file": "carte-rubate-postepay-intesa-socradar.html",
+   "sezione": "economia",
+   "sotto": "Truffe",
+   "titolo": "Postepay e carte rubate: 18.313 sono italiane",
+   "testo": "Chi è stato violato davvero, quante carte sono ancora valide e cosa fare subito.",
+   "data": "2026-12-07"
+  },
+  {
+   "file": "truffa-sms-addebito-996-euro-piacenza.html",
+   "sezione": "economia",
+   "sotto": "Truffe",
+   "titolo": "SMS «addebito di 996 euro»? È una truffa",
+   "testo": "Come funziona il raggiro del finto poliziotto e le 3 regole per non cascarci.",
+   "data": "2026-12-07"
+  },
+  {
    "file": "assegno-unico-dicembre-2026-date.html",
    "sezione": "economia",
    "sotto": "Famiglia",
@@ -248,6 +280,11 @@
   }
  ],
  "video": [
+  {
+   "id": "INdk7GgLloM",
+   "sezione": "economia",
+   "titolo": "Stipendio: quanto ti arriva davvero? Trova la tua riga 💶"
+  },
   {
    "id": "LM5uhZKl2Is",
    "sezione": "auto-e-strade",
