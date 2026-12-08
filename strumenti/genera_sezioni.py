@@ -37,6 +37,7 @@ def menu(attiva=None):
         out.append(f'<a href="/{s["id"]}/"{cur}>{e(s["nome"])}</a>')
     cur = ' aria-current="page"' if attiva == 'video' else ''
     out.append(f'<a href="/video.html"{cur}>Video</a>')
+    out.append('<a href="/calcolatori/">Calcolatori</a>')
     return '\n      '.join(out)
 
 

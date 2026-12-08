@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcolatori gratis: stipendio netto, pensione netta, multe autovelox, bollo | Trend Lampo</title>
+<meta name="description" content="Tutti i calcolatori di Trend Lampo in una pagina: stipendio netto 2026, pensione netta 2026, multa autovelox, bollo 2027, IMU, bonus mamme, Ape sociale. Gratis e senza registrazione.">
+<link rel="canonical" href="https://trendlampo.it/calcolatori/">
+<meta property="og:title" content="Calcolatori gratis | Trend Lampo">
+<meta property="og:description" content="Stipendio, pensione, multe e bollo: fai il conto in 10 secondi.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#FFD400;--k:#0b0b0b;--w:#fff;--g:#f3f1ea;--m:#4a4a46}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--w);color:var(--k);font:500 17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{background:var(--k);color:var(--w)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{text-decoration:none;font-weight:900;font-style:italic;font-size:20px}
+.brand b{background:var(--y);color:var(--k);padding:2px 8px;border-radius:4px}
+nav .back{margin-left:auto;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:6px}
+nav .back:hover{background:#222}
+header{background:var(--y);padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header .in,main{max-width:760px;margin:0 auto}
+.kick{display:inline-block;background:var(--k);color:var(--y);font-weight:900;font-size:14px;padding:3px 10px;border-radius:4px}
+h1{font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:1.05;font-size:clamp(34px,6vw,56px);margin:14px 0 12px;text-wrap:balance}
+.dek{font-size:19px;margin:0;max-width:44ch}
+.meta{margin-top:16px;font-size:14px;color:#3a3a36}
+main{padding:28px max(5vw,16px) 56px}
+h2{font-weight:900;font-style:italic;font-size:clamp(24px,3.4vw,30px);line-height:1.15;margin:40px 0 12px}
+p{margin:0 0 14px}
+.box{background:var(--g);border-radius:14px;padding:18px 20px;margin:18px 0}
+.box strong{font-weight:900}
+.podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.p{background:var(--k);color:var(--w);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.p .n{font-weight:900;font-style:italic;font-size:30px;color:var(--y);line-height:1}
+.p .s{font-weight:700;line-height:1.25}
+.p .c{font-size:14px;color:#cfcfc8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ddd8c8;vertical-align:top}
+th{font-weight:900}
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:8px}
+.yt{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:900;border:3px solid var(--k)}
+.btn.d{background:var(--k);color:var(--w)}
+.btn.l{background:var(--y);color:var(--k)}
+.src{font-size:15px;color:var(--m)}
+.src li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{background:var(--k);color:#cfcfc8;font-size:14px;padding:24px max(5vw,16px)}
+footer .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--y);text-decoration:none;font-weight:700}
+@media(max-width:600px){.podio{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+.utili{border:3px solid var(--k);border-radius:14px;padding:16px 18px 18px;margin:22px 0;background:#fffbe0}
+.utili h2{margin:0 0 4px;font-size:24px}
+.utili p{font-size:15px;color:var(--m);margin:0 0 10px}
+.ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lu{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:12px 14px;border-radius:10px;background:var(--k);color:var(--w);text-decoration:none;border:2px solid var(--k)}
+.lu b{font-weight:900;font-style:italic;color:var(--y);font-size:17px;line-height:1.25}
+.lu span{font-size:14px;color:#dcdcd4;line-height:1.35}
+.lu:hover,.lu:focus-visible{background:#222;outline:3px solid var(--y);outline-offset:2px}
+.lu.tel{background:var(--y);color:var(--k)}.lu.tel b{color:var(--k)}.lu.tel span{color:#3a3a36}
+@media(max-width:600px){.ul{grid-template-columns:minmax(0,1fr)}}
+/* pagine di sezione */
+nav .menu{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav .menu a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:6px}
+nav .menu a:hover{background:#222}
+nav .menu a[aria-current=page]{background:var(--y);color:var(--k)}
+header .in,main{max-width:1180px}
+.crumb{font-size:14px;font-weight:700;margin:0 0 6px}.crumb a{text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{font:inherit;font-weight:900;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--k);background:var(--w);color:var(--k);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--k);color:var(--y)}
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px}
+.art{display:flex;flex-direction:column;gap:8px;background:var(--y);color:var(--k);border:3px solid var(--k);border-radius:14px;padding:20px;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.art:hover,.art:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--k);outline:none}
+.art .tag{align-self:flex-start;background:var(--k);color:var(--y);font-weight:900;font-size:13px;padding:2px 8px;border-radius:4px}
+.art h3{font-size:20px;font-weight:900;font-style:italic;margin:0;line-height:1.15}
+.art p{margin:0;font-size:15px}
+.art .when{margin-top:auto;font-weight:900;font-size:14px}
+.art[hidden]{display:none}
+.count{color:var(--m);font-size:15px;margin:22px 0 10px}
+.vuoto{background:var(--g);border-radius:14px;padding:18px 20px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.v{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--k)}
+.v .th{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#1a1a1a;border:3px solid var(--k)}
+.v img{width:100%;height:100%;object-fit:cover;display:block}
+.v .pl{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.65);display:grid;place-items:center}
+.v .pl::after{content:"";border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.v h3{font-size:15px;line-height:1.3;margin:0;font-weight:700}
+.v:hover .th,.v:focus-visible .th{outline:3px solid var(--y);outline-offset:2px}
+.altre{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+@media(max-width:700px){nav .menu{width:100%;margin-left:0}nav .menu a{padding:8px 10px;font-size:14px}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.t{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:12px;background:var(--k);color:var(--w);text-decoration:none;border:3px solid var(--k)}
+.t b{color:var(--y);font-weight:900;font-style:italic;font-size:19px}.t span{font-size:15px;color:#dcdcd4}
+.t:hover,.t:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.calc2{border:3px solid var(--k);border-radius:14px;padding:16px 18px;margin:18px 0;background:var(--g)}
+.calc2 h2{margin:0 0 8px;font-size:24px}
+.calc2 label{font-weight:900;display:block;margin:8px 0 6px}
+.calc2 input,.calc2 select{font:900 20px Montserrat,sans-serif;padding:10px 12px;border:3px solid var(--k);border-radius:8px;width:100%;max-width:300px;background:#fff}
+.calc2 .out{margin-top:12px;font-size:18px}
+.calc2 .out b{font-weight:900;font-size:24px;background:var(--y);padding:0 6px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFD400">
+<link rel="icon" type="image/png" sizes="48x48" href="/icone/favicon-48.png">
+<link rel="apple-touch-icon" href="/icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trend Lampo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AboutPage","url":"https://trendlampo.it/calcolatori/","name":"Chi siamo – Trend Lampo","inLanguage":"it-IT",
+"about":{"@type":"NewsMediaOrganization","@id":"https://trendlampo.it/#org","name":"Trend Lampo","alternateName":["TrendLampo","trendlampo.it"],"url":"https://trendlampo.it/","email":"trendlampo@gmail.com","slogan":"La notizia che ti serve, in un lampo.",
+"sameAs":["https://www.youtube.com/@trendlampo","https://www.tiktok.com/@trendlampo","https://www.instagram.com/trendlampo/","https://www.facebook.com/profile.php?id=61596942604355"]}}
+</script>
+</head>
+<body>
+<nav aria-label="Menu">
+  <div class="in">
+    <a class="brand" href="/"><b>⚡ TREND</b> LAMPO</a>
+    <a class="back" href="/">← Home</a>
+  </div>
+</nav>
+<header>
+  <div class="in">
+    <span class="kick">Strumenti gratis</span>
+    <h1>I calcolatori di Trend Lampo</h1>
+    <p class="dek">Stipendio, pensione, multe e bollo: scrivi un numero e hai la risposta in 10 secondi. Gratis, senza registrazione, nessun dato inviato.</p>
+  </div>
+</header>
+<main>
+  <section class="calc2" aria-labelledby="c1">
+    <h2 id="c1">💶 Pensione netta 2026</h2>
+    <label for="pens">La tua pensione lorda al mese</label>
+    <input id="pens" inputmode="numeric" placeholder="es. 1200" autocomplete="off">
+    <div class="out" id="pens-out" aria-live="polite">Ti diciamo quanto ti arriva in banca.</div>
+    <p class="src">Solo reddito da pensione, 13 mensilità, regole fiscali 2026, senza addizionali regionali e comunali. <a href="/approfondimenti/pensione-netta-2026-tabella-lordo-netto.html">Tabella e spiegazioni</a></p>
+  </section>
+  <section class="calc2" aria-labelledby="c2">
+    <h2 id="c2">💼 Stipendio netto 2026</h2>
+    <label for="ral">Quanto dice il tuo contratto all'anno (lordo)</label>
+    <input id="ral" inputmode="numeric" placeholder="es. 27000" autocomplete="off">
+    <div class="out" id="ral-out" aria-live="polite">Ti diciamo quanto ti arriva al mese.</div>
+    <p class="src">Dipendente privato, senza familiari a carico, regole fiscali 2026, senza addizionali. <a href="/approfondimenti/stipendio-netto-2026-tabella-lordo-netto.html">Tabella e spiegazioni</a></p>
+  </section>
+  <section class="calc2" aria-labelledby="c3">
+    <h2 id="c3">🚗 Multa autovelox 2026</h2>
+    <label for="str">Su che strada?</label>
+    <select id="str"><option value="50">In città (limite 50)</option><option value="90">Strada fuori città (limite 90)</option><option value="110">Superstrada (limite 110)</option><option value="130">Autostrada (limite 130)</option></select>
+    <label for="vel">Velocità segnata dall'autovelox (km/h)</label>
+    <input id="vel" inputmode="numeric" placeholder="es. 72" autocomplete="off">
+    <div class="out" id="vel-out" aria-live="polite">Ti diciamo quanto paghi.</div>
+    <p class="src">Multa minima dell'art. 142 del Codice della strada, già tolta la tolleranza (5 km/h, o il 5% sopra i 100 km/h). Il limite può essere diverso se c'è un cartello. <a href="/approfondimenti/autovelox-2026-multe-velocita-tabella.html">Tabella e spiegazioni</a></p>
+  </section>
+  <h2>Gli altri strumenti</h2>
+  <div class="grid">
+    <a class="t" href="/approfondimenti/bollo-auto-2027-esenzione-niente-domanda.html"><b>Bollo 2027: paghi o no?</b><span>Verifica in un minuto se la tua auto è esente</span></a>
+    <a class="t" href="/approfondimenti/imu-saldo-16-dicembre-2026-calcolatrice.html"><b>Saldo IMU 16 dicembre</b><span>Calcola quanto devi pagare</span></a>
+    <a class="t" href="/approfondimenti/bonus-mamme-2026-domanda-31-dicembre.html"><b>Bonus mamme 2026</b><span>Scopri se ti spetta</span></a>
+    <a class="t" href="/approfondimenti/ape-sociale-2027-requisiti.html"><b>Ape sociale 2027</b><span>Verifica se puoi andare in pensione prima</span></a>
+  </div>
+</main>
+<footer>
+  <div class="in">
+    <span><strong style="color:#fff;font-style:italic">⚡ TREND LAMPO</strong> · La notizia che ti serve, in un lampo.</span>
+    <span><a href="/chi-siamo/">Chi siamo</a> · <a href="/">trendlampo.it</a></span>
+  </div>
+</footer>
+<script>
+(function(){
+function ir(r){var t=0;[[0,28000,.23],[28000,50000,.33],[50000,1e12,.43]].forEach(function(s){if(r>s[0])t+=(Math.min(r,s[1])-s[0])*s[2];});return t;}
+var f=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+var num=function(v){return parseFloat(String(v).replace(/\./g,'').replace(',','.'));};
+var p=document.getElementById('pens'),po=document.getElementById('pens-out');
+p.addEventListener('input',function(){var v=num(p.value);if(!v||v<300||v>15000){po.textContent='Scrivi una cifra tra 300 e 15.000 euro al mese.';return;}
+var r=v*13,d=r<=8500?1955:r<=28000?700+1255*(28000-r)/19500:r<=50000?700*(50000-r)/22000:0;if(r>25000&&r<=29000)d+=50;var t=Math.max(0,ir(r)-d);
+po.innerHTML='In banca circa <b>'+f((r-t)/13)+' €</b> al mese.';});
+var s=document.getElementById('ral'),so=document.getElementById('ral-out');
+s.addEventListener('input',function(){var v=num(s.value);if(!v||v<8000||v>200000){so.textContent='Scrivi una cifra tra 8.000 e 200.000 euro.';return;}
+var r=v*(1-.0919),d=r<=15000?1955:r<=28000?1910+1190*(28000-r)/13000:r<=50000?1910*(50000-r)/22000:0;if(r>25000&&r<=35000)d+=65;
+var t=Math.max(0,ir(r)-d),es=0;if(r<=8500)es=r*.071;else if(r<=15000)es=r*.053;else if(r<=20000)es=r*.048;
+if(r>20000&&r<=32000)t=Math.max(0,t-1000);else if(r>32000&&r<=40000)t=Math.max(0,t-1000*(40000-r)/8000);
+var ti=(r<=15000&&ir(r)>d)?1200:0,n=v-v*.0919-t+es+ti;so.innerHTML='In banca circa <b>'+f(n/13)+' €</b> al mese su 13 mensilità (<b>'+f(n/12)+' €</b> su 12).';});
+var st=document.getElementById('str'),ve=document.getElementById('vel'),vo=document.getElementById('vel-out');
+function multa(){var v=num(ve.value),L=+st.value;if(!v||v<20||v>350){vo.textContent='Scrivi la velocità segnata, per esempio 72.';return;}
+var tol=Math.max(5,Math.ceil(v*0.05)),a=v-tol,o=a-L;
+if(o<=0){vo.innerHTML='Con la tolleranza conta <b>'+a+' km/h</b>: <b>niente multa</b>.';return;}
+var m,x;if(o<=10){m='42 €';x='senza punti né sospensione';}else if(o<=40){m='173 €';x='e punti tolti dalla patente';}else if(o<=60){m='543 €';x='e patente sospesa da 1 a 3 mesi';}else{m='845 €';x='e patente sospesa da 6 a 12 mesi';}
+vo.innerHTML='Conta <b>'+a+' km/h</b> ('+o+' in più): paghi almeno <b>'+m+'</b> '+x+'.';}
+ve.addEventListener('input',multa);st.addEventListener('change',multa);
+})();
+</script>
+<script src="/app.js" defer></script>
+<script data-goatcounter="https://trendlampo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
