@@ -192,7 +192,7 @@ function netto(ral){var r=ral*(1-.0919),tax=Math.max(0,irpef(r)-detr(r)),es=0;
 if(r<=8500)es=r*.071;else if(r<=15000)es=r*.053;else if(r<=20000)es=r*.048;
 if(r>20000&&r<=32000)tax=Math.max(0,tax-1000);else if(r>32000&&r<=40000)tax=Math.max(0,tax-1000*(40000-r)/8000);
 var ti=(r<=15000&&irpef(r)>detr(r))?1200:0;return ral-ral*.0919-tax+es+ti;}
-var i=document.getElementById('ral'),o=document.getElementById('out'),f=function(n){return Math.round(n).toLocaleString('it-IT')};
+var i=document.getElementById('ral'),o=document.getElementById('out'),f=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
 i.addEventListener('input',function(){var v=parseFloat(i.value.replace(/\./g,'').replace(',','.'));
 if(!v||v<8000||v>200000){o.textContent='Scrivi una cifra tra 8.000 e 200.000 euro.';return;}
 var n=netto(v);o.innerHTML='In banca circa <b>'+f(n/13)+' €</b> al mese su 13 mensilità (<b>'+f(n/12)+' €</b> su 12).';});
