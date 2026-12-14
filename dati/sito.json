@@ -71,6 +71,54 @@
  ],
  "articoli": [
   {
+   "file": "euro-digitale-accordo-ue-contanti-negozi.html",
+   "sotto": "Soldi e cripto",
+   "titolo": "Euro digitale, c'è l'accordo: i negozi dovranno accettare i contanti",
+   "testo": "Accordo politico Ue del 10 dicembre: funziona anche offline, conto base gratis, tetto fissato dalla BCE. Prova dal 2027, per tutti forse nel 2029. Non è ancora legge.",
+   "data": "2026-12-10",
+   "sezione": "economia"
+  },
+  {
+   "file": "riforma-disabilita-2027-invalidita-legge-104-cosa-cambia.html",
+   "sotto": "Bonus",
+   "titolo": "Riforma disabilità 2027: invalidità e Legge 104, cosa cambia",
+   "testo": "Dal 1° gennaio basta il certificato del medico all'INPS. Nelle province fuori dalla sperimentazione, i certificati vecchi vanno usati entro il 31 dicembre.",
+   "data": "2026-12-10",
+   "sezione": "economia"
+  },
+  {
+   "file": "pensione-media-2026-per-lavoro-dati-inps.html",
+   "sotto": "Pensioni",
+   "titolo": "Pensione media 2026: quanto prende chi faceva il tuo lavoro",
+   "testo": "Un ex statale a 67 anni prende in media 2.899 € lordi al mese, un'ex agricoltrice 682 €. Senza contributi, l'assegno sociale: 507 €.",
+   "data": "2026-12-12",
+   "sezione": "economia"
+  },
+  {
+   "file": "rivalutazione-pensioni-2027-netto-quanto-aumenta.html",
+   "sotto": "Pensioni",
+   "titolo": "Rivalutazione pensioni 2027: quanto aumenta al netto",
+   "testo": "+3,2% per tutti dalla rata di gennaio. Con 1.000 € lordi circa +22 € netti al mese, con 1.500 circa +34, con 2.000 circa +45.",
+   "data": "2026-12-14",
+   "sezione": "economia"
+  },
+  {
+   "file": "busta-paga-2027-quanto-ti-tolgono-tasse-contributi.html",
+   "sotto": "Lavoro",
+   "titolo": "Busta paga 2027: quanto ti tolgono ogni mese",
+   "testo": "Con 25.000 € lordi l'anno circa 360 € al mese tra tasse e contributi, con 30.000 circa 510 €, con 40.000 più di 900 €. La tabella.",
+   "data": "2026-12-14",
+   "sezione": "economia"
+  },
+  {
+   "file": "isee-2027-scadenza-31-dicembre-quando-rifarlo.html",
+   "sotto": "Bonus",
+   "titolo": "ISEE 2027: scade il 31 dicembre, ma non rifarlo adesso",
+   "testo": "Tutti gli ISEE 2026 scadono il 31/12. Il nuovo si fa dal 1° gennaio. Senza ISEE entro febbraio, da marzo assegno unico al minimo.",
+   "data": "2026-12-14",
+   "sezione": "economia"
+  },
+  {
    "file": "diesel-benzina-prezzo-oggi-quanto-costa-il-pieno.html",
    "sezione": "economia",
    "sotto": "Prezzi e bollette",
@@ -384,6 +432,166 @@
   }
  ],
  "video": [
+  {
+   "id": "8DsMZbMc4jo",
+   "sezione": "economia",
+   "titolo": "Busta paga 2027: quanto ti tolgono ogni mese? Trova la tua riga 💸"
+  },
+  {
+   "id": "V3exNG-xElU",
+   "sezione": "economia",
+   "titolo": "ISEE 2027: scade il 31 dicembre, ma NON rifarlo adesso 📅"
+  },
+  {
+   "id": "S_LC6itRMzI",
+   "sezione": "economia",
+   "titolo": "Tredicesima 2026: quando arriva a te? Le date 📅"
+  },
+  {
+   "id": "Wl7WXAPYDPQ",
+   "sezione": "economia",
+   "titolo": "Rivalutazione pensioni 2027: quanto aumenta al netto? Trova la tua riga 👴"
+  },
+  {
+   "id": "1w3I2Mxi2ws",
+   "sezione": "societa",
+   "titolo": "Emma a Sanremo 2027: dopo la vittoria del 2012, fa il bis? 🎤"
+  },
+  {
+   "id": "TmGxpDlfxQM",
+   "sezione": "societa",
+   "titolo": "Achille Lauro a Sanremo 2027: dalla conduzione alla gara 🎤"
+  },
+  {
+   "id": "0UfQHbhFsvQ",
+   "sezione": "societa",
+   "titolo": "Loredana Bertè a Sanremo 2027: a 76 anni, 13ª volta! 🎤"
+  },
+  {
+   "id": "8qjTrUTo8TA",
+   "sezione": "societa",
+   "titolo": "Annalisa a Sanremo 2027: aveva detto NO, e invece… 🎤"
+  },
+  {
+   "id": "tMjbGrQ2i7M",
+   "sezione": "societa",
+   "titolo": "Sanremo 2027: chi vince secondo voi? 🏆"
+  },
+  {
+   "id": "G0ZqK-CXDLQ",
+   "sezione": "economia",
+   "titolo": "Saldo IMU 16 dicembre: chi paga e chi NO 🏠"
+  },
+  {
+   "id": "SXWKGQ5JO-k",
+   "sezione": "economia",
+   "titolo": "Tredicesima 2026: quanto ti arriva netta? 💶"
+  },
+  {
+   "id": "PE0jzukF1m8",
+   "sezione": "economia",
+   "titolo": "Pensione: quanto prende chi faceva il tuo lavoro? Dati INPS 2026 👴"
+  },
+  {
+   "id": "xywzGpWgYuA",
+   "sezione": "economia",
+   "titolo": "Diesel benzina, prezzo oggi: quanto paghi il pieno? ⛽"
+  },
+  {
+   "id": "e_VEKSPxlFE",
+   "sezione": "societa",
+   "titolo": "Clima subtropicale: quanti gradi nella tua città martedì 15 dicembre 🌡️"
+  },
+  {
+   "id": "-3kQHKPr69Q",
+   "sezione": "societa",
+   "titolo": "Sanremo 2027 canzoni: tutti i titoli dei 25 Big 🎤"
+  },
+  {
+   "id": "3AMl_dsnMHs",
+   "sezione": "economia",
+   "titolo": "Stipendio netto 2027: quanto ti arriva al mese? Trova la tua riga 💶"
+  },
+  {
+   "id": "ISYc3EzfxyE",
+   "sezione": "societa",
+   "titolo": "Sanremo 2027 Big: ecco i 25 cantanti in gara 🎤"
+  },
+  {
+   "id": "E8rBZ8Rro0Y",
+   "sezione": "societa",
+   "titolo": "Previsioni meteo Natale 2026: farà caldo, ma attenzione alla pioggia 🎄"
+  },
+  {
+   "id": "Hl-DrE65CUU",
+   "sezione": "societa",
+   "titolo": "Concorso docenti 2027: i posti regione per regione, zero in Campania e Lazio 😱"
+  },
+  {
+   "id": "3avMPfH5R1M",
+   "sezione": "societa",
+   "titolo": "Anagrafe chiusa sabato 12 dicembre: niente carta d'identità e certificati ⚠️"
+  },
+  {
+   "id": "enkRODbW0Q8",
+   "sezione": "societa",
+   "titolo": "Lotteria Italia 2026: come registrare il biglietto entro il 13 dicembre 🎟️"
+  },
+  {
+   "id": "15jpxZYv26s",
+   "sezione": "societa",
+   "titolo": "Concorso docenti 2027: bando pubblicato, domande fino al 30 dicembre 📚"
+  },
+  {
+   "id": "XWZWcaM9ltI",
+   "sezione": "societa",
+   "titolo": "Sanremo 2027 Big: ecco i cantanti in gara, sono 25 🎤"
+  },
+  {
+   "id": "sGObS35_1cI",
+   "sezione": "societa",
+   "titolo": "Semestre filtro Medicina 2026: risultati il 23 dicembre, cosa succede ora 🩺"
+  },
+  {
+   "id": "nbIU7kKfBas",
+   "sezione": "economia",
+   "titolo": "Ex Ilva cassa integrazione: soldi sabato 12 dicembre, il decreto è legge ⚠️"
+  },
+  {
+   "id": "ptNm_mIQMCk",
+   "sezione": "economia",
+   "titolo": "Euro digitale, c'è l'accordo: i negozi dovranno accettare i contanti 💶"
+  },
+  {
+   "id": "vcdC4n-x258",
+   "sezione": "economia",
+   "titolo": "Aumenti tabacchi e sigarette dall'11 dicembre: ecco il listino 🚬"
+  },
+  {
+   "id": "D-nirrgAJcE",
+   "sezione": "economia",
+   "titolo": "Riforma disabilità 2027: invalidità e legge 104, cosa cambia dal 1° gennaio ⚠️"
+  },
+  {
+   "id": "sHNqMt45uy4",
+   "sezione": "societa",
+   "titolo": "Terremoto Campi Flegrei 8 dicembre 2026: magnitudo 3.5, cosa sapere"
+  },
+  {
+   "id": "9YqqA-qPt08",
+   "sezione": "economia",
+   "titolo": "Tredicesima 2026: quanto ti arriva? Trova la tua riga 💶"
+  },
+  {
+   "id": "pd3xngpHYiA",
+   "sezione": "societa",
+   "titolo": "È morto Frank Miller: i film nati da lui 🎬"
+  },
+  {
+   "id": "2IJYlmt4cGs",
+   "sezione": "societa",
+   "titolo": "Buona festa dell'Immacolata! Oggi si fa l'albero 🎄"
+  },
   {
    "id": "BbmdQEYGdA4",
    "sezione": "economia",
