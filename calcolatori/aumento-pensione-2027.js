@@ -26,9 +26,9 @@
           + Math.max(0, p - 5 * MIN26) * .75;
     return { nuovo: p + a * R, quota: (a / p), fascia: p <= 4 * MIN26 ? 0 : p <= 5 * MIN26 ? 1 : 2 };
   }
-  function irpef(r) {
-    var t = 0;
-    [[0, 28000, .23], [28000, 50000, .33], [50000, 1e12, .43]].forEach(function (s) {
+  function irpef(r, s2) { // s2 = tetto del secondo scaglione (50.000 nel 2026; 55.000 nel 2027 con la Manovra, art. 9 ddl)
+    var t = 0; s2 = s2 || 50000;
+    [[0, 28000, .23], [28000, s2, .33], [s2, 1e12, .43]].forEach(function (s) {
       if (r > s[0]) t += (Math.min(r, s[1]) - s[0]) * s[2];
     });
     return t;
@@ -38,14 +38,14 @@
     if (r > 25000 && r <= 29000) d += 50;
     return d;
   }
-  function nettoMensile(m, add) {
-    var r = m * 13, t = Math.max(0, irpef(r) - detrazione(r));
+  function nettoMensile(m, add, s2) {
+    var r = m * 13, t = Math.max(0, irpef(r, s2) - detrazione(r));
     var ad = t > 0 ? r * add / 100 : 0; // addizionali: stima, non dovute se IRPEF netta = 0
     return (r - t - ad) / 13;
   }
   function calcola(p, reg, add) {
     var x = reg === 'a' ? nuovoAttuale(p) : nuovoManovra(p);
-    var n26 = nettoMensile(p, add), n27 = nettoMensile(x.nuovo, add);
+    var n26 = nettoMensile(p, add, 50000), n27 = nettoMensile(x.nuovo, add, reg === 'a' ? 50000 : 55000);
     return { lordo26: p, lordo27: x.nuovo, aumLordo: x.nuovo - p, pct: (x.nuovo / p - 1) * 100,
              netto26: n26, netto27: n27, aumNetto: n27 - n26, quota: x.quota, fascia: x.fascia };
   }
