@@ -55,7 +55,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var inp = $('lordo'), out = $('out'), add = $('add');
   function eur(n, dec) {
-    return n.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    var s = Math.abs(n).toFixed(dec).split('.'), i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (n < 0 ? '-' : '') + i + (dec ? ',' + s[1] : '');
   }
   function num(v) {
     v = String(v).trim().replace(/\s|€/g, '');
@@ -71,7 +72,7 @@
     if (!p || p < 100 || p > 30000) { out.innerHTML = '<span class="hint">Scrivi una cifra tra 100 e 30.000 euro lordi al mese.</span>'; return; }
     var c = calcola(p, reg(), +add.value);
     var fasciaTxt = c.lordo26 <= 4 * 611.85 + 1e-9 ? 'Aumento pieno: sei sotto i 2.447,40 € lordi.' :
-      (reg() === 'm' ? 'Sopra i 2.447,40 €: con la Manovra ti spetta il ' + Math.round(c.quota * 100) + '% del 3,2% su tutta la pensione.' :
+      (reg() === 'm' ? 'Sopra i 2.447,40 €: con la Manovra ti spetta ' + (Math.round(c.quota*100)===85?'l\'':'il ') + Math.round(c.quota * 100) + '% del 3,2% su tutta la pensione.' :
         'Sopra i 2.447,40 €: con le regole attuali l\'aumento è ridotto sulla parte alta.');
     var netNote = c.netto26 * 13 <= 8500 + 1e-6 && c.netto27 * 13 <= 8500 ? 'Sotto gli 8.500 € l\'anno non paghi IRPEF: l\'aumento ti arriva tutto.' : 'Il netto tiene conto di IRPEF e detrazione pensionati' + (+add.value ? ' e di una stima delle addizionali.' : ' (addizionali escluse).');
     out.innerHTML =
