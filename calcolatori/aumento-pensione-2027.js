@@ -3,9 +3,12 @@
   var MIN26 = 611.85;          // trattamento minimo 2026 (Circ. INPS 153/2025)
   var R = 0.032;               // rivalutazione provvisoria 2027
   // Fasce art. 55 ddl Bilancio 2027: [multiplo superiore, quota]
-  var FASCE = [[4, 1], [5, .85], [6, .53], [8, .47], [10, .37], [Infinity, .32]];
+  var FASCE_T = [[4, 1], [5, .85], [6, .53], [8, .47], [10, .37], [Infinity, .32]]; // testo iniziale
+  // Emendamento del governo depositato il 15/12/2026: 90% tra 4 e 5 volte, 60% tra 5 e 6 volte il minimo
+  var FASCE_E = [[4, 1], [5, .90], [6, .60], [8, .47], [10, .37], [Infinity, .32]];
 
-  function nuovoManovra(p) {
+  function nuovoManovra(p, FASCE) {
+    FASCE = FASCE || FASCE_E;
     var lo = 0, i;
     for (i = 0; i < FASCE.length; i++) {
       var hi = FASCE[i][0] * MIN26;
@@ -44,7 +47,7 @@
     return (r - t - ad) / 13;
   }
   function calcola(p, reg, add) {
-    var x = reg === 'a' ? nuovoAttuale(p) : nuovoManovra(p);
+    var x = reg === 'a' ? nuovoAttuale(p) : nuovoManovra(p, reg === 'm' ? FASCE_T : FASCE_E);
     var n26 = nettoMensile(p, add, 50000), n27 = nettoMensile(x.nuovo, add, reg === 'a' ? 50000 : 55000);
     return { lordo26: p, lordo27: x.nuovo, aumLordo: x.nuovo - p, pct: (x.nuovo / p - 1) * 100,
              netto26: n26, netto27: n27, aumNetto: n27 - n26, quota: x.quota, fascia: x.fascia };
@@ -65,14 +68,14 @@
     else v = v.replace(',', '.');
     return parseFloat(v);
   }
-  function reg() { var r = document.querySelector('input[name=reg]:checked'); return r ? r.value : 'm'; }
+  function reg() { var r = document.querySelector('input[name=reg]:checked'); return r ? r.value : 'e'; }
   function render() {
     var p = num(inp.value);
     if (!inp.value.trim()) { out.innerHTML = '<span class="hint">👆 Scrivi la tua pensione lorda o tocca un esempio.</span>'; return; }
     if (!p || p < 100 || p > 30000) { out.innerHTML = '<span class="hint">Scrivi una cifra tra 100 e 30.000 euro lordi al mese.</span>'; return; }
     var c = calcola(p, reg(), +add.value);
     var fasciaTxt = c.lordo26 <= 4 * 611.85 + 1e-9 ? 'Aumento pieno: sei sotto i 2.447,40 € lordi.' :
-      (reg() === 'm' ? 'Sopra i 2.447,40 €: con la Manovra ti spetta ' + (Math.round(c.quota*100)===85?'l\'':'il ') + Math.round(c.quota * 100) + '% del 3,2% su tutta la pensione.' :
+      (reg() !== 'a' ? 'Sopra i 2.447,40 €: con la Manovra ti spetta ' + ([85,80,90].indexOf(Math.round(c.quota*100))>=0?'l\'':'il ') + Math.round(c.quota * 100) + '% del 3,2% su tutta la pensione.' :
         'Sopra i 2.447,40 €: con le regole attuali l\'aumento è ridotto sulla parte alta.');
     var netNote = c.netto26 * 13 <= 8500 + 1e-6 && c.netto27 * 13 <= 8500 ? 'Sotto gli 8.500 € l\'anno non paghi IRPEF: l\'aumento ti arriva tutto.' : 'Il netto tiene conto di IRPEF e detrazione pensionati' + (+add.value ? ' e di una stima delle addizionali.' : ' (addizionali escluse).');
     out.innerHTML =
