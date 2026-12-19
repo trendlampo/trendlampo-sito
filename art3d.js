@@ -204,9 +204,11 @@ const TEMI = {
     const rings = [];
     for (let i = -1; i <= 1; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.06, 10, 24), M.chrome()); r.position.set(i * 0.9, 1.6, 0.1); r.rotation.y = Math.PI / 2; g.add(r); rings.push(r); }
     const flips = [];
-    ['', ''].forEach((_, i) => {
+    // data-fogli: fogli che si sfogliano prima della pagina finale (dal primo visibile, separati da virgola); "no" = nessun foglio
+    const fogli = opt.fogli === undefined ? ['2026', '2025'] : (opt.fogli === 'no' || !opt.fogli.trim() ? [] : opt.fogli.split(',').map(x => x.trim()));
+    fogli.slice().reverse().forEach((txt, i) => {
       const piv = new THREE.Group(); piv.position.set(0, 1.5, 0.37 + i * 0.01);
-      const pm = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 3.0), new THREE.MeshStandardMaterial({ map: page(i ? '2026' : '2025'), roughness: 0.6, side: THREE.DoubleSide }));
+      const pm = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 3.0), new THREE.MeshStandardMaterial({ map: page(txt), roughness: 0.6, side: THREE.DoubleSide }));
       pm.position.y = -1.5; piv.add(pm); g.add(piv); flips.push(piv);
     });
     return {
@@ -215,7 +217,7 @@ const TEMI = {
         const a = clamp01((s - 0.1) / 1.1);
         g.position.set(0, 0.1 + Math.sin(s * 1.2) * 0.1, -36 * (1 - easeBack(a)));
         g.rotation.y = (1 - easeOut(a)) * 6 - 0.35 + Math.sin(s * 0.6) * 0.18; g.rotation.x = 0.08;
-        flips.forEach((f, i) => { const t = clamp01((s - 1.0 - (1 - i) * 0.35) / 0.4); f.rotation.x = -easeOut(t) * 3.0; f.visible = t < 1; });
+        flips.forEach((f, i) => { const t = clamp01((s - 1.0 - (flips.length - 1 - i) * 0.35) / 0.4); f.rotation.x = -easeOut(t) * 3.0; f.visible = t < 1; });
       }
     };
   },
