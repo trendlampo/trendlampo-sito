@@ -71,6 +71,14 @@
  ],
  "articoli": [
   {
+   "file": "pensione-reversibilita-2027-nuove-soglie-tagli.html",
+   "sotto": "Pensioni",
+   "titolo": "Pensione di reversibilità 2027: le nuove soglie di reddito, trova la tua riga",
+   "testo": "Dal 1° gennaio salgono i limiti: fino a 24.625 euro la reversibilità è intera, poi taglio del 25%, 40% e 50%. Nel 2026 il limite era 23.862 euro.",
+   "data": "2026-12-20",
+   "sezione": "economia"
+  },
+  {
    "file": "pensione-gennaio-2027-rimborso-o-trattenuta-conguaglio-tasse.html",
    "sotto": "Pensioni",
    "titolo": "Pensione gennaio 2027: rimborso o trattenuta? Il conguaglio delle tasse, riga per riga",
@@ -504,6 +512,11 @@
   }
  ],
  "video": [
+  {
+   "id": "XlE8GtahjF4",
+   "sezione": "economia",
+   "titolo": "Pensione di reversibilità 2027: le nuove soglie, trova la tua riga 👵"
+  },
   {
    "id": "YiGfu3mH2vo",
    "sezione": "economia",
