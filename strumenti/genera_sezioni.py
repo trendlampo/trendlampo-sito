@@ -157,7 +157,7 @@ for s in SEZ:
 <footer>
   <div class="in">
     <span><strong style="color:#fff;font-style:italic">⚡ TREND LAMPO</strong> · La notizia che ti serve, in un lampo.</span>
-    <span><a href="/chi-siamo/">Chi siamo</a> · <a href="/">trendlampo.it</a></span>
+    <span><a href="/privacy/">Privacy e cookie</a> · <a href="/chi-siamo/">Chi siamo</a> · <a href="/">trendlampo.it</a></span>
   </div>
 </footer>
 <script>
