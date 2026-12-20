@@ -71,6 +71,78 @@
  ],
  "articoli": [
   {
+   "file": "pensione-gennaio-2027-rimborso-o-trattenuta-conguaglio-tasse.html",
+   "sotto": "Pensioni",
+   "titolo": "Pensione gennaio 2027: rimborso o trattenuta? Il conguaglio delle tasse, riga per riga",
+   "testo": "Chi ha pagato troppe tasse nel 2026 riceve il rimborso a gennaio, chi ne ha pagate poche paga a gennaio e febbraio. A rate fino a novembre con pensione fino a 18.000 euro.",
+   "data": "2026-12-20",
+   "sezione": "economia"
+  },
+  {
+   "file": "cedolino-pensione-gennaio-2027-perche-meno-soldi.html",
+   "sotto": "Pensioni",
+   "titolo": "Cedolino pensione gennaio 2027: perché vedi meno soldi anche con l'aumento",
+   "testo": "Pagamento il 4 alle Poste e il 5 in banca, aumento del 3,2%, ma ripartono addizionali e conguaglio delle tasse 2026. Voce per voce.",
+   "data": "2026-12-19",
+   "sezione": "economia"
+  },
+  {
+   "file": "proroga-carta-identita-cartacea-31-dicembre-2027-milleproroghe.html",
+   "sotto": "Servizi",
+   "titolo": "Proroga carta d'identità cartacea: valida fino al 31 dicembre 2027",
+   "testo": "La bozza del Milleproroghe la allunga di 11 mesi, solo in Italia. Per l'estero non vale dal 3 agosto 2026. E nel 2027 le multe non aumentano.",
+   "data": "2026-12-18",
+   "sezione": "societa"
+  },
+  {
+   "file": "influenza-2026-regione-per-regione-dati-iss.html",
+   "sotto": "Prevenzione",
+   "titolo": "Influenza 2026 regione per regione: dove corre di più (dati ISS)",
+   "testo": "Liguria e Campania in testa, ma in Italia i casi sono meno dell'anno scorso: 11,7 ogni 1.000 contro 15,2. La tabella con gli over 65.",
+   "data": "2026-12-18",
+   "sezione": "salute"
+  },
+  {
+   "file": "scadenze-gennaio-2027-pensione-isee-canone-rai-saldi.html",
+   "sotto": "Calendario",
+   "titolo": "Scadenze di gennaio 2027: tutte le date da segnare",
+   "testo": "Pensione il 4 alle Poste e il 5 in banca, ISEE 2027 dal 1° gennaio, saldi dal 5, canone Rai e bollo entro fine mese.",
+   "data": "2026-12-17",
+   "sezione": "economia"
+  },
+  {
+   "file": "bonifici-fermi-natale-2026-date-bonifico-istantaneo.html",
+   "sotto": "Banca",
+   "titolo": "Bonifici fermi a Natale 2026: le date in cui il bonifico non parte",
+   "testo": "Dal 25 al 27 dicembre e dall'1 al 3 gennaio il bonifico ordinario è fermo. L'istantaneo funziona sempre e costa uguale.",
+   "data": "2026-12-17",
+   "sezione": "economia"
+  },
+  {
+   "file": "bonus-bollette-2027-sconto-luce-60-euro-non-cambiare-fornitore.html",
+   "sotto": "Bollette",
+   "titolo": "Bonus bollette 2027: sconto luce fino a 60 €, ma non cambiare fornitore",
+   "testo": "Confermato dall'ARERA anche nel 2027. ISEE fino a 25.000 €, niente domanda. Ma serve lo stesso fornitore il 1° gennaio e il 1° luglio.",
+   "data": "2026-12-16",
+   "sezione": "economia"
+  },
+  {
+   "file": "quota-64-requisiti-pensione-64-anni-manovra-2027.html",
+   "sotto": "Pensioni",
+   "titolo": "Quota 64: pensione a 64 anni, ecco i requisiti",
+   "testo": "Nella Manovra 2027: 64 anni e 39 anni di contributi (38 per le donne) entro il 31/12/2026, uscita da maggio 2027. Non è ancora legge.",
+   "data": "2026-12-15",
+   "sezione": "economia"
+  },
+  {
+   "file": "scioperi-natale-2026-tregua-sciopero-italo-16-dicembre.html",
+   "sotto": "Scioperi e trasporti",
+   "titolo": "Scioperi Natale 2026: domani Italo, poi tregua fino al 7 gennaio",
+   "testo": "Sciopero Italo il 16 dicembre, 23 ore dalle 3:00. Poi niente scioperi: treni e aerei dal 18 dicembre al 7 gennaio, bus e metro dal 17.",
+   "data": "2026-12-15",
+   "sezione": "societa"
+  },
+  {
    "file": "euro-digitale-accordo-ue-contanti-negozi.html",
    "sotto": "Soldi e cripto",
    "titolo": "Euro digitale, c'è l'accordo: i negozi dovranno accettare i contanti",
@@ -432,6 +504,86 @@
   }
  ],
  "video": [
+  {
+   "id": "YiGfu3mH2vo",
+   "sezione": "economia",
+   "titolo": "Pensione gennaio 2027: rimborso o trattenuta? Trova la tua riga 💶"
+  },
+  {
+   "id": "LD2XhNrEXuM",
+   "sezione": "economia",
+   "titolo": "Cedolino pensione gennaio 2027: perché vedi meno soldi 📉"
+  },
+  {
+   "id": "vpH1U-VdL-w",
+   "sezione": "salute",
+   "titolo": "Influenza 2026: regione per regione, dove corre di più 🤒"
+  },
+  {
+   "id": "07lOSOhflO4",
+   "sezione": "societa",
+   "titolo": "Proroga carta d'identità cartacea: valida fino al 31/12/2027 🪪"
+  },
+  {
+   "id": "l2iZWPZ6P-c",
+   "sezione": "societa",
+   "titolo": "Meteo weekend 19-20 dicembre: città per città 🌧️"
+  },
+  {
+   "id": "f31R054Teag",
+   "sezione": "auto-e-strade",
+   "titolo": "Bollo auto 2027: lo paghi a dicembre? Dipende da quando scade 🚗"
+  },
+  {
+   "id": "veIKEKpxKLU",
+   "sezione": "economia",
+   "titolo": "Bonifici fermi a Natale 2026: i giorni in cui non partono 🏦"
+  },
+  {
+   "id": "LtdKM_oHBfQ",
+   "sezione": "economia",
+   "titolo": "Rivalutazione pensioni 2027: aumento più alto sopra 2.447 € 👴"
+  },
+  {
+   "id": "Rg50FuL3if0",
+   "sezione": "economia",
+   "titolo": "Bonus bollette 2027: NON cambiare fornitore della luce ⚡"
+  },
+  {
+   "id": "2DV8z30nyyQ",
+   "sezione": "economia",
+   "titolo": "Quota 64: rientri o no? Le 3 trappole che in pochi dicono ⚠️"
+  },
+  {
+   "id": "ACJlVnXw0Hc",
+   "sezione": "economia",
+   "titolo": "Bolletta della luce: quanto ti costa ogni elettrodomestico al mese? ⚡"
+  },
+  {
+   "id": "IH0YMMR2CSg",
+   "sezione": "societa",
+   "titolo": "Termosifoni 2026: quante ore puoi accenderli nella tua città? 🔥"
+  },
+  {
+   "id": "GgF7b4luG8Q",
+   "sezione": "economia",
+   "titolo": "Quota 64: pensione a 64 anni da maggio 2027, i requisiti 👴"
+  },
+  {
+   "id": "a0wPDEGpSVk",
+   "sezione": "economia",
+   "titolo": "Pensione minima dal 2002 a oggi: quanto è cresciuta? 📈"
+  },
+  {
+   "id": "tG68J8sooq8",
+   "sezione": "societa",
+   "titolo": "Scioperi Natale 2026: dal 18 dicembre stop fino al 7 gennaio 🚆"
+  },
+  {
+   "id": "M7cxFfXOQJw",
+   "sezione": "economia",
+   "titolo": "Vecchie lire: quanto valgono oggi in euro? Trova la tua 💶"
+  },
   {
    "id": "8DsMZbMc4jo",
    "sezione": "economia",

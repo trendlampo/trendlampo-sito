@@ -92,7 +92,25 @@ header .in,main{max-width:1180px}
 .altre{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 @media(max-width:700px){nav .menu{width:100%;margin-left:0}nav .menu a{padding:8px 10px;font-size:14px}}
 </style>'''
-HEAD_TAIL = TPL_HEAD[TPL_HEAD.index('<link rel="manifest"'):TPL_HEAD.index('</head>')]
+# Coda dell'intestazione uguale per tutte le pagine di sezione (niente dati dell'articolo modello)
+HEAD_COMUNE = '''<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFD400">
+<link rel="icon" type="image/png" sizes="48x48" href="/icone/favicon-48.png">
+<link rel="apple-touch-icon" href="/icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trend Lampo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+'''
+ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4440783074052637" crossorigin="anonymous"></script>\n'
+
+
+def head_tail(sid):
+    return (HEAD_COMUNE
+            + f'<meta property="og:image" content="https://trendlampo.it/img/og/{sid}.jpg">\n'
+            + '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            + '<meta name="twitter:card" content="summary_large_image">\n' + ADSENSE)
+
 
 for s in SEZ:
     arts = [a for a in ART if a['sezione'] == s['id']]
@@ -117,7 +135,7 @@ for s in SEZ:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
 {STYLE}
-{HEAD_TAIL}</head>
+{head_tail(s["id"])}</head>
 <body>
 <nav aria-label="Sezioni">
   <div class="in">
@@ -191,7 +209,7 @@ ix = re.sub(r'<div class="links">.*?</div>', nav_new, ix, count=1, flags=re.S)
 
 blocchi = []
 for k, s in enumerate(SEZ):
-    arts = [a for a in ART if a['sezione'] == s['id']][:4 if k == 0 else 3]
+    arts = [a for a in ART if a['sezione'] == s['id']][:10 if k == 0 else 5]
     chips = ''.join(f'<a href="/{s["id"]}/#{e(x)}">{e(x)}</a>' for x in s['sotto'])
     if arts:
         corpo = '<div class="arts">\n      ' + '\n      '.join(card(a) for a in arts) + '\n    </div>'
