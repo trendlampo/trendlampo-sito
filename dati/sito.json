@@ -71,6 +71,13 @@
  ],
  "strumenti": [
   {
+   "file": "calcolatori/pieno-benzina-diesel-quanto-spendi.html",
+   "emoji": "⛽",
+   "titolo": "Pieno di benzina: quanto spendi nella tua regione?",
+   "testo": "Regione, carburante e litri: il tuo pieno oggi, in autostrada e al mese",
+   "sezione": "auto-e-strade"
+  },
+  {
    "file": "calcolatori/reversibilita-2027-taglio-redditi.html",
    "emoji": "👵",
    "titolo": "Reversibilità 2027: te la tagliano?",

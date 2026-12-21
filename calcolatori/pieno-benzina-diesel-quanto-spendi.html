@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pieno di benzina e diesel: quanto spendi nella tua regione oggi | Trend Lampo</title>
+<meta name="description" content="Scegli la tua regione e il carburante: vedi quanto costa il tuo pieno oggi con i prezzi medi del Ministero, quanto in più in autostrada e quanto spendi al mese. Gratis, nessun dato inviato.">
+<link rel="canonical" href="https://trendlampo.it/calcolatori/pieno-benzina-diesel-quanto-spendi.html">
+<meta property="og:title" content="Pieno di benzina e diesel: quanto spendi nella tua regione?">
+<meta property="og:description" content="Regione, carburante e litri: il costo del tuo pieno oggi, in autostrada e al mese.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trendlampo.it/calcolatori/pieno-benzina-diesel-quanto-spendi.html">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#FFD400;--k:#0b0b0b;--w:#fff;--g:#f3f1ea;--m:#4a4a46;--ok:#1f9d55;--no:#d62f35}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--w);color:var(--k);font:500 17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{background:var(--k);color:var(--w)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{text-decoration:none;font-weight:900;font-style:italic;font-size:20px}
+.brand b{background:var(--y);color:var(--k);padding:2px 8px;border-radius:4px}
+nav .back{margin-left:auto;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:6px}
+nav .back:hover{background:#222}
+header{background:var(--k);color:var(--w);padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header .in,main{max-width:760px;margin:0 auto}
+.kick{display:inline-block;background:var(--y);color:var(--k);font-weight:900;font-size:14px;padding:3px 10px;border-radius:4px}
+h1{font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:1.05;font-size:clamp(32px,6vw,54px);margin:14px 0 12px;color:var(--y);text-wrap:balance}
+.dek{font-size:19px;margin:0;max-width:46ch;color:#e9e7df}
+.meta{margin-top:14px;font-size:14px;color:#bdbab0}
+main{padding:24px max(5vw,16px) 56px}
+h2{font-weight:900;font-style:italic;font-size:clamp(23px,3.4vw,29px);line-height:1.15;margin:40px 0 12px}
+p{margin:0 0 14px}
+.calc{background:var(--k);color:var(--w);border-radius:18px;padding:clamp(18px,4vw,28px);margin:6px 0 18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.calc label{display:block;font-weight:900;font-size:18px;margin:0 0 8px;color:var(--y)}
+.calc .row{display:flex;gap:10px;align-items:stretch}
+.calc input[type=text]{flex:1;font:900 30px Montserrat,sans-serif;padding:12px 16px;border-radius:12px;border:3px solid var(--y);background:#151515;color:var(--w);width:100%}
+.calc input[type=text]:focus{outline:4px solid #fff3;outline-offset:2px}
+.euro{display:flex;align-items:center;font-weight:900;font-size:28px;color:var(--y);padding:0 4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.quick button{font:700 15px Montserrat,sans-serif;background:#1d1d1d;color:var(--w);border:2px solid #333;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
+.quick button:hover{border-color:var(--y)}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.opt{background:#151515;border:2px solid #2b2b2b;border-radius:12px;padding:10px 12px}
+.opt .t{font-weight:900;font-size:14px;color:#d8d5cc;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{margin:0;font:700 14px Montserrat,sans-serif;color:var(--w);display:flex;align-items:center;gap:6px;background:#222;border-radius:8px;padding:6px 10px;cursor:pointer}
+.seg input{accent-color:var(--y)}
+.opt select{width:100%;font:700 15px Montserrat,sans-serif;padding:8px;border-radius:8px;background:#222;color:#fff;border:1px solid #444}
+.out{margin-top:18px;border-radius:14px;background:var(--y);color:var(--k);padding:18px 18px 16px;min-height:120px}
+.out .hint{font-weight:700}
+.big{font-weight:900;font-style:italic;font-size:clamp(38px,8vw,58px);line-height:1;letter-spacing:-.02em}
+.big small{font-size:.42em;font-style:normal;letter-spacing:0}
+.sub{font-weight:700;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.cell{background:#fff8c2;border-radius:10px;padding:10px 12px}
+.cell .l{font-size:13px;font-weight:700;color:#3a3a30}
+.cell .v{font-weight:900;font-size:21px}
+.note{font-size:14px;margin-top:12px;font-weight:600}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:900;border:3px solid var(--k);font-family:Montserrat,sans-serif;font-size:16px;cursor:pointer}
+.btn.d{background:var(--k);color:var(--w)}
+.btn.l{background:var(--w);color:var(--k)}
+.btn.wa{background:#25D366;border-color:#128C7E;color:#062b17}
+.box{background:var(--g);border-radius:14px;padding:18px 20px;margin:18px 0}
+.box strong{font-weight:900}
+.warn{border-left:6px solid var(--no)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ddd8c8;vertical-align:top}
+th{font-weight:900}
+td.n,th.n{text-align:right;white-space:nowrap}
+.src{font-size:15px;color:var(--m)}
+.src li{margin-bottom:6px;overflow-wrap:anywhere}
+details{background:var(--g);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{font-weight:900;cursor:pointer}
+footer{background:var(--k);color:#cfcfc8;font-size:14px;padding:24px max(5vw,16px)}
+footer .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--y);text-decoration:none;font-weight:700}
+@media(max-width:600px){.opts,.grid{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+.calc input[type=date],.calc input[type=number]{font:900 24px Montserrat,sans-serif;padding:10px 14px;border-radius:12px;border:3px solid var(--y);background:#151515;color:var(--w);width:100%;color-scheme:dark}
+.f{margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.res{margin-top:18px;display:grid;gap:10px}
+.r{border-radius:14px;padding:14px 16px;background:#fff;color:var(--k);border-left:10px solid #999}
+.r.si{border-left-color:var(--ok)} .r.no{border-left-color:var(--no)} .r.forse{border-left-color:#e3a008}
+.r .h{font-weight:900;font-size:19px} .r .d{font-size:15px;margin-top:4px}
+.badge{display:inline-block;font-weight:900;font-size:13px;padding:2px 8px;border-radius:6px;margin-right:6px;color:#fff}
+.si .badge{background:var(--ok)} .no .badge{background:var(--no)} .forse .badge{background:#b7791f}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.calc select{font:700 17px Montserrat,sans-serif;padding:12px 14px;border-radius:12px;border:3px solid var(--y);background:#151515;color:var(--w);width:100%}
+.calc .chk{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--w);cursor:pointer;margin:0}
+.calc .chk input{width:22px;height:22px;accent-color:var(--y);flex:none}
+.sm{font-size:14px;color:#cfcbc0;margin-top:6px}
+.r a{font-weight:900}
+.out a{font-weight:900}
+[hidden]{display:none!important}
+.grp{font-weight:900;font-size:14px;color:var(--y);margin:18px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.el{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) auto;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b2b2b}
+.calc .el .nome{margin:0;font:700 16px Montserrat,sans-serif;color:var(--w);display:flex;align-items:center;gap:8px;cursor:pointer}
+.el .nome input{width:20px;height:20px;accent-color:var(--y);flex:none}
+.el .uso{display:flex;align-items:center;gap:8px;font-size:14px;color:#cfcbc0}
+.calc .el .uso input[type=number]{font:900 18px Montserrat,sans-serif;width:78px;padding:6px 8px;border-radius:8px;border:2px solid var(--y);background:#151515;color:var(--w)}
+.el .costo{font-weight:900;font-size:18px;color:var(--y);white-space:nowrap;text-align:right;min-width:86px}
+.el.off .costo,.el.off .uso{opacity:.4}
+@media(max-width:600px){.el{grid-template-columns:minmax(0,1fr) auto}.el .uso{grid-column:1/-1;grid-row:2}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="/icone/favicon-48.png">
+<link rel="apple-touch-icon" href="/icone/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto costa un pieno di benzina oggi?", "acceptedAnswer": {"@type": "Answer", "text": "Con la media Italia del 21 dicembre 2026 (1,867 euro al litro, self, fuori autostrada) un pieno da 50 litri costa 93,35 euro. Il diesel (2,129 euro al litro) costa 106,45 euro."}}, {"@type": "Question", "name": "In quale regione la benzina costa meno?", "acceptedAnswer": {"@type": "Answer", "text": "Il 21 dicembre 2026 la benzina self costa meno in Lombardia (1,855 euro al litro) e di più in Basilicata (1,896). Il diesel costa meno in Campania (2,112) e di più in Molise (2,148)."}}, {"@type": "Question", "name": "Quanto costa in più fare il pieno in autostrada?", "acceptedAnswer": {"@type": "Answer", "text": "In autostrada la media self è 1,910 euro al litro per la benzina e 2,165 per il diesel: per 50 litri circa 2,15 euro in più di benzina e 1,80 euro in più di diesel rispetto alla media fuori autostrada."}}, {"@type": "Question", "name": "Il prezzo è uguale in tutti i distributori?", "acceptedAnswer": {"@type": "Answer", "text": "No. Questi sono prezzi medi: ogni distributore ha il suo prezzo e lo può cambiare ogni giorno. Il prezzo del singolo impianto si trova su Osservaprezzi carburanti del Ministero."}}, {"@type": "Question", "name": "Ogni quanto aggiornate i prezzi?", "acceptedAnswer": {"@type": "Answer", "text": "I prezzi medi li pubblica il Ministero delle Imprese ogni mattina. Sullo strumento trovi sempre in alto la data e l'ora dei dati usati."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pieno di benzina e diesel: quanto spendi nella tua regione", "url": "https://trendlampo.it/calcolatori/pieno-benzina-diesel-quanto-spendi.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Tutti", "inLanguage": "it", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<meta property="og:image" content="https://trendlampo.it/img/og/calcolatori-pieno-benzina-diesel-quanto-spendi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4440783074052637" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav aria-label="Menu">
+  <div class="in">
+    <a class="brand" href="/"><b>⚡ TREND</b> LAMPO</a>
+    <a class="back" href="/calcolatori/">← Tutti i calcolatori</a>
+  </div>
+</nav>
+<header>
+  <div class="in">
+    <span class="kick">Calcolatore · Carburanti</span>
+    <h1>Pieno di benzina e diesel: quanto spendi nella tua regione?</h1>
+    <p class="dek">Scegli regione e carburante: vedi quanto costa il tuo pieno oggi, quanto in più in autostrada e quanto spendi al mese.</p>
+    <div class="meta">Prezzi medi del Ministero (MIMIT) del <b class="quando">21 dicembre 2026, ore 8:00</b> · Gratis, nessun dato inviato.</div>
+  </div>
+</header>
+<main>
+  <section class="calc" aria-label="Calcola il tuo pieno">
+    <div class="f"><label for="reg">La tua regione</label><select id="reg"></select></div>
+    <div class="f"><label id="lcarb">Che carburante usi?</label>
+      <div class="seg" role="radiogroup" aria-labelledby="lcarb"><label><input type="radio" name="carb" value="0" checked> Benzina</label><label><input type="radio" name="carb" value="1"> Diesel</label><label><input type="radio" name="carb" value="2"> GPL</label></div></div>
+    <div class="f"><label id="lmodo">Come fai di solito il pieno?</label>
+      <div class="seg" role="radiogroup" aria-labelledby="lmodo"><label><input type="radio" name="modo" value="litri" checked> So quanti litri metto</label><label><input type="radio" name="modo" value="euro"> Metto sempre gli stessi euro</label></div></div>
+    <div class="f" id="fl"><label for="litri">Litri del pieno</label><input id="litri" type="number" inputmode="decimal" min="1" max="200" step="any" value="50">
+      <div class="quick"><button type="button" data-l="30">30 litri</button><button type="button" data-l="40">40 litri</button><button type="button" data-l="50">50 litri</button><button type="button" data-l="60">60 litri</button></div></div>
+    <div class="f" id="fe" hidden><label for="euro">Euro che metti</label><input id="euro" type="number" inputmode="decimal" min="1" step="any" value="50">
+      <div class="quick"><button type="button" data-e="20">20 €</button><button type="button" data-e="30">30 €</button><button type="button" data-e="50">50 €</button><button type="button" data-e="70">70 €</button></div></div>
+    <div class="f"><label for="pieni">Quanti pieni fai al mese? <span style="font-weight:700;color:#cfcbc0;font-size:15px">(facoltativo)</span></label><input id="pieni" type="number" inputmode="numeric" min="0" max="31" step="1" value="2"></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="res" id="res"></div>
+    <div class="share">
+      <a class="btn wa" href="https://wa.me/?text=Quanto%20spendi%20di%20pieno%20nella%20tua%20regione%3F%20Calcolalo%20qui%3A%20https%3A%2F%2Ftrendlampo.it%2Fcalcolatori%2Fpieno-benzina-diesel-quanto-spendi.html" target="_blank" rel="noopener">📲 Mandalo su WhatsApp</a>
+      <button class="btn l" type="button" id="cp">🔗 Copia il link</button>
+    </div>
+  </section>
+  <div class="box" id="video"><strong>Guarda lo Short con la tabella:</strong> tutte le regioni in 45 secondi. <a href="https://www.youtube.com/@TrendLampo/shorts" target="_blank" rel="noopener">Vai al video →</a></div>
+  <h2>Prezzi medi regione per regione</h2>
+  <p>Prezzi medi fuori autostrada in euro al litro: benzina e diesel self service, GPL servito. Dati del Ministero delle Imprese (MIMIT) del 21 dicembre 2026, ore 8:00. In verde il prezzo più basso, in rosso il più alto.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Regione</th><th class="n">Benzina</th><th class="n">Diesel</th><th class="n">GPL</th></tr></thead>
+    <tbody>
+      <tr><td>Abruzzo</td><td class="n">1,876</td><td class="n">2,138</td><td class="n">0,839</td></tr>
+      <tr><td>Basilicata</td><td class="n">1,896</td><td class="n">2,136</td><td class="n">0,835</td></tr>
+      <tr><td>Calabria</td><td class="n">1,879</td><td class="n">2,143</td><td class="n">0,858</td></tr>
+      <tr><td>Campania</td><td class="n">1,863</td><td class="n">2,112</td><td class="n">0,805</td></tr>
+      <tr><td>Emilia-Romagna</td><td class="n">1,862</td><td class="n">2,130</td><td class="n">0,841</td></tr>
+      <tr><td>Friuli Venezia Giulia</td><td class="n">1,874</td><td class="n">2,139</td><td class="n">0,844</td></tr>
+      <tr><td>Lazio</td><td class="n">1,871</td><td class="n">2,132</td><td class="n">0,823</td></tr>
+      <tr><td>Liguria</td><td class="n">1,866</td><td class="n">2,132</td><td class="n">0,896</td></tr>
+      <tr><td>Lombardia</td><td class="n">1,855</td><td class="n">2,120</td><td class="n">0,840</td></tr>
+      <tr><td>Marche</td><td class="n">1,870</td><td class="n">2,133</td><td class="n">0,870</td></tr>
+      <tr><td>Molise</td><td class="n">1,889</td><td class="n">2,148</td><td class="n">0,846</td></tr>
+      <tr><td>Piemonte</td><td class="n">1,861</td><td class="n">2,128</td><td class="n">0,833</td></tr>
+      <tr><td>Puglia</td><td class="n">1,874</td><td class="n">2,124</td><td class="n">0,812</td></tr>
+      <tr><td>Sardegna</td><td class="n">1,878</td><td class="n">2,140</td><td class="n">0,896</td></tr>
+      <tr><td>Sicilia</td><td class="n">1,874</td><td class="n">2,134</td><td class="n">0,865</td></tr>
+      <tr><td>Toscana</td><td class="n">1,874</td><td class="n">2,133</td><td class="n">0,842</td></tr>
+      <tr><td>Prov. di Bolzano</td><td class="n">1,883</td><td class="n">2,145</td><td class="n">0,905</td></tr>
+      <tr><td>Prov. di Trento</td><td class="n">1,869</td><td class="n">2,135</td><td class="n">0,873</td></tr>
+      <tr><td>Umbria</td><td class="n">1,881</td><td class="n">2,140</td><td class="n">0,856</td></tr>
+      <tr><td>Valle d&#x27;Aosta</td><td class="n">1,876</td><td class="n">2,146</td><td class="n">0,919</td></tr>
+      <tr><td>Veneto</td><td class="n">1,857</td><td class="n">2,123</td><td class="n">0,853</td></tr>
+      <tr><th>Media Italia</th><th class="n">1,867</th><th class="n">2,129</th><th class="n">0,840</th></tr>
+      <tr><td>In autostrada (media)</td><td class="n">1,910</td><td class="n">2,165</td><td class="n">0,934</td></tr>
+    </tbody></table></div>
+  <div class="box"><strong>Ai minimi da mesi.</strong> La benzina è ai livelli più bassi dal 9 luglio, il diesel dal 22 agosto. Rispetto al 30 novembre un pieno da 50 litri costa 2,50 euro in meno di benzina e 2,80 euro in meno di diesel (medie Italia).</div>
+  <h2>Domande frequenti</h2>
+  <details><summary>Quanto costa un pieno di benzina oggi?</summary><p>Con la media Italia del 21 dicembre 2026 (1,867 euro al litro, self, fuori autostrada) un pieno da 50 litri costa 93,35 euro. Il diesel (2,129 euro al litro) costa 106,45 euro.</p></details>
+  <details><summary>In quale regione la benzina costa meno?</summary><p>Il 21 dicembre 2026 la benzina self costa meno in Lombardia (1,855 euro al litro) e di più in Basilicata (1,896). Il diesel costa meno in Campania (2,112) e di più in Molise (2,148).</p></details>
+  <details><summary>Quanto costa in più fare il pieno in autostrada?</summary><p>In autostrada la media self è 1,910 euro al litro per la benzina e 2,165 per il diesel: per 50 litri circa 2,15 euro in più di benzina e 1,80 euro in più di diesel rispetto alla media fuori autostrada.</p></details>
+  <details><summary>Il prezzo è uguale in tutti i distributori?</summary><p>No. Questi sono prezzi medi: ogni distributore ha il suo prezzo e lo può cambiare ogni giorno. Il prezzo del singolo impianto si trova su Osservaprezzi carburanti del Ministero.</p></details>
+  <details><summary>Ogni quanto aggiornate i prezzi?</summary><p>I prezzi medi li pubblica il Ministero delle Imprese ogni mattina. Sullo strumento trovi sempre in alto la data e l&#x27;ora dei dati usati.</p></details>
+  <div class="condividi" style="margin:22px 0"><p style="font-weight:900;font-size:18px;margin:0 0 10px">Ti è stato utile? Mandalo a chi parte in macchina 👇</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://wa.me/?text=Quanto%20spendi%20di%20pieno%20nella%20tua%20regione%3F%20Calcolalo%20qui%3A%20https%3A%2F%2Ftrendlampo.it%2Fcalcolatori%2Fpieno-benzina-diesel-quanto-spendi.html" target="_blank" rel="noopener" style="flex:1 1 220px;display:block;color:#fff;font-weight:900;font-size:19px;text-align:center;padding:16px 12px;border-radius:12px;text-decoration:none;background:#1fa855">📲 Mandalo su WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrendlampo.it%2Fcalcolatori%2Fpieno-benzina-diesel-quanto-spendi.html" target="_blank" rel="noopener" style="flex:1 1 220px;display:block;color:#fff;font-weight:900;font-size:19px;text-align:center;padding:16px 12px;border-radius:12px;text-decoration:none;background:#1877F2">Condividi su Facebook</a></div></div>
+  <div class="wa-canale" style="margin:18px 0 26px;padding:16px;border-radius:14px;background:#e9f9ef;border:2px solid #1fa855"><p style="font-weight:900;font-size:18px;margin:0 0 6px">🔔 Le notizie che ti servono, direttamente su WhatsApp</p><p style="margin:0 0 12px;font-size:16px">Pensioni, bonus, scadenze: ti avvisiamo noi. Gratis, nessuno vede il tuo numero.</p><a href="https://whatsapp.com/channel/0029Vb9BuSx8PgsFJSckbb04" target="_blank" rel="noopener" style="display:block;color:#fff;font-weight:900;font-size:19px;text-align:center;padding:16px 12px;border-radius:12px;text-decoration:none;background:#1fa855">✅ Segui il canale Trend Lampo</a></div>
+  <div class="box"><strong>Hai un'auto?</strong> Controlla anche se nel 2027 paghi il bollo con il <a href="/calcolatori/bollo-auto-2027-esenzione.html">calcolatore del bollo auto 2027</a> e quanto costa una multa con <a href="/calcolatori/multa-quanto-pago.html">Multa: quanto pago?</a></div>
+  <h2>Fonti</h2>
+  <ul class="src">
+    <li>Ministero delle Imprese e del Made in Italy – <a href="https://carburanti.mise.gov.it/ospzSearch/home" target="_blank" rel="noopener">Osservaprezzi carburanti</a> (prezzi dei singoli distributori)</li>
+    <li>Automoto.it, 21 dicembre 2026 – <a href="https://www.automoto.it/news/prezzi-carburanti-oggi-21-dicembre-bella-sorpresa-per-chi-viaggia-a-natale-ma-una-disparita-resta-pesante.html" target="_blank" rel="noopener">prezzi medi regionali MIMIT delle ore 8:00</a></li>
+    <li>Quattroruote, 21 dicembre 2026 – <a href="https://www.quattroruote.it/news/mercato/2026/12/21/carburanti_diesel_benzina_petrolio.html" target="_blank" rel="noopener">medie nazionali e in autostrada</a></li>
+    <li>RDS, 21 dicembre 2026 – <a href="https://www.rds.it/scopri/magazine/attualita/prezzi-benzina-diesel-natale-2026-pieno" target="_blank" rel="noopener">quanto costa il pieno, confronto con il 30 novembre</a></li>
+  </ul>
+</main>
+<footer>
+  <div class="in">
+    <span><strong style="color:#fff;font-style:italic">⚡ TREND LAMPO</strong> · Notizie lampo dall'Italia</span>
+    <span><a href="/calcolatori/">Calcolatori</a> · <a href="/privacy/">Privacy e cookie</a> · <a href="/chi-siamo/">Chi siamo</a> · <a href="/">trendlampo.it</a></span>
+  </div>
+</footer>
+<script src="/calcolatori/pieno-benzina-diesel-prezzi.js"></script>
+<script src="/calcolatori/pieno-benzina-diesel-quanto-spendi.js"></script>
+<script data-goatcounter="https://trendlampo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
