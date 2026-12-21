@@ -109,6 +109,25 @@ nav .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max
 .links a[aria-current=page]{background:var(--y);color:var(--k)}
 /* fine sezioni */
 
+/* strumenti (generato) */
+.str{background:#0b0b0b;color:#fff;padding:30px max(5vw,16px) 34px;border-bottom:6px solid #FFD400}
+.str .in{max-width:1180px;margin:0 auto;display:block}
+.str h2{font-family:Montserrat,sans-serif;font-weight:900;font-style:italic;font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;color:#FFD400}
+.str .str-dek{margin:8px 0 18px;font-size:17px;font-weight:600;color:#e8e8e8}
+.str-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.str-g a{display:flex;align-items:center;gap:14px;background:#1c1c1c;border:2px solid #333;border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none;min-height:76px;transition:border-color .12s,transform .12s}
+.str-g a:hover,.str-g a:focus-visible{border-color:#FFD400;transform:translateY(-2px)}
+.str-g .em{font-size:32px;line-height:1;flex:none}
+.str-g b{display:block;font-weight:900;font-size:17px;line-height:1.25;color:#FFD400}
+.str-g small{display:block;font-size:14px;line-height:1.35;color:#d6d6d6;margin-top:3px}
+.str-g .go{margin-left:auto;flex:none;font-weight:900;font-size:22px;color:#FFD400}
+.str-g .nw{display:inline-block;background:#FFD400;color:#0b0b0b;font-size:11px;font-weight:900;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:2px}
+.str{scroll-margin-top:70px}
+@media(max-width:700px){.str{scroll-margin-top:200px}.str-g{grid-template-columns:1fr}}
+@media(max-width:600px){.hero .stage{display:none}}
+.str-all{display:inline-block;margin-top:18px;background:#FFD400;color:#0b0b0b;font-weight:900;font-size:17px;padding:13px 20px;border-radius:10px;text-decoration:none}
+/* fine strumenti */
+
 /* latest */
 .latest{background:var(--g)}
 .lhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
@@ -246,7 +265,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
       <a href="/mondo/">Mondo</a>
       <a href="/sport/">Sport</a>
       <a href="/video.html">Video</a>
-      <a href="/calcolatori/">Calcolatori</a>
+      <a href="/calcolatori/" style="background:#FFD400;color:#0b0b0b;font-weight:900">🧮 Calcolatori</a>
       <a class="cta" href="https://www.youtube.com/@trendlampo?sub_confirmation=1" target="_blank" rel="noopener">Iscriviti</a>
     </div>
   </div>
@@ -259,8 +278,9 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
       <h1 class="disp"><span>La notizia</span><span>che ti serve,</span><span>in un <b>lampo</b>.</span></h1>
       <p class="lead">Short da 30-45 secondi su quello che sta succedendo in Italia adesso. Fatti verificati, cifre esatte, fonti in descrizione.</p>
       <div class="btns">
-        <a class="btn dark" href="https://www.youtube.com/@trendlampo" target="_blank" rel="noopener"><svg><use href="#yt"/></svg>Guarda su YouTube</a>
-        <a class="btn light" href="https://www.tiktok.com/@trendlampo" target="_blank" rel="noopener"><svg><use href="#tt"/></svg>Seguici su TikTok</a>
+        <a class="btn dark" href="#strumenti" style="background:#0b0b0b;color:#FFD400">🧮 Fai il tuo calcolo</a>
+        <a class="btn light" href="https://www.youtube.com/@trendlampo" target="_blank" rel="noopener"><svg><use href="#yt"/></svg>Guarda su YouTube</a>
+        
       </div>
     </div>
     <div class="stage" aria-hidden="true">
@@ -301,18 +321,24 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
   <span>⚡ Pensioni</span><span>⚡ Bollette</span><span>⚡ Codice della strada</span><span>⚡ Scioperi</span><span>⚡ Bonus e scadenze</span><span>⚡ Prezzi</span><span>⚡ Salute</span><span>⚡ Meteo estremo</span><span>⚡ Sport</span><span>⚡ Spettacolo</span>
 </div></div>
 
-<a class="calcban" href="/calcolatori/reversibilita-2027-taglio-redditi.html" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:center;background:#1a1a1a;color:#fff;text-decoration:none;padding:16px max(5vw,16px);border-top:4px solid #FFD400;font-family:Montserrat,sans-serif">
-  <span style="font-weight:900;font-style:italic;font-size:clamp(20px,3vw,28px);color:#FFD400">👵 Reversibilità 2027: te la tagliano?</span>
-  <span style="background:#FFD400;color:#0b0b0b;font-weight:900;padding:8px 16px;border-radius:8px">Calcola quanto prendi →</span>
-</a>
-<a class="calcban" href="/calcolatori/aumento-pensione-2027.html" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:center;background:#0b0b0b;color:#fff;text-decoration:none;padding:16px max(5vw,16px);border-top:4px solid #FFD400;border-bottom:4px solid #FFD400;font-family:Montserrat,sans-serif">
-  <span style="font-weight:900;font-style:italic;font-size:clamp(20px,3vw,28px);color:#FFD400">🧮 Quanto aumenta la TUA pensione a gennaio 2027?</span>
-  <span style="background:#FFD400;color:#0b0b0b;font-weight:900;padding:8px 16px;border-radius:8px">Calcolala in 10 secondi →</span>
-</a>
-<a class="calcban" href="/calcolatori/quota-64-rientri.html" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:center;background:#141414;color:#fff;text-decoration:none;padding:16px max(5vw,16px);border-bottom:4px solid #FFD400;font-family:Montserrat,sans-serif">
-  <span style="font-weight:900;font-style:italic;font-size:clamp(20px,3vw,28px);color:#FFD400">👴 Quota 64: rientri o no?</span>
-  <span style="background:#FFD400;color:#0b0b0b;font-weight:900;padding:8px 16px;border-radius:8px">Fai la verifica →</span>
-</a>
+<!-- STRUMENTI:INIZIO (generato da strumenti/genera_sezioni.py, non modificare a mano) -->
+<section class="str" id="strumenti" aria-labelledby="str-h">
+  <div class="in">
+    <h2 id="str-h">🧮 Fai il tuo calcolo, gratis</h2>
+    <p class="str-dek">Metti i tuoi dati e hai subito la tua risposta: pensione, bollo, multe, bollette, stipendio.</p>
+    <div class="str-g">
+      <a href="/calcolatori/reversibilita-2027-taglio-redditi.html"><span class="em" aria-hidden="true">👵</span><span><b><span class="nw">NUOVO</span>Reversibilità 2027: te la tagliano?</b><small>I tuoi redditi e la pensione di chi è mancato: taglio e importo al mese</small></span><span class="go" aria-hidden="true">→</span></a>
+      <a href="/calcolatori/stipendio-conto-cointestato-devo-cambiare.html"><span class="em" aria-hidden="true">🏦</span><span><b><span class="nw">NUOVO</span>Stipendio sul conto cointestato: devi cambiare?</b><small>3 domande: cosa fare entro luglio 2027 e quanto costa</small></span><span class="go" aria-hidden="true">→</span></a>
+      <a href="/calcolatori/bollo-auto-2027-esenzione.html"><span class="em" aria-hidden="true">🚗</span><span><b>Bollo auto 2027: lo paghi o no?</b><small>kW e mese di scadenza: la verifica in 10 secondi</small></span><span class="go" aria-hidden="true">→</span></a>
+      <a href="/calcolatori/multa-quanto-pago.html"><span class="em" aria-hidden="true">🚓</span><span><b>Multa: quanto pago?</b><small>Entro 5 giorni con lo sconto, entro 60 e dopo, con le date</small></span><span class="go" aria-hidden="true">→</span></a>
+      <a href="/calcolatori/costo-elettrodomestici-bolletta.html"><span class="em" aria-hidden="true">💡</span><span><b>Quanto ti costa ogni elettrodomestico?</b><small>Il costo al mese in bolletta, con il tuo prezzo della luce</small></span><span class="go" aria-hidden="true">→</span></a>
+      <a href="/calcolatori/cedolino-pensione-gennaio-2027.html"><span class="em" aria-hidden="true">🧾</span><span><b>Cedolino pensione di gennaio: quanto ti arriva?</b><small>Aumento, tasse, addizionali e conguaglio, voce per voce</small></span><span class="go" aria-hidden="true">→</span></a>
+    </div>
+    <a class="str-all" href="/calcolatori/">Tutti i 9 strumenti gratuiti →</a>
+  </div>
+</section>
+<!-- STRUMENTI:FINE -->
+
 <!-- SEZIONI:INIZIO (generato da strumenti/genera_sezioni.py, non modificare a mano) -->
 <section class="deep band" id="approfondimenti">
   <div class="in">

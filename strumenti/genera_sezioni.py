@@ -5,6 +5,11 @@ Fonte unica: dati/sito.json
   - sezioni: id, nome, desc, sotto (sottocategorie)
   - articoli: file, sezione, sotto, titolo, testo, data (AAAA-MM-GG)
   - video: id YouTube, sezione, titolo (il primo è il più recente)
+  - strumenti: file (calcolatori/xxx.html), emoji, titolo, testo, sezione
+    (il primo è il più nuovo: i primi 2 hanno il bollino NUOVO in home)
+
+Per un nuovo calcolatore: aggiungilo IN CIMA a "strumenti" e rilancia lo script:
+finisce in cima al riquadro "Fai il tuo calcolo" della home e della sua sezione.
 
 Per un nuovo articolo o Short: aggiungilo IN CIMA alla lista giusta in
 dati/sito.json e lancia `python3 strumenti/genera_sezioni.py` dalla radice del repo.
@@ -20,6 +25,11 @@ D = json.load(open('dati/sito.json', encoding='utf-8'))
 SEZ = D['sezioni']
 ART = sorted(D['articoli'], key=lambda a: a['data'], reverse=True)
 VID = D['video']
+STR = D.get('strumenti', [])
+_noti = {x['file'] for x in STR}
+for _f in sorted(os.listdir('calcolatori')):
+    if _f.endswith('.html') and _f != 'index.html' and 'calcolatori/' + _f not in _noti:
+        print('ATTENZIONE: calcolatori/' + _f + ' non è in dati/sito.json "strumenti": non compare in home')
 NOME = {s['id']: s['nome'] for s in SEZ}
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 e = lambda s: html.escape(s, quote=True)
@@ -37,7 +47,7 @@ def menu(attiva=None):
         out.append(f'<a href="/{s["id"]}/"{cur}>{e(s["nome"])}</a>')
     cur = ' aria-current="page"' if attiva == 'video' else ''
     out.append(f'<a href="/video.html"{cur}>Video</a>')
-    out.append('<a href="/calcolatori/">Calcolatori</a>')
+    out.append('<a href="/calcolatori/" style="background:#FFD400;color:#0b0b0b;font-weight:900">🧮 Calcolatori</a>')
     return '\n      '.join(out)
 
 
@@ -49,6 +59,48 @@ def card(a, con_sez=False):
             f'        <p>{e(a["testo"])}</p>\n'
             f'        <span class="when">{data_it(a["data"])} · Leggi →</span>\n'
             f'      </a>')
+
+
+CSS_STR = '''/* strumenti (generato) */
+.str{background:#0b0b0b;color:#fff;padding:30px max(5vw,16px) 34px;border-bottom:6px solid #FFD400}
+.str .in{max-width:1180px;margin:0 auto;display:block}
+.str h2{font-family:Montserrat,sans-serif;font-weight:900;font-style:italic;font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;color:#FFD400}
+.str .str-dek{margin:8px 0 18px;font-size:17px;font-weight:600;color:#e8e8e8}
+.str-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.str-g a{display:flex;align-items:center;gap:14px;background:#1c1c1c;border:2px solid #333;border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none;min-height:76px;transition:border-color .12s,transform .12s}
+.str-g a:hover,.str-g a:focus-visible{border-color:#FFD400;transform:translateY(-2px)}
+.str-g .em{font-size:32px;line-height:1;flex:none}
+.str-g b{display:block;font-weight:900;font-size:17px;line-height:1.25;color:#FFD400}
+.str-g small{display:block;font-size:14px;line-height:1.35;color:#d6d6d6;margin-top:3px}
+.str-g .go{margin-left:auto;flex:none;font-weight:900;font-size:22px;color:#FFD400}
+.str-g .nw{display:inline-block;background:#FFD400;color:#0b0b0b;font-size:11px;font-weight:900;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:2px}
+.str{scroll-margin-top:70px}
+@media(max-width:700px){.str{scroll-margin-top:200px}.str-g{grid-template-columns:1fr}}
+@media(max-width:600px){.hero .stage{display:none}}
+.str-all{display:inline-block;margin-top:18px;background:#FFD400;color:#0b0b0b;font-weight:900;font-size:17px;padding:13px 20px;border-radius:10px;text-decoration:none}
+/* fine strumenti */'''
+
+
+def strumenti_html(lista, titolo, dek, nuovi=2, tutti=True):
+    if not lista:
+        return ''
+    righe = []
+    for i, x in enumerate(lista):
+        nw = '<span class="nw">NUOVO</span>' if i < nuovi else ''
+        righe.append(f'<a href="/{e(x["file"])}"><span class="em" aria-hidden="true">{x["emoji"]}</span>'
+                     f'<span><b>{nw}{e(x["titolo"])}</b><small>{e(x["testo"])}</small></span>'
+                     f'<span class="go" aria-hidden="true">→</span></a>')
+    piede = f'<a class="str-all" href="/calcolatori/">Tutti i {len(STR)} strumenti gratuiti →</a>' if tutti else ''
+    return f'''<section class="str" id="strumenti" aria-labelledby="str-h">
+  <div class="in">
+    <h2 id="str-h">{titolo}</h2>
+    <p class="str-dek">{dek}</p>
+    <div class="str-g">
+      {chr(10).join("      " + r for r in righe).strip()}
+    </div>
+    {piede}
+  </div>
+</section>'''
 
 
 def vcard(v):
@@ -90,6 +142,7 @@ header .in,main{max-width:1180px}
 .v h3{font-size:15px;line-height:1.3;margin:0;font-weight:700}
 .v:hover .th,.v:focus-visible .th{outline:3px solid var(--y);outline-offset:2px}
 .altre{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+''' + CSS_STR + '''
 @media(max-width:700px){nav .menu{width:100%;margin-left:0}nav .menu a{padding:8px 10px;font-size:14px}}
 </style>'''
 # Coda dell'intestazione uguale per tutte le pagine di sezione (niente dati dell'articolo modello)
@@ -154,6 +207,7 @@ for s in SEZ:
     <div class="chips" role="group" aria-label="Filtra per argomento" id="chips"><button type="button" aria-pressed="true" data-sub="">Tutto</button>{chips}</div>
   </div>
 </header>
+{strumenti_html([x for x in STR if x.get("sezione") == s["id"]], "🧮 Fai il tuo calcolo", "Strumenti gratuiti di " + e(s["nome"]) + ": metti i tuoi dati e hai la tua risposta.", nuovi=1)}
 
 <main>
   <p class="count" id="count">{len(arts)} {"approfondimento" if len(arts) == 1 else "approfondimenti"}</p>
@@ -252,6 +306,18 @@ if '/* sezioni (generato) */' in ix:
     ix = re.sub(r'/\* sezioni \(generato\) \*/.*?/\* fine sezioni \*/', lambda m: CSS, ix, flags=re.S)
 else:
     ix = ix.replace('/* latest */', CSS + '\n\n/* latest */', 1)
+str_html = ('<!-- STRUMENTI:INIZIO (generato da strumenti/genera_sezioni.py, non modificare a mano) -->\n'
+            + strumenti_html(STR[:6], '🧮 Fai il tuo calcolo, gratis',
+                             'Metti i tuoi dati e hai subito la tua risposta: pensione, bollo, multe, bollette, stipendio.')
+            + '\n<!-- STRUMENTI:FINE -->')
+if '<!-- STRUMENTI:INIZIO' in ix:
+    ix = re.sub(r'<!-- STRUMENTI:INIZIO.*?<!-- STRUMENTI:FINE -->', lambda m: str_html, ix, flags=re.S)
+else:
+    ix = re.sub(r'<a class="calcban".*</a>\s*(?=<!-- SEZIONI:INIZIO)', lambda m: str_html + '\n\n', ix, count=1, flags=re.S)
+if '/* strumenti (generato) */' in ix:
+    ix = re.sub(r'/\* strumenti \(generato\) \*/.*?/\* fine strumenti \*/', lambda m: CSS_STR, ix, flags=re.S)
+else:
+    ix = ix.replace('/* latest */', CSS_STR + '\n\n/* latest */', 1)
 vids_js = ',\n    '.join(json.dumps([v['id'], NOME[v['sezione']], v['titolo']], ensure_ascii=False) for v in VID[:25])
 ix = re.sub(r'const vids=\[.*?\n  \];', lambda m: 'const vids=[\n    ' + vids_js + '\n  ];', ix, count=1, flags=re.S)
 ix = re.sub(r"const cls=\{.*?\};", "const cls={'Economia':'s','Società':'s','Salute':'s','Auto e Strade':'s','Mondo':'s','Sport':'sp'};", ix, count=1)

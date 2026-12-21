@@ -69,6 +69,71 @@
    ]
   }
  ],
+ "strumenti": [
+  {
+   "file": "calcolatori/reversibilita-2027-taglio-redditi.html",
+   "emoji": "👵",
+   "titolo": "Reversibilità 2027: te la tagliano?",
+   "testo": "I tuoi redditi e la pensione di chi è mancato: taglio e importo al mese",
+   "sezione": "economia"
+  },
+  {
+   "file": "calcolatori/stipendio-conto-cointestato-devo-cambiare.html",
+   "emoji": "🏦",
+   "titolo": "Stipendio sul conto cointestato: devi cambiare?",
+   "testo": "3 domande: cosa fare entro luglio 2027 e quanto costa",
+   "sezione": "economia"
+  },
+  {
+   "file": "calcolatori/bollo-auto-2027-esenzione.html",
+   "emoji": "🚗",
+   "titolo": "Bollo auto 2027: lo paghi o no?",
+   "testo": "kW e mese di scadenza: la verifica in 10 secondi",
+   "sezione": "auto-e-strade"
+  },
+  {
+   "file": "calcolatori/multa-quanto-pago.html",
+   "emoji": "🚓",
+   "titolo": "Multa: quanto pago?",
+   "testo": "Entro 5 giorni con lo sconto, entro 60 e dopo, con le date",
+   "sezione": "auto-e-strade"
+  },
+  {
+   "file": "calcolatori/costo-elettrodomestici-bolletta.html",
+   "emoji": "💡",
+   "titolo": "Quanto ti costa ogni elettrodomestico?",
+   "testo": "Il costo al mese in bolletta, con il tuo prezzo della luce",
+   "sezione": "economia"
+  },
+  {
+   "file": "calcolatori/cedolino-pensione-gennaio-2027.html",
+   "emoji": "🧾",
+   "titolo": "Cedolino pensione di gennaio: quanto ti arriva?",
+   "testo": "Aumento, tasse, addizionali e conguaglio, voce per voce",
+   "sezione": "economia"
+  },
+  {
+   "file": "calcolatori/quota-64-rientri.html",
+   "emoji": "👴",
+   "titolo": "Quota 64: rientri o no?",
+   "testo": "Data di nascita e contributi: la verifica in 10 secondi",
+   "sezione": "economia"
+  },
+  {
+   "file": "calcolatori/aumento-pensione-2027.html",
+   "emoji": "📈",
+   "titolo": "Quanto aumenta la tua pensione a gennaio 2027?",
+   "testo": "Aumento lordo e netto con il 3,2% e le fasce della Manovra",
+   "sezione": "economia"
+  },
+  {
+   "file": "calcolatori/stipendio-netto-2027.html",
+   "emoji": "💶",
+   "titolo": "Stipendio netto 2027",
+   "testo": "Da lordo a netto al mese, voce per voce",
+   "sezione": "economia"
+  }
+ ],
  "articoli": [
   {
    "file": "stipendio-conto-cointestato-stop-luglio-2027-pensione-no.html",
