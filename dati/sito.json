@@ -143,6 +143,14 @@
  ],
  "articoli": [
   {
+   "file": "prezzo-benzina-oggi-regione-per-regione.html",
+   "sotto": "Carburanti",
+   "titolo": "Prezzo benzina oggi: sotto 1,90 in tutte le regioni. La tabella regione per regione",
+   "testo": "Benzina sotto 1,90 euro in ogni regione, media 1,867; diesel 2,129. Più economica la Lombardia, più cara la Basilicata. Tabella completa e calcolatore del pieno.",
+   "data": "2026-12-21",
+   "sezione": "auto-e-strade"
+  },
+  {
    "file": "stipendio-conto-cointestato-stop-luglio-2027-pensione-no.html",
    "sotto": "Lavoro",
    "titolo": "Stipendio su conto cointestato: stop da luglio 2027, la pensione no",
@@ -592,6 +600,11 @@
   }
  ],
  "video": [
+  {
+   "id": "emULp_3EWYA",
+   "sezione": "auto-e-strade",
+   "titolo": "Prezzo benzina oggi: sotto 1,90 in tutte le regioni"
+  },
   {
    "id": "WI0ViHKuQrY",
    "sezione": "economia",
