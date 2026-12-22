@@ -90,7 +90,7 @@ def strumenti_html(lista, titolo, dek, nuovi=2, tutti=True):
         righe.append(f'<a href="/{e(x["file"])}"><span class="em" aria-hidden="true">{x["emoji"]}</span>'
                      f'<span><b>{nw}{e(x["titolo"])}</b><small>{e(x["testo"])}</small></span>'
                      f'<span class="go" aria-hidden="true">→</span></a>')
-    piede = f'<a class="str-all" href="/calcolatori/">Tutti i {len(STR)} strumenti gratuiti →</a>' if tutti else ''
+    piede = f'<a class="str-all" href="/calcolatori/">Tutti {'gli' if len(STR) in (8, 11) else 'i'} {len(STR)} strumenti gratuiti →</a>' if tutti else ''
     return f'''<section class="str" id="strumenti" aria-labelledby="str-h">
   <div class="in">
     <h2 id="str-h">{titolo}</h2>
