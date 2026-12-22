@@ -88,7 +88,7 @@
    "file": "calcolatori/stipendio-conto-cointestato-devo-cambiare.html",
    "emoji": "🏦",
    "titolo": "Stipendio sul conto cointestato: devi cambiare?",
-   "testo": "3 domande: cosa fare entro luglio 2027 e quanto costa",
+   "testo": "Il governo ci ripensa: 3 domande per sapere cosa fare oggi",
    "sezione": "economia"
   },
   {
@@ -142,6 +142,14 @@
   }
  ],
  "articoli": [
+  {
+   "file": "conto-cointestato-stipendio-governo-ci-ripensa-norma-rivista.html",
+   "sotto": "Lavoro",
+   "titolo": "Conto cointestato e stipendio: il governo ci ripensa, oggi non devi cambiare conto",
+   "testo": "Dopo la fiducia alla Camera, dal ministero del Lavoro fanno sapere che la norma verrà rivista prima di luglio 2027. Resta nella Manovra, ma oggi non devi fare niente. Le date e cosa non si sa ancora.",
+   "data": "2026-12-22",
+   "sezione": "economia"
+  },
   {
    "file": "prezzo-benzina-oggi-regione-per-regione.html",
    "sotto": "Carburanti",
@@ -600,6 +608,11 @@
   }
  ],
  "video": [
+  {
+   "id": "LYo6G2Mbelo",
+   "sezione": "economia",
+   "titolo": "Conto cointestato stipendio: il governo ci ripensa, non cambiare conto 🏦"
+  },
   {
    "id": "emULp_3EWYA",
    "sezione": "auto-e-strade",
