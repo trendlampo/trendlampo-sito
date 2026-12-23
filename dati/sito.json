@@ -71,6 +71,13 @@
  ],
  "strumenti": [
   {
+   "file": "calcolatori/bonus-caregiver-2027-ti-spetta.html",
+   "emoji": "🤝",
+   "titolo": "Bonus caregiver 2027: ti spetta?",
+   "testo": "5 domande: se ti spetta l'assegno e quanto al massimo",
+   "sezione": "economia"
+  },
+  {
    "file": "calcolatori/modello-red-inps-devo-farlo.html",
    "emoji": "📄",
    "titolo": "Modello RED INPS: devo farlo?",
@@ -149,6 +156,14 @@
   }
  ],
  "articoli": [
+  {
+   "file": "bonus-caregiver-2027-400-euro-chi-spetta-isee-domanda.html",
+   "sotto": "Bonus",
+   "titolo": "Bonus caregiver 2027: fino a 400 euro al mese, a chi spetta",
+   "testo": "Approvata la legge. La tabella con ISEE e ore di assistenza, chi fa la domanda all'INPS e da quando.",
+   "data": "2026-12-23",
+   "sezione": "economia"
+  },
   {
    "file": "multe-stradali-2027-niente-aumento-quanto-paghi.html",
    "sotto": "Multe",
@@ -631,6 +646,11 @@
   }
  ],
  "video": [
+  {
+   "id": "HlDpfUMr7s8",
+   "sezione": "economia",
+   "titolo": "Bonus caregiver 2027: fino a 400 € al mese, ti spetta? 🤝"
+  },
   {
    "id": "p4DOyk66lIs",
    "sezione": "auto-e-strade",
