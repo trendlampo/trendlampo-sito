@@ -1,5 +1,6 @@
 // Multa: quanto pago entro 5 giorni, entro 60 e dopo - Trend Lampo
-// Importi del Codice della strada in vigore nel 2026 (fonte: testo su aci.gov.it).
+// Importi del Codice della strada in vigore nel 2026 e confermati per il 2027 (testo su aci.gov.it; aumento bloccato dal Milleproroghe, Cdm 22/12/2026).
+// Aumento evitato: +6,2% (calcolo ASAPS), arrotondato all'euro. Escluso per cellulare e posto disabili.
 (function (root) {
   var V = [
     { id: 'v10', n: 'Velocità: fino a 10 km/h oltre il limite', min: 42, max: 173, notte: true, sosp: '', art: 'art. 142, comma 7' },
@@ -36,6 +37,7 @@
     out.risparmio = sosp ? 0 : r2(out.entro60 - out.entro5);
     return out;
   }
+  function conAumento(v) { return v.id === 'alt' || v.id === 'cel' || v.id === 'dis' ? null : Math.round(v.min * 1.062); }
   function piuGiorni(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   // Feste nazionali: se l'ultimo giorno è domenica o festivo, la scadenza passa al primo giorno non festivo (art. 155 c.p.c.). Il sabato è feriale.
   function pasqua(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); }
@@ -48,7 +50,7 @@
   }
   function feriale(d) { var x = d, sl = false; while (festivo(x)) { x = piuGiorni(x, 1); sl = true; } return { d: x, slitta: sl }; }
   function scadenze(d) { var a = feriale(piuGiorni(d, 5)), b = feriale(piuGiorni(d, 60)); return { g5: a.d, g60: b.d, s5: a.slitta, s60: b.slitta }; }
-  root.TLMULTA = { V: V, calcola: calcola, scadenze: scadenze, euro: euro };
+  root.TLMULTA = { V: V, calcola: calcola, scadenze: scadenze, euro: euro, conAumento: conAumento };
 
   if (typeof document === 'undefined') return;
   var $ = function (id) { return document.getElementById(id); };
@@ -86,9 +88,11 @@
     rows.push({ k: 'forse', b: 'DAL 6° AL 60° GIORNO', h: euro(c.entro60), d: 'Multa minima' + (notte ? ' con l\'aumento di un terzo per la notte' : '') + (c.spese ? ', più ' + euro(c.spese) + ' di spese' : '') + '.' + (dt ? ' Ultimo giorno: <strong>' + fmt(dt.g60) + '</strong>' + (dt.s60 ? ' (il sessantesimo giorno è festivo)' : '') + '.' : '') });
     if (c.dopo60 !== null) rows.push({ k: 'no', b: 'DOPO 60 GIORNI', h: euro(c.dopo60), d: 'Metà dell\'importo massimo' + (c.spese ? ', più ' + euro(c.spese) + ' di spese' : '') + '. Se non paghi arriva la cartella, con altre spese e maggiorazioni.' });
     else rows.push({ k: 'no', b: 'DOPO 60 GIORNI', h: 'Metà del massimo', d: 'Si paga la metà dell\'importo massimo previsto per quella violazione, più le spese. Scrivi qui sopra il massimo per vedere la cifra.' });
+    var au = conAumento(v);
+    var evitato = au ? '<div class="r si"><div class="d"><strong>Niente aumento nel 2027.</strong> Con il rincaro del 6,2%, bloccato dal governo, il minimo sarebbe salito da ' + euro(v.min) + ' a circa ' + euro(au) + '.</div></div>' : '';
     $('res').innerHTML = rows.map(function (x) {
       return '<div class="r ' + x.k + '"><div class="h"><span class="badge">' + x.b + '</span>' + x.h + '</div><div class="d">' + x.d + '</div></div>';
-    }).join('') + (v.extra ? '<div class="r forse"><div class="d">' + v.extra + '</div></div>' : '') +
+    }).join('') + evitato + (v.extra ? '<div class="r forse"><div class="d">' + v.extra + '</div></div>' : '') +
       (!alt ? '<div class="r"><div class="d">Importi di legge: da ' + euro(v.min) + ' a ' + euro(v.max) + ' (' + v.art + ' del Codice della strada).</div></div>' : '');
   }
   ['viol', 'notte', 'spese', 'data', 'amin', 'amax', 'asosp'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
