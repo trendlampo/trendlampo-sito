@@ -37,7 +37,7 @@
     + '.tln-luci i+i{animation-name:tln-b}'
     + '@keyframes tln-a{0%{opacity:1}100%{opacity:.35}}@keyframes tln-b{0%{opacity:.35}100%{opacity:1}}'
     + '.tln-neve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}'
-    + '.tln-albero{display:inline-block;margin-left:6px;font-style:normal}'
+    + '.tln-albero{position:absolute;right:-15px;top:-8px;font-size:15px;line-height:1;transform:rotate(14deg);font-style:normal;pointer-events:none}'
     + '.tln-fascia{background:#b3121b;color:#fff;text-align:center;font:700 16px/1.35 Montserrat,system-ui,sans-serif;padding:10px max(5vw,16px);border-top:3px solid #FFD400;border-bottom:3px solid #FFD400}'
     + '.tln-fascia b{font-weight:900;font-style:italic;color:#FFD400;font-size:18px;margin-right:6px}'
     + '.tln-fascia span{white-space:nowrap}'
@@ -55,7 +55,7 @@
       l.innerHTML = '<i style="background-image:' + luci([R, '', V, '']).replace(/"/g, '&quot;') + '"></i><i style="background-image:' + luci(['', B, '', A]).replace(/"/g, '&quot;') + '"></i>';
       nav.appendChild(l);
       var marca = nav.querySelector('.brand');
-      if (marca) { var a = document.createElement('span'); a.className = 'tln-albero'; a.setAttribute('aria-hidden', 'true'); a.textContent = '🎄'; marca.appendChild(a); }
+      if (marca) { if (getComputedStyle(marca).position === 'static') marca.style.position = 'relative'; var a = document.createElement('span'); a.className = 'tln-albero'; a.setAttribute('aria-hidden', 'true'); a.textContent = '🎄'; marca.appendChild(a); }
     }
 
     if (testa) {
