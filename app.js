@@ -1,5 +1,7 @@
 // Trend Lampo – registrazione web app e pulsante "Installa l'app"
 (function(){
+  // vestito di Natale, dal 1° dicembre al 6 gennaio: vedi /natale.js (si spegne da solo)
+  (function(){ var d = new Date(), m = d.getMonth(); if (m === 11 || (m === 0 && d.getDate() <= 6)) { var s = document.createElement('script'); s.src = '/natale.js'; document.head.appendChild(s); } })();
   if ('serviceWorker' in navigator) { addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
   var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (standalone) return;
