@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Trend Lampo</title></head><body>
+<p id="s">Carico…</p>
+<script>
+// Pagina di servizio: passa un video di /v/ alla finestra che l'ha aperta (per caricarlo sui social).
+(async function(){
+  var f=new URLSearchParams(location.search).get('f')||'';
+  if(!/^[a-z0-9-]+\.mp4$/.test(f)||!window.opener){document.getElementById('s').textContent='Niente da fare.';return;}
+  var b=await (await fetch('/v/'+f,{cache:'no-store'})).arrayBuffer();
+  window.opener.postMessage({tl:'video',nome:f,buf:b},'*',[b]);
+  document.getElementById('s').textContent='Fatto.';
+})();
+</script></body></html>
