@@ -71,6 +71,13 @@
  ],
  "strumenti": [
   {
+   "file": "calcolatori/meteo-capodanno-2027-la-tua-citta.html",
+   "emoji": "☔",
+   "titolo": "Meteo Capodanno: piove nella tua città?",
+   "testo": "Scegli la città: pioggia il 31 e il 1° gennaio, e cosa fare",
+   "sezione": "societa"
+  },
+  {
    "file": "calcolatori/attacco-nexi-la-tua-banca-cosa-fare.html",
    "emoji": "💳",
    "titolo": "Attacco a Nexi: la tua banca è nell'elenco?",
@@ -676,6 +683,11 @@
   }
  ],
  "video": [
+  {
+   "id": "zyZQBVkkCZU",
+   "sezione": "societa",
+   "titolo": "Meteo Capodanno: piove il 31 dicembre? Città per città ☔"
+  },
   {
    "id": "gxxrJO92OXg",
    "sezione": "economia",
