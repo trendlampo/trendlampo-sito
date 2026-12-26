@@ -10,8 +10,41 @@
     return t;
   }
   function fmt(d) { return (d.getDate() === 1 ? '1°' : d.getDate()) + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear(); }
+  // Tariffe 2026 in euro per kW, fino a 100 kW, pagamento per 12 mesi. Ordine: Euro 0,1,2,3,4,5,6. Controllate il 26/12/2026.
+  var TARIFFE = {
+    'Abruzzo': [3.63, 3.51, 3.39, 3.27, 3.12, 3.12, 3.12],
+    'Basilicata': [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58],
+    'Bolzano (Provincia)': [2.70, 2.61, 2.52, 2.43, 2.32, 2.09, 1.96],
+    'Calabria': [3.30, 3.19, 3.08, 2.97, 2.84, 2.84, 2.84],
+    'Campania': [3.63, 3.51, 3.39, 3.27, 3.12, 3.12, 3.12],
+    'Emilia-Romagna': [3.30, 3.19, 3.07, 2.97, 2.84, 2.84, 2.84],
+    'Friuli-Venezia Giulia': [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58],
+    'Lazio': [3.30, 3.19, 3.08, 2.97, 2.84, 2.84, 2.84],
+    'Liguria': [3.30, 3.19, 3.08, 2.97, 2.84, 2.84, 2.84],
+    'Lombardia': [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58],
+    'Marche': [3.24, 3.13, 3.02, 2.92, 2.79, 2.79, 2.79],
+    'Molise': [3.53, 3.38, 3.24, 3.09, 2.76, 2.76, 2.76],
+    'Piemonte': [3.18, 3.07, 2.97, 2.86, 2.73, 2.73, 2.73],
+    'Puglia': [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58],
+    'Sardegna': [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58],
+    'Sicilia': [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58],
+    'Toscana': [3.47, 3.35, 3.23, 3.12, 2.71, 2.71, 2.71],
+    'Trento (Provincia)': [3.00, 2.90, 2.80, 2.70, 2.58, 2.06, 1.96],
+    'Umbria': [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58],
+    'Valle d\'Aosta': [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58],
+    'Veneto': [3.30, 3.19, 3.08, 2.97, 2.84, 2.84, 2.84]
+  };
+  // Piemonte: fino a 53 kW vale la tariffa base, da 54 a 100 kW quella della tabella qui sopra.
+  var PIEMONTE53 = [3.00, 2.90, 2.80, 2.70, 2.58, 2.58, 2.58];
+  var ACCORDO = ['Sicilia', 'Trento (Provincia)', 'Bolzano (Provincia)'];
+  function costo(regione, kw, euro) {
+    if (!TARIFFE[regione] || !(kw > 0) || kw > 100) return null;
+    var t = regione === 'Piemonte' && kw <= 53 ? PIEMONTE53 : TARIFFE[regione];
+    return Math.round(kw * t[euro] * 100) / 100;
+  }
+  function euroTxt(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
   // d: { kw, alim: 'benzina'|'gasolio'|'ibrida'|'bifuel'|'elettrica'|'altro', persona: bool, assic: bool,
-  //      veicoli: 'uno'|'minore'|'pari'|'altro', speciale: bool, mese: 0-11, anno }
+  //      veicoli: 'uno'|'minore'|'pari'|'altro', regione: nome, mese: 0-11, anno }
   function verifica(d) {
     // Per l'esenzione conta l'anno del termine ordinario (fine del mese dopo), non l'eventuale slittamento.
     var t = termine(d.mese, d.anno), y = new Date(d.anno, d.mese + 2, 0).getFullYear();
@@ -44,21 +77,27 @@
       o.esito = 'paghi';
       o.titolo = 'LO PAGHI';
       o.testo = 'Termine di pagamento: ' + fmt(t) + '. Non rientri nell\'esenzione 2027 perché ' + manca.join('; ') + '.';
-    } else if (d.speciale) {
+    } else if (ACCORDO.indexOf(d.regione) >= 0) {
       o.esito = 'verifica';
-      o.titolo = 'DA VERIFICARE';
-      o.testo = 'I requisiti ci sono, ma nelle Regioni a statuto speciale e nelle Province autonome valgono accordi propri con lo Stato: controlla le comunicazioni della tua Regione o Provincia.';
+      o.titolo = 'MANCA L\'ACCORDO';
+      o.testo = 'I requisiti ci sono, ma in ' + (d.regione === 'Sicilia' ? 'Sicilia' : 'provincia di ' + d.regione.split(' ')[0]) + ' l\'esenzione vale solo dopo un accordo con lo Stato. Al 26 dicembre 2026 non risulta firmato: chiedi prima di non pagare. Termine di pagamento: ' + fmt(t) + '.';
+    } else if (d.regione === 'Valle d\'Aosta') {
+      o.esito = 'verifica';
+      o.titolo = 'CONTROLLA PRIMA';
+      o.testo = 'I requisiti ci sono, ma le fonti non sono concordi sulla Valle d\'Aosta: chiedi alla Regione prima di non pagare. Termine di pagamento: ' + fmt(t) + '.';
     } else {
       o.esito = 'esente';
       o.titolo = 'NON LO PAGHI';
       o.testo = 'Il termine di pagamento (' + fmt(t) + ') cade nel 2027 e l\'auto ha i requisiti: il bollo 2027 non è dovuto. Non c\'è una domanda nazionale da presentare.';
+      if (d.regione === 'Sardegna' || d.regione === 'Friuli-Venezia Giulia') o.note.push('In ' + d.regione + ' il bollo è gestito dall\'Agenzia delle Entrate e l\'accordo con lo Stato non risulta necessario.');
       if (d.veicoli === 'pari') o.note.push('Hai più veicoli con la stessa potenza: è esente quello con il bollo più basso.');
+      if (!d.regione) o.note.push('In Sicilia, a Trento e a Bolzano manca ancora l\'accordo con lo Stato: scegli la tua Regione qui sopra.');
       o.note.push('Controlla comunque le indicazioni della tua Regione: l\'applicazione automatica non è garantita ovunque.');
       o.note.push('Attenzione alle truffe: SMS o email che chiedono di cliccare un link per "attivare" l\'esenzione sono falsi.');
     }
     return o;
   }
-  root.TLBOLLO = { verifica: verifica, termine: termine, fmt: fmt };
+  root.TLBOLLO = { verifica: verifica, costo: costo, TARIFFE: TARIFFE, termine: termine, fmt: fmt };
 
   if (typeof document === 'undefined') return;
   var $ = function (id) { return document.getElementById(id); };
@@ -67,14 +106,21 @@
     var kw = parseFloat(String($('kw').value).replace(',', '.'));
     if (isNaN(kw) || kw <= 0) { $('out').innerHTML = '<span class="hint">👆 Scrivi i kW dell\'auto: li trovi sul libretto alla voce P.2.</span>'; $('res').innerHTML = ''; return; }
     var sc = $('scad').value.split('-');
-    var r = verifica({ kw: kw, alim: $('alim').value, persona: radio('pf') === 's', assic: radio('as') === 's', veicoli: $('veic').value, speciale: $('spec').checked, mese: +sc[1], anno: +sc[0], oggi: new Date(new Date().setHours(0, 0, 0, 0)) });
+    var r = verifica({ kw: kw, alim: $('alim').value, persona: radio('pf') === 's', assic: radio('as') === 's', veicoli: $('veic').value, regione: $('reg').value, mese: +sc[1], anno: +sc[0], oggi: new Date(new Date().setHours(0, 0, 0, 0)) });
     var ico = r.esito === 'esente' ? '✅ ' : r.esito === 'paghi' ? '💶 ' : '❓ ';
-    $('out').innerHTML = '<div class="big">' + ico + r.titolo + '</div><div class="sub">' + r.testo + '</div>';
+    var reg = $('reg').value, alim = $('alim').value;
+    var c = alim === 'elettrica' || alim === 'altro' ? null : costo(reg, kw, +$('euro').value), q = '';
+    if (c !== null) {
+      q = '<div class="grid"><div class="cell"><div class="l">Bollo di oggi (tariffe 2026, 1 anno)</div><div class="v">' + euroTxt(c) + '</div></div><div class="cell"><div class="l">' +
+        (r.esito === 'esente' ? 'Nel 2027 risparmi' : r.esito === 'paghi' ? 'Da pagare, circa' : 'Se l\'esenzione vale, risparmi') + '</div><div class="v">' + euroTxt(c) + '</div></div></div>';
+    } else if (!reg) q = '<div class="note">👆 Scegli la Regione per vedere quanto costa il bollo e quanto risparmi.</div>';
+    $('out').innerHTML = '<div class="big">' + ico + r.titolo + '</div><div class="sub">' + r.testo + '</div>' + q;
     var h = '';
-    if (r.esito === 'paghi') h += '<div class="r no"><div class="h"><span class="badge">ENTRO</span>' + r.termineTxt + '</div><div class="d">Quanto paghi dipende da kW, classe Euro e Regione: calcola la cifra esatta con la targa sul <a href="https://aci.gov.it/servizio/calcola-online-il-bollo-ed-il-superbollo/" target="_blank" rel="noopener">servizio ufficiale ACI</a>.</div></div>';
+    if (r.esito === 'paghi') h += '<div class="r no"><div class="h"><span class="badge">ENTRO</span>' + r.termineTxt + '</div><div class="d">La cifra esatta può cambiare per sconti e riduzioni regionali: controllala con la targa sul <a href="https://aci.gov.it/servizio/calcola-online-il-bollo-ed-il-superbollo/" target="_blank" rel="noopener">servizio ufficiale ACI</a>.</div></div>';
     r.note.forEach(function (n) { h += '<div class="r ' + (r.esito === 'esente' ? 'si' : 'forse') + '"><div class="d">' + n + '</div></div>'; });
     $('res').innerHTML = h;
   }
+  Object.keys(TARIFFE).forEach(function (n) { var o = document.createElement('option'); o.value = o.textContent = n; $('reg').appendChild(o); });
   var s = $('scad'), oggi = new Date(2026, 11, 1);
   for (var i = -11; i < 14; i++) {
     var d = new Date(2026, 11 + i, 1), o = document.createElement('option');
@@ -83,7 +129,7 @@
     if (d.getTime() === oggi.getTime()) o.selected = true;
     s.appendChild(o);
   }
-  ['kw', 'alim', 'veic', 'spec', 'scad'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  ['kw', 'alim', 'veic', 'reg', 'euro', 'scad'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
   [].forEach.call(document.querySelectorAll('input[type=radio]'), function (x) { x.addEventListener('change', render); });
   $('cp').addEventListener('click', function () {
     var u = 'https://trendlampo.it/calcolatori/bollo-auto-2027-esenzione.html', b = this;

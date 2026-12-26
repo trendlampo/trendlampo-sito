@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bollo auto 2027: lo paghi o no? Verifica esenzione e scadenza | Trend Lampo</title>
-<meta name="description" content="Scrivi i kW dell&#x27;auto e il mese di scadenza: scopri subito se nel 2027 non paghi il bollo (auto fino a 80 kW) e, se devi pagare, entro quale giorno. Gratis, nessun dato inviato.">
+<title>Bollo auto 2027 regione per regione: lo paghi? Quanto risparmi? | Trend Lampo</title>
+<meta name="description" content="Scegli la Regione, scrivi i kW e la classe Euro: scopri se nel 2027 non paghi il bollo auto, quanto risparmi in euro ed entro quando pagare. Gratis, nessun dato inviato.">
 <link rel="canonical" href="https://trendlampo.it/calcolatori/bollo-auto-2027-esenzione.html">
 <meta property="og:title" content="Bollo auto 2027: lo paghi o no? Verifica in 10 secondi">
 <meta property="og:description" content="kW, alimentazione e mese di scadenza: ti diciamo se sei esente e entro quando pagare.">
@@ -130,18 +130,22 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
   <div class="in">
     <span class="kick">Calcolatore · Bollo auto</span>
     <h1>Bollo auto 2027: lo paghi o no?</h1>
-    <p class="dek">Scrivi i kW e il mese di scadenza: vedi se nel 2027 sei esente e, se devi pagare, entro quale giorno.</p>
-    <div class="meta">Aggiornato al 24 dicembre 2026 · Gratis, i dati restano sul tuo telefono: nessun dato inviato.</div>
+    <p class="dek">Scegli la Regione e scrivi i kW: vedi se nel 2027 sei esente, quanto risparmi in euro e, se devi pagare, entro quale giorno.</p>
+    <div class="meta">Aggiornato al 26 dicembre 2026 · Gratis, i dati restano sul tuo telefono: nessun dato inviato.</div>
   </div>
 </header>
 <main>
   <section class="calc" aria-label="Calcolatore">
     <div class="two">
+      <div class="f"><label for="reg">Dove vivi?</label><select id="reg"><option value="">Scegli la Regione</option></select></div>
+      <div class="f"><label for="euro">Classe Euro</label><select id="euro"><option value="6">Euro 6</option><option value="5">Euro 5</option><option value="4">Euro 4</option><option value="3">Euro 3</option><option value="2">Euro 2</option><option value="1">Euro 1</option><option value="0">Euro 0</option></select></div>
+    </div>
+    <div class="two">
       <div class="f"><label for="kw">Potenza dell'auto (kW)</label><input id="kw" type="number" inputmode="decimal" min="1" max="600" step="any" placeholder="es. 66"></div>
       <div class="f"><label for="alim">Alimentazione</label>
         <select id="alim"><option value="benzina">Benzina</option><option value="gasolio">Gasolio (diesel)</option><option value="ibrida">Ibrida benzina o diesel</option><option value="bifuel">Benzina + GPL o metano</option><option value="elettrica">Solo elettrica</option><option value="altro">Altro (solo GPL, solo metano…)</option></select></div>
     </div>
-    <div class="sm" style="margin:-6px 0 14px">I kW sono sul libretto alla voce P.2, l'alimentazione alla voce P.3.</div>
+    <div class="sm" style="margin:-6px 0 14px">Sul libretto: kW alla voce P.2, alimentazione P.3, classe Euro V.9.</div>
     <div class="two">
       <div class="f"><label id="lpf">Intestata a una persona?</label>
         <div class="seg" role="radiogroup" aria-labelledby="lpf"><label><input type="radio" name="pf" value="s" checked> Sì</label><label><input type="radio" name="pf" value="n"> No, a una società</label></div></div>
@@ -153,7 +157,6 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <div class="f"><label for="scad">Quando scade il tuo bollo?</label>
       <select id="scad"></select>
       <div class="sm">Il mese di scadenza è scritto sulla ricevuta dell'ultimo bollo pagato.</div></div>
-    <div class="f"><label class="chk"><input type="checkbox" id="spec"> Abito in Sicilia, Sardegna, Valle d'Aosta, Friuli Venezia Giulia o Trentino-Alto Adige</label></div>
     <div class="out" id="out" aria-live="polite"></div>
     <div class="res" id="res"></div>
     <div class="share">
@@ -162,6 +165,23 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     </div>
   </section>
   <div class="box warn"><strong>Vale per le auto.</strong> Per moto e altri veicoli le regole sono diverse: guarda la guida ACI. Il risultato è una verifica indicativa basata sulla legge: per la conferma vale quello che comunica la tua Regione.</div>
+  <h2 id="regioni">Bollo auto regione per regione: quanto risparmi</h2>
+  <p>Esempio: auto da <strong>70 kW, Euro 6</strong>, tariffe 2026 per 12 mesi, arrotondate all'euro. Per la tua auto usa il calcolatore qui sopra.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Dove vivi</th><th class="n">Oggi</th><th>Nel 2027</th></tr></thead>
+    <tbody>
+      <tr><td>Campania, Abruzzo</td><td class="n">218 €</td><td>0 €</td></tr>
+      <tr><td>Lazio, Veneto, Emilia-Romagna, Liguria, Calabria</td><td class="n">199 €</td><td>0 €</td></tr>
+      <tr><td>Marche</td><td class="n">195 €</td><td>0 €</td></tr>
+      <tr><td>Molise</td><td class="n">193 €</td><td>0 €</td></tr>
+      <tr><td>Piemonte</td><td class="n">191 €</td><td>0 €</td></tr>
+      <tr><td>Toscana</td><td class="n">190 €</td><td>0 €</td></tr>
+      <tr><td>Lombardia, Puglia, Basilicata, Umbria, Sardegna, Friuli-Venezia Giulia</td><td class="n">181 €</td><td>0 €</td></tr>
+      <tr><td>Valle d'Aosta</td><td class="n">181 €</td><td>controlla prima</td></tr>
+      <tr><td>Sicilia</td><td class="n">181 €</td><td>manca l'accordo</td></tr>
+      <tr><td>Trento, Bolzano</td><td class="n">137 €</td><td>manca l'accordo</td></tr>
+    </tbody>
+  </table></div>
   <h2>Chi non paga il bollo nel 2027</h2>
   <ul>
     <li>Auto con potenza <strong>fino a 80 kW</strong> (circa 109 cavalli): 80 kW esatti rientrano.</li>
@@ -170,7 +190,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <li><strong>Un solo veicolo a persona</strong>, non uno per famiglia.</li>
     <li>Termine di pagamento del bollo tra il <strong>1° gennaio e il 31 dicembre 2027</strong>.</li>
   </ul>
-  <div class="box warn"><strong>Sicilia, Trento e Bolzano:</strong> l'esenzione vale solo dopo l'accordo con lo Stato. Al 20 dicembre 2026 non risultava ancora firmato: prima di non pagare, chiedi alla Regione o alla Provincia.</div>
+  <div class="box warn"><strong>Sicilia, Trento e Bolzano:</strong> l'esenzione vale solo dopo l'accordo con lo Stato. Al 26 dicembre 2026 non risulta firmato: prima di non pagare, chiedi alla Regione o alla Provincia. In Valle d'Aosta le fonti non sono concordi: controlla prima.</div>
   <p>È già legge: decreto-legge n. 162 del 17 settembre 2026, convertito nella legge n. 209 del 13 novembre 2026. Per ora vale solo per il 2027: la Manovra che la rende permanente è passata alla Camera il 22 dicembre 2026, ma manca il voto del Senato.</p>
   <h2>Quando si paga: conta il mese dopo la scadenza</h2>
   <p>Il bollo si paga entro l'ultimo giorno del mese successivo a quello di scadenza. Se cade di sabato o festivo, passa al primo giorno feriale. Per l'esenzione conta questa data, non il periodo coperto.</p>
@@ -213,6 +233,8 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <li><a href="https://www.lautomobile.aci.it/attualita/bollo-auto-2027-domanda-esenzione-automatica/" target="_blank" rel="noopener">ACI – L'Automobile</a>: requisiti dell'esenzione 2027 ed esempi.</li>
     <li><a href="https://aci.gov.it/approfondimento/guida-al-bollo-auto/" target="_blank" rel="noopener">ACI – Guida al bollo auto</a>, Regione per Regione.</li>
     <li><a href="https://aci.gov.it/servizio/calcola-online-il-bollo-ed-il-superbollo/" target="_blank" rel="noopener">ACI – Calcolo del bollo</a> con la targa.</li>
+    <li>Tariffe 2026 per Regione e classe Euro: <a href="https://www.lautomobile.aci.it/attualita/bollo-auto-2026-scadenze-tariffe-ed-esenzioni-la-guida-completa/" target="_blank" rel="noopener">ACI – L'Automobile</a>, tariffari ACI di <a href="https://aci.gov.it/app/uploads/2026/01/Tariffario-Trento-2026.pdf" target="_blank" rel="noopener">Trento</a> e <a href="https://aci.gov.it/app/uploads/2026/01/Tariffario-Bolzano-Italiano-2026.pdf" target="_blank" rel="noopener">Bolzano</a>, confronto con <a href="https://prezzi.com/bollo-auto" target="_blank" rel="noopener">prezzi.com</a> e <a href="https://evita-multe.it/calcolo-bollo-auto" target="_blank" rel="noopener">evita-multe.it</a>. Per Piemonte e Molise vale l'ultimo tariffario pubblicato.</li>
+    <li>Accordi con Sicilia, Trento e Bolzano: <a href="https://www.quattroruote.it/news/burocrazia/2026/12/21/bollo_auto_2027_esenzione_domande_risposte.html" target="_blank" rel="noopener">Quattroruote</a>.</li>
     <li>Decreto-legge n. 162 del 17 settembre 2026, art. 2, convertito dalla legge n. 209 del 13 novembre 2026.</li>
   </ul>
 </main>
@@ -222,7 +244,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <span><a href="/calcolatori/">Calcolatori</a> · <a href="/privacy/">Privacy e cookie</a> · <a href="/chi-siamo/">Chi siamo</a> · <a href="/">trendlampo.it</a></span>
   </div>
 </footer>
-<script src="/calcolatori/bollo-auto-2027-esenzione.js"></script>
+<script src="/calcolatori/bollo-auto-2027-esenzione.js?v=26dic"></script>
 <script src="/natale.js" defer></script>
 <script data-goatcounter="https://trendlampo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
