@@ -71,6 +71,13 @@
  ],
  "strumenti": [
   {
+   "file": "calcolatori/bollo-auto-2027-esenzione.html",
+   "emoji": "🚗",
+   "titolo": "Bollo auto 2027: quanto risparmi?",
+   "testo": "Regione, kW e classe Euro: se lo paghi e quanto risparmi",
+   "sezione": "auto-e-strade"
+  },
+  {
    "file": "calcolatori/canone-rai-2027-lo-paghi.html",
    "emoji": "📺",
    "titolo": "Canone Rai 2027: lo paghi?",
@@ -134,13 +141,6 @@
    "sezione": "economia"
   },
   {
-   "file": "calcolatori/bollo-auto-2027-esenzione.html",
-   "emoji": "🚗",
-   "titolo": "Bollo auto 2027: lo paghi o no?",
-   "testo": "kW e mese di scadenza: la verifica in 10 secondi",
-   "sezione": "auto-e-strade"
-  },
-  {
    "file": "calcolatori/multa-quanto-pago.html",
    "emoji": "🚓",
    "titolo": "Multa: quanto pago?",
@@ -184,6 +184,14 @@
   }
  ],
  "articoli": [
+  {
+   "file": "bollo-auto-2027-regione-per-regione-quanto-risparmi.html",
+   "sotto": "Bollo",
+   "titolo": "Bollo auto 2027 regione per regione: quanto risparmi",
+   "testo": "La tabella di tutte le Regioni, chi non paga e dove manca l'accordo.",
+   "data": "2026-12-26",
+   "sezione": "auto-e-strade"
+  },
   {
    "file": "canone-rai-2027-esenzione-75-anni-chi-non-paga-modulo.html",
    "sotto": "Casa e tasse",
@@ -698,6 +706,11 @@
   }
  ],
  "video": [
+  {
+   "id": "vPYZTMAZkGo",
+   "sezione": "auto-e-strade",
+   "titolo": "Bollo auto 2027 regione per regione: quanto risparmi 🚗"
+  },
   {
    "id": "ydut-R9zRHo",
    "sezione": "economia",
