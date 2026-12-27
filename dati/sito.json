@@ -192,6 +192,14 @@
  ],
  "articoli": [
   {
+   "file": "pagamento-pensioni-2027-calendario-poste-banca.html",
+   "sotto": "Pensioni",
+   "titolo": "Pagamento pensioni 2027: tutte le date, Poste e banca",
+   "testo": "Il calendario mese per mese: a gennaio non arriva il giorno 1.",
+   "data": "2026-12-27",
+   "sezione": "economia"
+  },
+  {
    "file": "bollo-auto-2027-regione-per-regione-quanto-risparmi.html",
    "sotto": "Bollo",
    "titolo": "Bollo auto 2027 regione per regione: quanto risparmi",
@@ -713,6 +721,11 @@
   }
  ],
  "video": [
+  {
+   "id": "Z5t47PQbB28",
+   "sezione": "economia",
+   "titolo": "Pagamento pensioni 2027: a gennaio non arriva il giorno 1. Tutte le date 📅"
+  },
   {
    "id": "vPYZTMAZkGo",
    "sezione": "auto-e-strade",
