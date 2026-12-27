@@ -131,7 +131,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <span class="kick">Calcolatore · Bollo auto</span>
     <h1>Bollo auto 2027: lo paghi o no?</h1>
     <p class="dek">Scegli la Regione e scrivi i kW: vedi se nel 2027 sei esente, quanto risparmi in euro e, se devi pagare, entro quale giorno.</p>
-    <div class="meta">Aggiornato al 26 dicembre 2026 · Gratis, i dati restano sul tuo telefono: nessun dato inviato.</div>
+    <div class="meta">Aggiornato al 27 dicembre 2026 · Gratis, i dati restano sul tuo telefono: nessun dato inviato.</div>
   </div>
 </header>
 <main>
@@ -157,6 +157,8 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <div class="f"><label for="scad">Quando scade il tuo bollo?</label>
       <select id="scad"></select>
       <div class="sm">Il mese di scadenza è scritto sulla ricevuta dell'ultimo bollo pagato.</div></div>
+    <div class="f"><label for="add">Paghi il bollo con l'addebito in banca?</label>
+      <select id="add"><option value="n">No</option><option value="s">Sì, si paga da solo sul conto</option></select></div>
     <div class="out" id="out" aria-live="polite"></div>
     <div class="res" id="res"></div>
     <div class="share">
@@ -204,7 +206,19 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     </tbody>
   </table></div>
   <p>Un bollo dovuto entro il 31 dicembre 2026 e pagato in ritardo nel 2027 resta dovuto, con le sanzioni.</p>
-  <div class="box warn"><strong>Lombardia, auto immatricolata a dicembre (dal 2004 al 2025):</strong> il bollo finisce a novembre e il rinnovo si paga entro il 31 dicembre 2026, quindi non è esente. Se hai la domiciliazione in banca su un'auto esente, revocala entro la fine del mese prima del pagamento (per gennaio 2027: entro il 31 dicembre 2026), altrimenti la Regione addebita lo stesso.</div>
+  <div class="box warn"><strong>Lombardia, auto immatricolata a dicembre (dal 2004 al 2025):</strong> il bollo finisce a novembre e il rinnovo si paga entro il 31 dicembre 2026, quindi non è esente.</div>
+  <h2 id="addebito">Hai l'addebito in banca? Attento</h2>
+  <p>Se la tua auto è esente e il bollo si paga da solo sul conto, in tre Regioni devi fermarlo tu.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Regione</th><th>Chi lo ferma</th><th>Entro quando</th></tr></thead>
+    <tbody>
+      <tr><td>Lombardia</td><td>Tu</td><td>fine del mese prima del pagamento (per gennaio 2027: 31 dicembre 2026)</td></tr>
+      <tr><td>Campania</td><td>Tu</td><td>fine del mese prima del pagamento (per gennaio 2027: 31 dicembre 2026)</td></tr>
+      <tr><td>Piemonte</td><td>Tu</td><td>in qualsiasi momento, prima della scadenza</td></tr>
+      <tr><td>Lazio</td><td>La Regione</td><td>niente da fare, ma controlla di avere i requisiti</td></tr>
+    </tbody>
+  </table></div>
+  <p>Togli solo l'addebito del veicolo esente, non quello degli altri veicoli che pagano. Nelle altre Regioni chiedi alla Regione o alla banca.</p>
   <h2>Se hai più veicoli</h2>
   <p>È esente quello con la potenza più bassa tra quelli che hanno i requisiti. A parità di kW, quello con il bollo più basso. Gli esempi dell'ACI:</p>
   <div class="scroll"><table>
@@ -235,6 +249,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <li><a href="https://aci.gov.it/approfondimento/guida-al-bollo-auto/" target="_blank" rel="noopener">ACI – Guida al bollo auto</a>, Regione per Regione.</li>
     <li><a href="https://aci.gov.it/servizio/calcola-online-il-bollo-ed-il-superbollo/" target="_blank" rel="noopener">ACI – Calcolo del bollo</a> con la targa.</li>
     <li>Tariffe 2026 per Regione e classe Euro: <a href="https://www.lautomobile.aci.it/attualita/bollo-auto-2026-scadenze-tariffe-ed-esenzioni-la-guida-completa/" target="_blank" rel="noopener">ACI – L'Automobile</a>, tariffari ACI di <a href="https://aci.gov.it/app/uploads/2026/01/Tariffario-Trento-2026.pdf" target="_blank" rel="noopener">Trento</a> e <a href="https://aci.gov.it/app/uploads/2026/01/Tariffario-Bolzano-Italiano-2026.pdf" target="_blank" rel="noopener">Bolzano</a>, confronto con <a href="https://prezzi.com/bollo-auto" target="_blank" rel="noopener">prezzi.com</a> e <a href="https://evita-multe.it/calcolo-bollo-auto" target="_blank" rel="noopener">evita-multe.it</a>. Per Piemonte e Molise vale l'ultimo tariffario pubblicato.</li>
+    <li>Addebito in banca: <a href="https://www.regione.lombardia.it/bollo-auto-e-tributi-regionali/tassa-automobilistica-bollo-auto/red-esenzione-tassa-auto-2027-ultime-novita" target="_blank" rel="noopener">Regione Lombardia</a>, <a href="https://www.regione.campania.it/regione-informa/notizie/bollo-auto-2027-esenzione-autovetture-fino-80-kw-motocicli-ciclomotori" target="_blank" rel="noopener">Regione Campania</a>, <a href="https://www.regione.piemonte.it/web/temi/tributi/tassa-automobilistica-bollo-auto/domiciliazione-bancaria-bollo-auto" target="_blank" rel="noopener">Regione Piemonte</a>, <a href="https://regione.lazio.it/notizie/tributi-regionali/tassa-automobilistica-regionale-2027" target="_blank" rel="noopener">Regione Lazio</a> (delibera n. 1118 del 13 novembre 2026).</li>
     <li>Accordi con Sicilia, Trento e Bolzano: <a href="https://www.quattroruote.it/news/burocrazia/2026/12/21/bollo_auto_2027_esenzione_domande_risposte.html" target="_blank" rel="noopener">Quattroruote</a>.</li>
     <li>Decreto-legge n. 162 del 17 settembre 2026, art. 2, convertito dalla legge n. 209 del 13 novembre 2026.</li>
   </ul>
@@ -245,7 +260,7 @@ footer a{color:var(--y);text-decoration:none;font-weight:700}
     <span><a href="/calcolatori/">Calcolatori</a> · <a href="/privacy/">Privacy e cookie</a> · <a href="/chi-siamo/">Chi siamo</a> · <a href="/">trendlampo.it</a></span>
   </div>
 </footer>
-<script src="/calcolatori/bollo-auto-2027-esenzione.js?v=26dic"></script>
+<script src="/calcolatori/bollo-auto-2027-esenzione.js?v=27dic"></script>
 <script src="/natale.js" defer></script>
 <script data-goatcounter="https://trendlampo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

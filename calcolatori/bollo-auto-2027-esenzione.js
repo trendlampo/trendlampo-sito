@@ -97,7 +97,25 @@
     }
     return o;
   }
-  root.TLBOLLO = { verifica: verifica, costo: costo, TARIFFE: TARIFFE, termine: termine, fmt: fmt };
+  // Addebito in banca (domiciliazione), pagine ufficiali delle Regioni ricontrollate il 27/12/2026.
+  // Lombardia e Campania: revoca entro la fine del mese prima di quello del pagamento, cioè il mese in cui scade il bollo.
+  function addebito(d, r) {
+    var y = new Date(d.anno, d.mese + 2, 0).getFullYear(), g = d.regione;
+    if (y !== 2027) return null;
+    if (r.esito === 'paghi') return g === 'Lazio' ? { tipo: 'forse', testo: '<strong>Addebito in banca, Lazio:</strong> per il 2027 la Regione ha sospeso gli addebiti dei veicoli che potrebbero essere esenti. Se il tuo bollo va pagato, controlla che l\'addebito parta davvero.' } : null;
+    if (r.esito !== 'esente') return { tipo: 'forse', testo: '<strong>Addebito in banca:</strong> prima di toglierlo chiedi alla Regione o alla Provincia se per te l\'esenzione vale.' };
+    var altri = d.veicoli === 'uno' ? '' : ' Togli solo quello del veicolo esente, non quelli degli altri veicoli che pagano.';
+    if (g === 'Lombardia' || g === 'Campania') {
+      var e = new Date(d.anno, d.mese + 1, 0), tardi = d.oggi && d.oggi > e;
+      return { tipo: 'no', testo: '<strong>Addebito in banca, ' + g + ': toglilo tu' + (tardi ? '.' : ' entro il ' + fmt(e) + '.') + '</strong> Se non revochi il mandato, il bollo ti viene addebitato lo stesso. Si fa in banca oppure ' +
+        (g === 'Lombardia' ? 'dall\'Area Personale Tributi della Regione' : 'dal Portale delle Entrate della Regione') + ' (con SPID, CIE o CNS).' + altri +
+        (tardi ? ' Il termine per la revoca era il ' + fmt(e) + ': senti subito la banca e la Regione.' : '') };
+    }
+    if (g === 'Piemonte') return { tipo: 'no', testo: '<strong>Addebito in banca, Piemonte: toglilo tu.</strong> Non si ferma da solo. La Regione dice che puoi revocarlo in qualsiasi momento, dal servizio "Domicilia il bollo" di Tassa Auto Piemonte o, se la tua banca lo permette, dall\'home banking. Fallo prima della scadenza.' + altri };
+    if (g === 'Lazio') return { tipo: 'si', testo: '<strong>Addebito in banca, Lazio: lo ferma la Regione.</strong> Per il 2027 ha sospeso gli addebiti dei veicoli che potrebbero essere esenti. Non è però una conferma: i requisiti li devi controllare tu. Se poi non ti spetta, paghi il bollo senza sanzioni né interessi.' };
+    return { tipo: 'forse', testo: g ? '<strong>Addebito in banca:</strong> non dare per scontato che si fermi da solo. Chiedi alla tua Regione o alla banca se devi revocarlo.' : '<strong>Addebito in banca:</strong> scegli la Regione qui sopra. In Lombardia, Campania e Piemonte devi toglierlo tu.' };
+  }
+  root.TLBOLLO = { verifica: verifica, addebito: addebito, costo: costo, TARIFFE: TARIFFE, termine: termine, fmt: fmt };
 
   if (typeof document === 'undefined') return;
   var $ = function (id) { return document.getElementById(id); };
@@ -106,7 +124,8 @@
     var kw = parseFloat(String($('kw').value).replace(',', '.'));
     if (isNaN(kw) || kw <= 0) { $('out').innerHTML = '<span class="hint">👆 Scrivi i kW dell\'auto: li trovi sul libretto alla voce P.2.</span>'; $('res').innerHTML = ''; return; }
     var sc = $('scad').value.split('-');
-    var r = verifica({ kw: kw, alim: $('alim').value, persona: radio('pf') === 's', assic: radio('as') === 's', veicoli: $('veic').value, regione: $('reg').value, mese: +sc[1], anno: +sc[0], oggi: new Date(new Date().setHours(0, 0, 0, 0)) });
+    var dati = { kw: kw, alim: $('alim').value, persona: radio('pf') === 's', assic: radio('as') === 's', veicoli: $('veic').value, regione: $('reg').value, mese: +sc[1], anno: +sc[0], oggi: new Date(new Date().setHours(0, 0, 0, 0)) };
+    var r = verifica(dati), ad = $('add').value === 's' ? addebito(dati, r) : null;
     var ico = r.esito === 'esente' ? '✅ ' : r.esito === 'paghi' ? '💶 ' : '❓ ';
     var reg = $('reg').value, alim = $('alim').value;
     var c = alim === 'elettrica' || alim === 'altro' ? null : costo(reg, kw, +$('euro').value), q = '';
@@ -116,6 +135,7 @@
     } else if (!reg) q = '<div class="note">👆 Scegli la Regione per vedere quanto costa il bollo e quanto risparmi.</div>';
     $('out').innerHTML = '<div class="big">' + ico + r.titolo + '</div><div class="sub">' + r.testo + '</div>' + q;
     var h = '';
+    if (ad) h += '<div class="r ' + ad.tipo + '"><div class="d">' + ad.testo + '</div></div>';
     if (r.esito === 'paghi') h += '<div class="r no"><div class="h"><span class="badge">ENTRO</span>' + r.termineTxt + '</div><div class="d">La cifra esatta può cambiare per sconti e riduzioni regionali: controllala con la targa sul <a href="https://aci.gov.it/servizio/calcola-online-il-bollo-ed-il-superbollo/" target="_blank" rel="noopener">servizio ufficiale ACI</a>.</div></div>';
     r.note.forEach(function (n) { h += '<div class="r ' + (r.esito === 'esente' ? 'si' : 'forse') + '"><div class="d">' + n + '</div></div>'; });
     $('res').innerHTML = h;
@@ -129,7 +149,7 @@
     if (d.getTime() === oggi.getTime()) o.selected = true;
     s.appendChild(o);
   }
-  ['kw', 'alim', 'veic', 'reg', 'euro', 'scad'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  ['kw', 'alim', 'veic', 'add', 'reg', 'euro', 'scad'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
   [].forEach.call(document.querySelectorAll('input[type=radio]'), function (x) { x.addEventListener('change', render); });
   $('cp').addEventListener('click', function () {
     var u = 'https://trendlampo.it/calcolatori/bollo-auto-2027-esenzione.html', b = this;
