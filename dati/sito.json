@@ -71,6 +71,13 @@
  ],
  "strumenti": [
   {
+   "file": "calcolatori/assegno-invalidita-e-lavoro-quanto-resta.html",
+   "emoji": "💼",
+   "titolo": "Assegno di invalidità: lavori? Quanto ti resta",
+   "testo": "Assegno e guadagni di un anno: quanto ti resta al mese nel 2027",
+   "sezione": "economia"
+  },
+  {
    "file": "calcolatori/bonus-anziani-2027-quali-ti-spettano.html",
    "emoji": "👵",
    "titolo": "Bonus anziani 2027: quali ti spettano?",
@@ -212,6 +219,14 @@
   }
  ],
  "articoli": [
+  {
+   "file": "assegno-ordinario-invalidita-lavoro-2027-quanto-resta.html",
+   "sotto": "Pensioni",
+   "titolo": "Assegno ordinario di invalidità e lavoro 2027: quanto ti resta",
+   "testo": "La tabella con i tagli, la trattenuta in busta paga e la conferma ogni 3 anni.",
+   "data": "2026-12-29",
+   "sezione": "economia"
+  },
   {
    "file": "bonus-anziani-2027-quali-ti-spettano-eta-per-eta.html",
    "sotto": "Bonus",
