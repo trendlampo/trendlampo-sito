@@ -244,6 +244,14 @@
  ],
  "articoli": [
   {
+   "file": "pensione-minima-2027-importi-ufficiali-inps.html",
+   "sotto": "Pensioni",
+   "titolo": "Pensione minima 2027: importi ufficiali INPS, la tabella",
+   "testo": "Minima 631,43 €, assegno sociale, invalidità civile e accompagnamento: la tabella e le date.",
+   "data": "2027-01-02",
+   "sezione": "pensioni"
+  },
+  {
    "file": "assegno-ordinario-invalidita-lavoro-2027-quanto-resta.html",
    "sotto": "Pensioni",
    "titolo": "Assegno ordinario di invalidità e lavoro 2027: quanto ti resta",
@@ -846,6 +854,11 @@
   }
  ],
  "video": [
+  {
+   "id": "Avi1K_Ns0RM",
+   "sezione": "pensioni",
+   "titolo": "Pensione minima 2027: le cifre ufficiali INPS, trova la tua riga 💶"
+  },
   {
    "id": "3JN408Z9btU",
    "sezione": "pensioni",
