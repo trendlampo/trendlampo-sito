@@ -3,8 +3,8 @@
   var MIN26 = 611.85;          // trattamento minimo 2026 (Circ. INPS 153/2025)
   var R = 0.032;               // rivalutazione provvisoria 2027
   // Fasce art. 55 ddl Bilancio 2027: [multiplo superiore, quota]
-  var FASCE_T = [[4, 1], [5, .85], [6, .53], [8, .47], [10, .37], [Infinity, .32]]; // testo iniziale
-  // Emendamento del governo depositato il 15/12/2026: 90% tra 4 e 5 volte, 60% tra 5 e 6 volte il minimo
+  var FASCE_T = [[4, 1], [5, .85], [6, .53], [8, .47], [10, .37], [Infinity, .32]]; // pagate dall'INPS a gennaio 2027 (circ. 134/2026)
+  // Legge 242/2026: 90% tra 4 e 5 volte, 60% tra 5 e 6 volte il minimo
   var FASCE_E = [[4, 1], [5, .90], [6, .60], [8, .47], [10, .37], [Infinity, .32]];
 
   function nuovoManovra(p, FASCE) {
@@ -75,11 +75,12 @@
     if (!p || p < 100 || p > 30000) { out.innerHTML = '<span class="hint">Scrivi una cifra tra 100 e 30.000 euro lordi al mese.</span>'; return; }
     var c = calcola(p, reg(), +add.value);
     var fasciaTxt = c.lordo26 <= 4 * 611.85 + 1e-9 ? 'Aumento pieno: sei sotto i 2.447,40 € lordi.' :
-      (reg() !== 'a' ? 'Sopra i 2.447,40 €: con la Manovra ti spetta ' + ([85,80,90].indexOf(Math.round(c.quota*100))>=0?'l\'':'il ') + Math.round(c.quota * 100) + '% del 3,2% su tutta la pensione.' :
+      (reg() !== 'a' ? 'Sopra i 2.447,40 €: ' + (reg() === 'm' ? 'a gennaio l\'INPS ti paga ' : 'per legge ti spetta ') + ([85,80].indexOf(Math.round(c.quota*100))>=0?'l\'':'il ') + Math.round(c.quota * 100) + '% del 3,2% su tutta la pensione.' :
         'Sopra i 2.447,40 €: con le regole attuali l\'aumento è ridotto sulla parte alta.');
     var netNote = c.netto26 * 13 <= 8500 + 1e-6 && c.netto27 * 13 <= 8500 ? 'Sotto gli 8.500 € l\'anno non paghi IRPEF: l\'aumento ti arriva tutto.' : 'Il netto tiene conto di IRPEF e detrazione pensionati' + (+add.value ? ' e di una stima delle addizionali.' : ' (addizionali escluse).');
+    if (c.lordo26 <= 611.85 + 1e-9) fasciaTxt = '<b>Attenzione, pensione minima:</b> oggi con l\'1,3% in più, che finisce il 31 dicembre, incassi un po\' di più di questa cifra. ' + (c.lordo26 > 611 ? 'Chi prende la minima passa da 619,80 a 631,43 €: l\'aumento vero è di circa 11,63 € al mese.' : 'L\'aumento vero è quindi più basso di quello scritto qui sopra.');
     out.innerHTML =
-      '<div style="font-weight:700">Da gennaio ti arrivano in più circa</div>' +
+      '<div style="font-weight:700">' + (reg() !== 'm' && c.fascia > 0 ? 'Per legge ti spettano in più circa (a gennaio un po\' meno)' : 'Da gennaio ti arrivano in più circa') + '</div>' +
       '<div class="big">+' + eur(c.aumNetto, 2) + ' € <small>netti al mese</small></div>' +
       '<div class="sub">+' + eur(c.aumLordo, 2) + ' € lordi al mese (+' + eur(c.pct, 2) + '%) · +' + eur(c.aumNetto * 13, 0) + ' € netti in un anno</div>' +
       '<div class="grid">' +

@@ -3,26 +3,23 @@
   var MIN26 = 611.85;          // trattamento minimo 2026 (Circ. INPS 153/2025)
   var R = 0.032;               // rivalutazione provvisoria 2027 (decreto 13/11/2026)
   var S2 = 50000;              // tetto secondo scaglione IRPEF in vigore (i 55.000 della Manovra non sono ancora legge)
-  // Fasce art. 55 ddl Bilancio 2027 con l'emendamento del governo del 15/12/2026
+  // Fasce della legge di Bilancio 2027 (L. 242/2026, art. 1, comma 234)
   var FASCE_E = [[4, 1], [5, .90], [6, .60], [8, .47], [10, .37], [Infinity, .32]];
 
-  // Regole in vigore (L. 388/2000 art. 69, per scaglioni): sono quelle che l'INPS usa sulla rata di gennaio
-  function lordoGennaio(p) {
-    var a = Math.min(p, 4 * MIN26)
-          + Math.max(0, Math.min(p, 5 * MIN26) - 4 * MIN26) * .9
-          + Math.max(0, p - 5 * MIN26) * .75;
-    return p + a * R;
-  }
-  // Importo a regime se la Manovra passa cosi' (stessa formula del calcolatore "aumento pensione 2027")
-  function lordoManovra(p) {
+  // Percentuali pagate dall'INPS sulla rata di gennaio (circolare 134 del 30/12/2026): 85% e 53% nelle prime due fasce
+  var FASCE_G = [[4, 1], [5, .85], [6, .53], [8, .47], [10, .37], [Infinity, .32]];
+  function lordoGennaio(p) { return lordoFasce(p, FASCE_G); }
+  // Importo per legge (L. 242/2026), stessa formula del calcolatore "aumento pensione 2027"
+  function lordoManovra(p) { return lordoFasce(p, FASCE_E); }
+  function lordoFasce(p, F) {
     var lo = 0, i;
-    for (i = 0; i < FASCE_E.length; i++) {
-      var hi = FASCE_E[i][0] * MIN26;
+    for (i = 0; i < F.length; i++) {
+      var hi = F[i][0] * MIN26;
       if (p <= hi + 1e-9) break;
       lo = hi;
     }
-    var n = p * (1 + R * FASCE_E[i][1]);
-    if (i > 0) { var g = lo * (1 + R * FASCE_E[i - 1][1]); if (n < g) n = g; }
+    var n = p * (1 + R * F[i][1]);
+    if (i > 0) { var g = lo * (1 + R * F[i - 1][1]); if (n < g) n = g; }
     return n;
   }
   function irpef(r) {
@@ -122,8 +119,8 @@
     }
     if (cong !== 'n' && imp > 0) note.push('Senza il conguaglio il netto sarebbe ' + eur(c.base, 0) + ' €.');
     if (cong === 'd' && imp > 0 && !c.rate) note.push('L\'INPS recupera il debito tra gennaio e febbraio: qui lo mettiamo tutto su gennaio.');
-    if (c.alta) note.push('Sopra i 2.447,40 € l\'INPS a gennaio paga l\'aumento con le regole di oggi. Se la Manovra passa così, a regime il lordo sarà ' +
-      eur(c.lordoManovra, 2) + ' € (' + eur(c.lordo27 - c.lordoManovra, 2) + ' € in meno al mese) e la differenza verrà conguagliata dopo.');
+    if (c.alta) note.push('Sopra i 2.447,40 € l\'INPS a gennaio paga un aumento ridotto. Per legge il lordo è ' +
+      eur(c.lordoManovra, 2) + ' € (' + eur(c.lordoManovra - c.lordo27, 2) + ' € in più al mese): la differenza arriva dopo, l\'INPS non ha ancora detto quando.');
     out.innerHTML = h + '<div class="note">' + note.join('<br>') + '</div>';
   }
   inp.addEventListener('input', render);

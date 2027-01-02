@@ -68,7 +68,7 @@
     } else if (y >= 2028) {
       o.esito = 'verifica';
       o.titolo = 'DA VEDERE';
-      o.testo = 'Il termine di pagamento è il ' + fmt(t) + '. L\'esenzione già in vigore vale solo per i termini che cadono nel 2027. La Manovra che la prolunga è stata approvata dalla Camera il 22 dicembre 2026: manca il voto del Senato.';
+      o.testo = 'Il termine di pagamento è il ' + fmt(t) + '. La legge di Bilancio 2027 ha reso stabile l\'esenzione: se a quella data hai ancora i requisiti, non paghi. Ricontrolla più avanti.';
     } else if (manca.length === 1 && d.alim === 'elettrica') {
       o.esito = 'verifica';
       o.titolo = 'DA VERIFICARE';

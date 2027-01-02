@@ -5,9 +5,9 @@
    - carta acquisti: 65 anni, ISEE sotto 8.230,81; redditi fino a 8.230,81 (65-69) o 10.974,42 (da 70);
    - incremento al milione: 70 anni (meno con i contributi), 9.987,77 da soli, 17.088,89 in coppia; totale 2027 stimato 787,87;
    - canone Rai: 75 anni, 8.000 con il coniuge, nessun altro convivente con reddito;
-   - 300 € per la salute: nati entro il 1951, pensioni 2025 fino a 28.000. MANCA IL VOTO DEL SENATO. Dopo il voto: SENATO = true. */
+   - 300 € per la salute: nati entro il 1951, pensioni 2025 fino a 28.000. Legge 242/2026, art. 1, commi 226-231. */
 (function (g) {
-  var SENATO = false;
+  var SENATO = true;
   var L = { q1: 11931.08, q2: 15908.10, tk: 36151.98, isee: 8230.81, ca70: 10974.42, solo: 9987.77, coppia: 17088.89, solo27: 10242.31, coppia27: 17570.67, mil: 787.87, rai: 8000, sal: 28000 };
   function verifica(x) {
     // x: {anno, coppia, pens (al mese), altri (l'anno), con (l'anno), isee (num o null), conv}
@@ -77,7 +77,7 @@
       : ['no', 'Canone Rai gratis', r.rai === 'eta' ? 'Parte da 75 anni: per te dal ' + (x.anno + 75) + '.' : r.rai === 'conv' ? 'In casa c\'è un\'altra persona con un reddito.' : 'Il reddito' + (coppia ? ' tuo e del coniuge' : '') + ' supera 8.000 € l\'anno.']);
     // 300 euro
     t = '300 € per curarti';
-    S.push(r.sal === 'si' ? [SENATO ? 'si' : 'voto', t, (SENATO ? '' : '<b>Non è ancora legge:</b> il Senato vota il 29 dicembre. Se passa, i requisiti li hai. ') + 'Domanda all\'INPS entro il 31 maggio 2027, che oggi non è ancora aperta. Si usano per spese sanitarie fatte dopo l\'accredito ed entro il 31 dicembre 2027. Quello che non spendi si restituisce. Contano le pensioni del 2025. I soldi stanziati possono finire.']
+    S.push(r.sal === 'si' ? [SENATO ? 'si' : 'voto', t, (SENATO ? '' : '<b>Non è ancora legge:</b> il Senato vota il 29 dicembre. Se passa, i requisiti li hai. ') + 'Domanda all\'INPS entro il 31 maggio 2027, quando escono le istruzioni dell\'INPS. Si usano per spese sanitarie fatte dopo l\'accredito ed entro il 31 dicembre 2027. Quello che non spendi si restituisce. Contano le pensioni del 2025. I soldi stanziati possono finire.']
       : ['no', t, r.sal === 'eta' ? 'È per chi è nato entro il 1951.' : r.sal === 'nopens' ? np : 'Le pensioni superano 28.000 € l\'anno.']);
     var ns = S.filter(function (s) { return s[0] === 'si'; }).length, nf = S.filter(function (s) { return s[0] === 'forse'; }).length, nv = S.filter(function (s) { return s[0] === 'voto'; }).length;
     var o = '<div class="big">' + ns + ' <small>' + (ns === 1 ? 'aiuto che sembra spettarti' : 'aiuti che sembrano spettarti') + '</small></div>', e = [];

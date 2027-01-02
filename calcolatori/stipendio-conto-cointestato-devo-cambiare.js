@@ -41,7 +41,7 @@
     } else {
       h += '<div class="r si"><div class="h"><span class="badge">COSA FARE OGGI</span>Niente</div><div class="d">Per te non cambia niente. In più il governo ha annunciato che la norma verrà corretta prima di luglio 2027.</div></div>';
     }
-    h += '<div class="r forse"><div class="h"><span class="badge">ATTENZIONE</span>Non è ancora legge</div><div class="d">Voto finale della Camera il 22 dicembre, poi il Senato entro il 31 dicembre 2026. La norma resta nel testo: la correzione arriverà con un altro provvedimento. Aggiorneremo lo strumento.</div></div>';
+    h += '<div class="r forse"><div class="h"><span class="badge">ATTENZIONE</span>È legge, ma parte a luglio 2027</div><div class="d">La norma è nella legge di Bilancio 2027, in vigore dal 1° gennaio. La correzione annunciata dovrebbe arrivare con un altro provvedimento. Aggiorneremo lo strumento.</div></div>';
     $('res').innerHTML = h;
     var c = costo(num($('canone').value), $('bollo').checked, num($('bonif').value), Math.max(0, Math.round(num($('volte').value))), $('isee').checked);
     $('canone').disabled = $('bollo').disabled = $('isee').checked;
