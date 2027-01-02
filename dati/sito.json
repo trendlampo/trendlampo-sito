@@ -251,6 +251,14 @@
  ],
  "articoli": [
   {
+   "file": "carta-acquisti-2027-limiti-isee-redditi-ti-spetta.html",
+   "sotto": "Bonus",
+   "titolo": "Carta acquisti 2027: nuovi limiti ISEE e redditi, a chi spetta",
+   "testo": "80 € ogni 2 mesi da 65 anni: i limiti 2027 di ISEE e redditi, la tabella e la domanda alle Poste.",
+   "data": "2027-01-02",
+   "sezione": "bonus"
+  },
+  {
    "file": "pensione-minima-2027-importi-ufficiali-inps.html",
    "sotto": "Pensioni",
    "titolo": "Pensione minima 2027: importi ufficiali INPS, la tabella",
@@ -861,6 +869,11 @@
   }
  ],
  "video": [
+  {
+   "id": "9ZiLkA2mOd8",
+   "sezione": "bonus",
+   "titolo": "Carta acquisti 2027: limiti nuovi, ti spettano 80 euro? 💳"
+  },
   {
    "id": "Avi1K_Ns0RM",
    "sezione": "pensioni",
