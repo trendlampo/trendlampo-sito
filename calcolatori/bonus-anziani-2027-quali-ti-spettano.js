@@ -1,20 +1,20 @@
-/* Trend Lampo – Bonus anziani 2027: quali ti spettano? (28/12/2026)
+/* Trend Lampo – Bonus anziani 2027: quali ti spettano? (28/12/2026, limiti carta acquisti e aumento aggiornati il 2/1/2027)
    Limiti 2026 dove quelli 2027 non sono ancora usciti:
    - quattordicesima: 64 anni, reddito personale fino a 11.931,08 (437-655 €) o 15.908,10 (336-504 €);
    - ticket visite ed esami (E01): oltre 65 anni, reddito del nucleo fiscale fino a 36.151,98;
-   - carta acquisti: 65 anni, ISEE sotto 8.230,81; redditi fino a 8.230,81 (65-69) o 10.974,42 (da 70);
-   - incremento al milione: 70 anni (meno con i contributi), 9.987,77 da soli, 17.088,89 in coppia; totale 2027 stimato 787,87;
+   - carta acquisti (limiti 2027, MEF 1/1/2027): 65 anni, ISEE sotto 8.494,20; redditi sotto 8.494,20 (65-69) o 11.325,60 (da 70);
+   - incremento al milione: 70 anni (meno con i contributi), limiti 2027 provvisori 10.242,31 da soli, 17.570,67 in coppia; totale 2027 787,87 (circolare INPS 134/2026, allegato 2);
    - canone Rai: 75 anni, 8.000 con il coniuge, nessun altro convivente con reddito;
    - 300 € per la salute: nati entro il 1951, pensioni 2025 fino a 28.000. Legge 242/2026, art. 1, commi 226-231. */
 (function (g) {
   var SENATO = true;
-  var L = { q1: 11931.08, q2: 15908.10, tk: 36151.98, isee: 8230.81, ca70: 10974.42, solo: 9987.77, coppia: 17088.89, solo27: 10242.31, coppia27: 17570.67, mil: 787.87, rai: 8000, sal: 28000 };
+  var L = { q1: 11931.08, q2: 15908.10, tk: 36151.98, isee: 8494.20, ca70: 11325.60, solo: 10242.31, coppia: 17570.67, solo27: 10242.31, coppia27: 17570.67, mil: 787.87, rai: 8000, sal: 28000 };
   function verifica(x) {
     // x: {anno, coppia, pens (al mese), altri (l'anno), con (l'anno), isee (num o null), conv}
     var eta = 2027 - x.anno, p = x.pens * 13, mio = p + x.altri, due = mio + (x.coppia ? x.con : 0), r = {};
     r.quat = eta < 64 ? 'eta' : !x.pens ? 'nopens' : mio <= L.q1 ? 'si1' : mio <= L.q2 ? 'si2' : mio <= L.q2 * 1.05 ? 'forse' : 'red';
     r.ticket = eta < 65 ? 'eta' : due <= L.tk ? 'si' : 'red';
-    r.carta = eta < 65 ? 'eta' : mio > (eta >= 70 ? L.ca70 : L.isee) ? 'red' : x.isee === null ? 'forse' : x.isee < L.isee ? 'si' : 'isee';
+    r.carta = eta < 65 ? 'eta' : mio >= (eta >= 70 ? L.ca70 : L.isee) ? 'red' : x.isee === null ? 'forse' : x.isee < L.isee ? 'si' : 'isee';
     r.mil = eta < 65 ? 'eta' : !x.pens ? 'nopens' : (x.pens >= L.mil || mio >= L.solo27 || (x.coppia && due >= L.coppia27)) ? 'red'
       : eta < 70 ? 'contr' : (mio <= L.solo && (!x.coppia || due <= L.coppia)) ? 'si' : 'forse';
     r.rai = eta < 75 ? 'eta' : due > L.rai ? 'red' : x.conv ? 'conv' : eta === 75 ? 'mese' : 'si';
@@ -59,15 +59,15 @@
       : ['no', t, r.ticket === 'eta' ? 'Vale oltre i 65 anni: per te dal ' + (x.anno + 65) + '.' : 'Il reddito della famiglia supera 36.151,98 €. Restano le esenzioni per malattia o invalidità.']);
     // carta acquisti
     t = 'Carta acquisti: 80 € ogni 2 mesi';
-    var alt = ' Ci sono altri limiti: risparmi fino a 15.000 €, una sola auto, una sola bolletta della luce.';
+    var alt = ' Ci sono altri limiti: risparmi fino a 15.000 €, una sola auto, una sola bolletta della luce. Se prendi l\'Assegno di inclusione, la carta conta nel reddito e l\'ADI può diminuire: fatti fare il conto dal CAF. <a href="/calcolatori/carta-acquisti-2027-ti-spetta.html">Controlla tutti i limiti qui</a>.';
     S.push(r.carta === 'si' ? ['si', t, 'Devi avere già compiuto 65 anni. La domanda si fa all\'ufficio postale.' + alt + cambio]
-      : r.carta === 'forse' ? ['forse', t, 'Per età e reddito ci sei. Serve un ISEE sotto 8.230,81 €: fallo gratis al CAF. Poi domanda all\'ufficio postale.' + alt + cambio]
-      : ['no', t, r.carta === 'eta' ? 'Parte da 65 anni: per te dal ' + (x.anno + 65) + '.' : r.carta === 'isee' ? 'L\'ISEE deve essere sotto 8.230,81 €.' : 'Il tuo reddito supera ' + (r.eta >= 70 ? '10.974,42' : '8.230,81') + ' € l\'anno.']);
+      : r.carta === 'forse' ? ['forse', t, 'Per età e reddito ci sei. Serve un ISEE sotto 8.494,20 €: fallo gratis al CAF. Poi domanda all\'ufficio postale.' + alt + cambio]
+      : ['no', t, r.carta === 'eta' ? 'Parte da 65 anni: per te dal ' + (x.anno + 65) + '.' : r.carta === 'isee' ? 'L\'ISEE deve essere sotto 8.494,20 €.' : 'Il tuo reddito deve stare sotto ' + (r.eta >= 70 ? '11.325,60' : '8.494,20') + ' € l\'anno.']);
     // incremento al milione
     t = 'Aumento della pensione bassa';
-    S.push(r.mil === 'si' ? ['si', t + ': fino a circa 788 € al mese in tutto', '788 € è il totale, non l\'aumento, ed è una stima. Parte dal mese dopo i 70 anni. Se non la vedi sul cedolino, vai al patronato e chiedi la "ricostituzione".' + cambio]
+    S.push(r.mil === 'si' ? ['si', t + ': fino a 787,87 € al mese in tutto', '787,87 € è il totale, non l\'aumento (valore provvisorio INPS). Parte dal mese dopo i 70 anni. Se non la vedi sul cedolino, vai al patronato e chiedi la "ricostituzione".' + cambio]
       : r.mil === 'contr' ? ['forse', t, 'Di norma parte da 70 anni. Con i contributi si scende: 1 anno in meno ogni 5 anni versati, fino a 65 anni. Chiedi al patronato.']
-      : r.mil === 'forse' ? ['forse', t, 'Sei poco sopra i limiti del 2026 (9.987,77 € da solo, 17.088,89 € in coppia). Quelli del 2027 saranno un po\' più alti: chiedi al patronato.']
+      : r.mil === 'forse' ? ['forse', t, 'Sei vicino ai limiti del 2027 (10.242,31 € da solo, 17.570,67 € in coppia, valori provvisori): chiedi al patronato.']
       : ['no', t, r.mil === 'eta' ? 'Parte da 70 anni, o prima con i contributi, ma mai sotto i 65.' : r.mil === 'nopens' ? 'Serve una pensione o l\'assegno sociale.' : 'La pensione o i redditi superano il limite.']);
     // canone
     t = 'Canone Rai: 0 € invece di 90';
