@@ -1,25 +1,25 @@
-/* Trend Lampo – Bonus anziani 2027: quali ti spettano? (28/12/2026, limiti carta acquisti e aumento aggiornati il 2/1/2027)
+/* Trend Lampo – Bonus anziani 2027: quali ti spettano? (28/12/2026, limiti carta acquisti e aumento aggiornati il 2/1/2027; età dell'aumento secondo i contributi, circolare INPS 44/2002)
    Limiti 2026 dove quelli 2027 non sono ancora usciti:
    - quattordicesima: 64 anni, reddito personale fino a 11.931,08 (437-655 €) o 15.908,10 (336-504 €);
    - ticket visite ed esami (E01): oltre 65 anni, reddito del nucleo fiscale fino a 36.151,98;
    - carta acquisti (limiti 2027, MEF 1/1/2027): 65 anni, ISEE sotto 8.494,20; redditi sotto 8.494,20 (65-69) o 11.325,60 (da 70);
-   - incremento al milione: 70 anni (meno con i contributi), limiti 2027 provvisori 10.242,31 da soli, 17.570,67 in coppia; totale 2027 787,87 (circolare INPS 134/2026, allegato 2);
+   - incremento al milione: 70 anni; 69 con almeno 2 anni e mezzo di contributi, 68 con 7 e mezzo, 67 con 12 e mezzo, 66 con 17 e mezzo, 65 con 22 e mezzo; limiti 2027 provvisori 10.242,31 da soli, 17.570,67 in coppia; totale 2027 787,87 (circolare INPS 134/2026, allegato 2);
    - canone Rai: 75 anni, 8.000 con il coniuge, nessun altro convivente con reddito;
    - 300 € per la salute: nati entro il 1951, pensioni 2025 fino a 28.000. Legge 242/2026, art. 1, commi 226-231. */
 (function (g) {
   var SENATO = true;
   var L = { q1: 11931.08, q2: 15908.10, tk: 36151.98, isee: 8494.20, ca70: 11325.60, solo: 10242.31, coppia: 17570.67, solo27: 10242.31, coppia27: 17570.67, mil: 787.87, rai: 8000, sal: 28000 };
   function verifica(x) {
-    // x: {anno, coppia, pens (al mese), altri (l'anno), con (l'anno), isee (num o null), conv}
-    var eta = 2027 - x.anno, p = x.pens * 13, mio = p + x.altri, due = mio + (x.coppia ? x.con : 0), r = {};
+    // x: {anno, contr (0-5: anni di età in meno per i contributi), coppia, pens (al mese), altri (l'anno), con (l'anno), isee (num o null), conv}
+    var eta = 2027 - x.anno, etaMil = 70 - Math.max(0, Math.min(5, x.contr || 0)), p = x.pens * 13, mio = p + x.altri, due = mio + (x.coppia ? x.con : 0), r = {};
     r.quat = eta < 64 ? 'eta' : !x.pens ? 'nopens' : mio <= L.q1 ? 'si1' : mio <= L.q2 ? 'si2' : mio <= L.q2 * 1.05 ? 'forse' : 'red';
     r.ticket = eta < 65 ? 'eta' : due <= L.tk ? 'si' : 'red';
     r.carta = eta < 65 ? 'eta' : mio >= (eta >= 70 ? L.ca70 : L.isee) ? 'red' : x.isee === null ? 'forse' : x.isee < L.isee ? 'si' : 'isee';
-    r.mil = eta < 65 ? 'eta' : !x.pens ? 'nopens' : (x.pens >= L.mil || mio >= L.solo27 || (x.coppia && due >= L.coppia27)) ? 'red'
-      : eta < 70 ? 'contr' : (mio <= L.solo && (!x.coppia || due <= L.coppia)) ? 'si' : 'forse';
+    r.mil = !x.pens ? 'nopens' : (x.pens >= L.mil || mio >= L.solo27 || (x.coppia && due >= L.coppia27)) ? 'red'
+      : eta < etaMil ? 'eta' : (mio <= L.solo && (!x.coppia || due <= L.coppia)) ? 'si' : 'forse';
     r.rai = eta < 75 ? 'eta' : due > L.rai ? 'red' : x.conv ? 'conv' : eta === 75 ? 'mese' : 'si';
     r.sal = x.anno > 1951 ? 'eta' : !x.pens ? 'nopens' : p <= L.sal ? 'si' : 'red';
-    r.eta = eta; r.mio = mio; r.due = due;
+    r.eta = eta; r.etaMil = etaMil; r.mio = mio; r.due = due;
     return r;
   }
   function num(s) {
@@ -44,7 +44,7 @@
     $('fcon').hidden = !coppia; $('isee').disabled = boh;
     var iseeV = $('isee').value.trim();
     if (!$('pens').value.trim()) { $('out').innerHTML = '<div class="hint">👆 Scrivi la tua pensione al mese: ti diciamo quali aiuti ti spettano.</div>'; $('res').innerHTML = ''; return; }
-    var x = { anno: +$('anno').value, coppia: coppia, pens: num($('pens').value), altri: num($('altri').value), con: num($('con').value), isee: boh || !iseeV ? null : num(iseeV), conv: radio('conv') === 'si' };
+    var x = { anno: +$('anno').value, contr: +$('contr').value, coppia: coppia, pens: num($('pens').value), altri: num($('altri').value), con: num($('con').value), isee: boh || !iseeV ? null : num(iseeV), conv: radio('conv') === 'si' };
     var r = verifica(x), S = [], cambio = ' Limiti del 2026: quelli del 2027 devono ancora uscire.';
     var np = 'Serve una pensione.';
     // quattordicesima
@@ -65,10 +65,11 @@
       : ['no', t, r.carta === 'eta' ? 'Parte da 65 anni: per te dal ' + (x.anno + 65) + '.' : r.carta === 'isee' ? 'L\'ISEE deve essere sotto 8.494,20 €.' : 'Il tuo reddito deve stare sotto ' + (r.eta >= 70 ? '11.325,60' : '8.494,20') + ' € l\'anno.']);
     // incremento al milione
     t = 'Aumento della pensione bassa';
-    S.push(r.mil === 'si' ? ['si', t + ': fino a 787,87 € al mese in tutto', '787,87 € è il totale, non l\'aumento (valore provvisorio INPS). Parte dal mese dopo i 70 anni. Se non la vedi sul cedolino, vai al patronato e chiedi la "ricostituzione".' + cambio]
-      : r.mil === 'contr' ? ['forse', t, 'Di norma parte da 70 anni. Con i contributi si scende: 1 anno in meno ogni 5 anni versati, fino a 65 anni. Chiedi al patronato.']
+    var c96 = ' <b>Contributi solo dal 1996?</b> Il totale può essere più basso.';
+    var quando = r.eta === r.etaMil ? 'Nel 2027 compi ' + r.etaMil + ' anni: parte dal mese dopo il compleanno.' : 'Con i contributi che hai indicato spetta da ' + r.etaMil + ' anni: tu ci sei già.';
+    S.push(r.mil === 'si' ? ['si', t + ': fino a 787,87 € al mese in tutto', '787,87 € è il totale, non l\'aumento (valore provvisorio INPS). ' + quando + ' Se non la vedi sul cedolino, vai al patronato e chiedi la "ricostituzione".' + c96]
       : r.mil === 'forse' ? ['forse', t, 'Sei vicino ai limiti del 2027 (10.242,31 € da solo, 17.570,67 € in coppia, valori provvisori): chiedi al patronato.']
-      : ['no', t, r.mil === 'eta' ? 'Parte da 70 anni, o prima con i contributi, ma mai sotto i 65.' : r.mil === 'nopens' ? 'Serve una pensione o l\'assegno sociale.' : 'La pensione o i redditi superano il limite.']);
+      : ['no', t, r.mil === 'eta' ? 'Con i contributi che hai indicato parte da ' + r.etaMil + ' anni: per te dal ' + (x.anno + r.etaMil) + '.' + (r.etaMil > 65 ? ' Con più contributi si scende, fino a 65 anni.' : '') + ' Se hai un\'invalidità totale o una pensione di inabilità parte da 60 anni: chiedi al patronato.' : r.mil === 'nopens' ? 'Serve una pensione o l\'assegno sociale.' : 'La pensione o i redditi superano il limite (787,87 € al mese; 10.242,31 € l\'anno da solo, 17.570,67 € in coppia).']);
     // canone
     t = 'Canone Rai: 0 € invece di 90';
     var tool = ' ' + link('/calcolatori/canone-rai-2027-lo-paghi.html', 'Come fare, passo per passo');
