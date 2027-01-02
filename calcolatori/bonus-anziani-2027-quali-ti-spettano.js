@@ -69,7 +69,7 @@
     var quando = r.eta === r.etaMil ? 'Nel 2027 compi ' + r.etaMil + ' anni: parte dal mese dopo il compleanno.' : 'Con i contributi che hai indicato spetta da ' + r.etaMil + ' anni: tu ci sei già.';
     S.push(r.mil === 'si' ? ['si', t + ': fino a 787,87 € al mese in tutto', '787,87 € è il totale, non l\'aumento (valore provvisorio INPS). ' + quando + ' Se non la vedi sul cedolino, vai al patronato e chiedi la "ricostituzione".' + c96]
       : r.mil === 'forse' ? ['forse', t, 'Sei vicino ai limiti del 2027 (10.242,31 € da solo, 17.570,67 € in coppia, valori provvisori): chiedi al patronato.']
-      : ['no', t, r.mil === 'eta' ? 'Con i contributi che hai indicato parte da ' + r.etaMil + ' anni: per te dal ' + (x.anno + r.etaMil) + '.' + (r.etaMil > 65 ? ' Con più contributi si scende, fino a 65 anni.' : '') + ' Se hai un\'invalidità totale o una pensione di inabilità parte da 60 anni: chiedi al patronato.' : r.mil === 'nopens' ? 'Serve una pensione o l\'assegno sociale.' : 'La pensione o i redditi superano il limite (787,87 € al mese; 10.242,31 € l\'anno da solo, 17.570,67 € in coppia).']);
+      : ['no', t, r.mil === 'eta' ? 'Con i contributi che hai indicato parte da ' + r.etaMil + ' anni: per te dal ' + (x.anno + r.etaMil) + '.' + (r.etaMil > 65 ? ' Con più contributi si scende, fino a 65 anni.' : '') + ' Con un\'invalidità totale o una pensione di inabilità l\'età è più bassa: chiedi al patronato.' : r.mil === 'nopens' ? 'Serve una pensione o l\'assegno sociale.' : 'La pensione o i redditi superano il limite (787,87 € al mese; 10.242,31 € l\'anno da solo, 17.570,67 € in coppia).']);
     // canone
     t = 'Canone Rai: 0 € invece di 90';
     var tool = ' ' + link('/calcolatori/canone-rai-2027-lo-paghi.html', 'Come fare, passo per passo');
