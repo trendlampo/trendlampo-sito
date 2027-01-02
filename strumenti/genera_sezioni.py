@@ -55,6 +55,8 @@ def menu(attiva=None):
     cur = ' aria-current="page"' if attiva == 'video' else ''
     out.append(f'<a href="/video.html"{cur}>Video</a>')
     out.append('<a href="/calcolatori/" style="background:#FFD400;color:#0b0b0b;font-weight:900">🧮 Calcolatori</a>')
+    cur = ' aria-current="page"' if attiva == 'chi-siamo' else ''
+    out.append(f'<a href="/chi-siamo/"{cur}>Chi siamo</a>')
     return '\n      '.join(out)
 
 
