@@ -52,7 +52,14 @@
     return { lordo26: p, lordo27: x.nuovo, aumLordo: x.nuovo - p, pct: (x.nuovo / p - 1) * 100,
              netto26: n26, netto27: n27, aumNetto: n27 - n26, quota: x.quota, fascia: x.fascia };
   }
-  root.TLPens = { calcola: calcola, nettoMensile: nettoMensile, nuovoManovra: nuovoManovra, nuovoAttuale: nuovoAttuale };
+  // Importi mensili da Circolare INPS 134/2026, Allegato 2 (provvisori): [2026, 2027]
+  var PREST = {
+    as:   { nome: 'Assegno sociale', o: 546.24, g: 563.72, nota: 'È l\'importo massimo: chi ha altri redditi prende meno.' },
+    ic:   { nome: 'Invalidità civile, dal 74 al 99%', o: 340.71, g: 351.62, nota: 'Limite di reddito 2027: 6.039,54 € l\'anno.' },
+    i100: { nome: 'Invalidità civile, 100%', o: 340.71, g: 351.62, nota: 'Limite di reddito 2027: 20.370,06 € l\'anno.' },
+    acc:  { nome: 'Accompagnamento', o: 551.53, g: 556.76, nota: 'Nessun limite di reddito. Sale meno delle pensioni perché segue un altro indice.' }
+  };
+  root.TLPens = { prest: PREST, calcola: calcola, nettoMensile: nettoMensile, nuovoManovra: nuovoManovra, nuovoAttuale: nuovoAttuale };
 
   if (typeof document === 'undefined') return;
   var $ = function (id) { return document.getElementById(id); };
@@ -69,7 +76,22 @@
     return parseFloat(v);
   }
   function reg() { var r = document.querySelector('input[name=reg]:checked'); return r ? r.value : 'e'; }
+  var tipo = $('tipo'), pensBox = $('pensBox');
+  function renderPrest(x) {
+    out.innerHTML =
+      '<div style="font-weight:700">' + x.nome + ': da gennaio ti arrivano in più</div>' +
+      '<div class="big">+' + eur(x.g - x.o, 2) + ' € <small>al mese</small></div>' +
+      '<div class="sub">da ' + eur(x.o, 2) + ' a ' + eur(x.g, 2) + ' € al mese</div>' +
+      '<div class="grid">' +
+      '<div class="cell"><div class="l">Nel 2026</div><div class="v">' + eur(x.o, 2) + ' €</div></div>' +
+      '<div class="cell"><div class="l">Da gennaio 2027</div><div class="v">' + eur(x.g, 2) + ' €</div></div>' +
+      '</div>' +
+      '<div class="note">' + x.nota + ' Importo provvisorio (circolare INPS 134 del 30 dicembre 2026). <b>Cosa fare adesso:</b> niente domanda, l\'aumento arriva da solo: lunedì 4 gennaio alle Poste, martedì 5 in banca.</div>';
+  }
   function render() {
+    var t = tipo ? tipo.value : 'p';
+    if (pensBox) pensBox.style.display = t === 'p' ? '' : 'none';
+    if (t !== 'p') { renderPrest(PREST[t]); return; }
     var p = num(inp.value);
     if (!inp.value.trim()) { out.innerHTML = '<span class="hint">👆 Scrivi la tua pensione lorda o tocca un esempio.</span>'; return; }
     if (!p || p < 100 || p > 30000) { out.innerHTML = '<span class="hint">Scrivi una cifra tra 100 e 30.000 euro lordi al mese.</span>'; return; }
@@ -79,6 +101,18 @@
         'Sopra i 2.447,40 €: con le regole attuali l\'aumento è ridotto sulla parte alta.');
     var netNote = c.netto26 * 13 <= 8500 + 1e-6 && c.netto27 * 13 <= 8500 ? 'Sotto gli 8.500 € l\'anno non paghi IRPEF: l\'aumento ti arriva tutto.' : 'Il netto tiene conto di IRPEF e detrazione pensionati' + (+add.value ? ' e di una stima delle addizionali.' : ' (addizionali escluse).');
     if (c.lordo26 <= 611.85 + 1e-9) fasciaTxt = '<b>Attenzione, pensione minima:</b> oggi con l\'1,3% in più, che finisce il 31 dicembre, incassi un po\' di più di questa cifra. ' + (c.lordo26 > 611 ? 'Chi prende la minima passa da 619,80 a 631,43 €: l\'aumento vero è di circa 11,63 € al mese.' : 'L\'aumento vero è quindi più basso di quello scritto qui sopra.');
+    if (c.lordo26 > 611 && c.lordo26 <= 611.85 + 1e-9) {
+      out.innerHTML =
+        '<div style="font-weight:700">Pensione minima: da gennaio ti arrivano in più circa</div>' +
+        '<div class="big">+11,63 € <small>al mese</small></div>' +
+        '<div class="sub">da 619,80 a 631,43 € lordi al mese</div>' +
+        '<div class="grid">' +
+        '<div class="cell"><div class="l">Nel 2026 (con l\'1,3% in più)</div><div class="v">619,80 €</div></div>' +
+        '<div class="cell"><div class="l">Da gennaio 2027</div><div class="v">631,43 €</div></div>' +
+        '</div>' +
+        '<div class="note">La minima sale del 3,2% (da 611,85 a 631,43 €), ma l\'1,3% in più del 2026 è finito il 31 dicembre: per questo l\'aumento vero è di 11,63 € e non di 19,58. Importo provvisorio (circolare INPS 134 del 30 dicembre 2026). <b>Cosa fare adesso:</b> niente domanda, l\'aumento arriva da solo: lunedì 4 gennaio alle Poste, martedì 5 in banca.</div>';
+      return;
+    }
     out.innerHTML =
       '<div style="font-weight:700">' + (reg() !== 'm' && c.fascia > 0 ? 'Per legge ti spettano in più circa (a gennaio un po\' meno)' : 'Da gennaio ti arrivano in più circa') + '</div>' +
       '<div class="big">+' + eur(c.aumNetto, 2) + ' € <small>netti al mese</small></div>' +
@@ -90,6 +124,7 @@
       '<div class="note">' + fasciaTxt + ' ' + netNote + '</div>';
   }
   inp.addEventListener('input', render);
+  if (tipo) tipo.addEventListener('change', render);
   add.addEventListener('change', render);
   [].forEach.call(document.querySelectorAll('input[name=reg]'), function (r) { r.addEventListener('change', render); });
   [].forEach.call(document.querySelectorAll('.quick button'), function (b) {
