@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archivio: notizie e approfondimenti | Trend Lampo</title>
+<meta name="description" content="Notizie passate o superate, tenute qui per chi le cerca. Per le regole di oggi usa le altre sezioni.">
+<link rel="canonical" href="https://trendlampo.it/archivio/">
+<meta property="og:title" content="Archivio | Trend Lampo">
+<meta property="og:description" content="Notizie passate o superate, tenute qui per chi le cerca. Per le regole di oggi usa le altre sezioni.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#FFD400;--k:#0b0b0b;--w:#fff;--g:#f3f1ea;--m:#4a4a46}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--w);color:var(--k);font:500 17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+nav{background:var(--k);color:var(--w)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{text-decoration:none;font-weight:900;font-style:italic;font-size:20px}
+.brand b{background:var(--y);color:var(--k);padding:2px 8px;border-radius:4px}
+nav .back{margin-left:auto;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:6px}
+nav .back:hover{background:#222}
+header{background:var(--y);padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header .in,main{max-width:760px;margin:0 auto}
+.kick{display:inline-block;background:var(--k);color:var(--y);font-weight:900;font-size:14px;padding:3px 10px;border-radius:4px}
+h1{font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:1.05;font-size:clamp(34px,6vw,56px);margin:14px 0 12px;text-wrap:balance}
+.dek{font-size:19px;margin:0;max-width:44ch}
+.meta{margin-top:16px;font-size:14px;color:#3a3a36}
+main{padding:28px max(5vw,16px) 56px}
+h2{font-weight:900;font-style:italic;font-size:clamp(24px,3.4vw,30px);line-height:1.15;margin:40px 0 12px}
+p{margin:0 0 14px}
+.box{background:var(--g);border-radius:14px;padding:18px 20px;margin:18px 0}
+.box strong{font-weight:900}
+.podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.p{background:var(--k);color:var(--w);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.p .n{font-weight:900;font-style:italic;font-size:30px;color:var(--y);line-height:1}
+.p .s{font-weight:700;line-height:1.25}
+.p .c{font-size:14px;color:#cfcfc8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ddd8c8;vertical-align:top}
+th{font-weight:900}
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:8px}
+.yt{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:900;border:3px solid var(--k)}
+.btn.d{background:var(--k);color:var(--w)}
+.btn.l{background:var(--y);color:var(--k)}
+.src{font-size:15px;color:var(--m)}
+.src li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{background:var(--k);color:#cfcfc8;font-size:14px;padding:24px max(5vw,16px)}
+footer .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--y);text-decoration:none;font-weight:700}
+@media(max-width:600px){.podio{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+.utili{border:3px solid var(--k);border-radius:14px;padding:16px 18px 18px;margin:22px 0;background:#fffbe0}
+.utili h2{margin:0 0 4px;font-size:24px}
+.utili p{font-size:15px;color:var(--m);margin:0 0 10px}
+.ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lu{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:12px 14px;border-radius:10px;background:var(--k);color:var(--w);text-decoration:none;border:2px solid var(--k)}
+.lu b{font-weight:900;font-style:italic;color:var(--y);font-size:17px;line-height:1.25}
+.lu span{font-size:14px;color:#dcdcd4;line-height:1.35}
+.lu:hover,.lu:focus-visible{background:#222;outline:3px solid var(--y);outline-offset:2px}
+.lu.tel{background:var(--y);color:var(--k)}.lu.tel b{color:var(--k)}.lu.tel span{color:#3a3a36}
+@media(max-width:600px){.ul{grid-template-columns:minmax(0,1fr)}}
+/* pagine di sezione */
+nav .menu{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav .menu a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:6px}
+nav .menu a:hover{background:#222}
+nav .menu a[aria-current=page]{background:var(--y);color:var(--k)}
+header .in,main{max-width:1180px}
+.crumb{font-size:14px;font-weight:700;margin:0 0 6px}.crumb a{text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{font:inherit;font-weight:900;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--k);background:var(--w);color:var(--k);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--k);color:var(--y)}
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px}
+.art{display:flex;flex-direction:column;gap:8px;background:var(--y);color:var(--k);border:3px solid var(--k);border-radius:14px;padding:20px;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.art:hover,.art:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--k);outline:none}
+.art .tag{align-self:flex-start;background:var(--k);color:var(--y);font-weight:900;font-size:13px;padding:2px 8px;border-radius:4px}
+.art h3{font-size:20px;font-weight:900;font-style:italic;margin:0;line-height:1.15}
+.art p{margin:0;font-size:15px}
+.art .when{margin-top:auto;font-weight:900;font-size:14px}
+.art[hidden]{display:none}
+.count{color:var(--m);font-size:15px;margin:22px 0 10px}
+.vuoto{background:var(--g);border-radius:14px;padding:18px 20px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.v{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--k)}
+.v .th{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#1a1a1a;border:3px solid var(--k)}
+.v img{width:100%;height:100%;object-fit:cover;display:block}
+.v .pl{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.65);display:grid;place-items:center}
+.v .pl::after{content:"";border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.v h3{font-size:15px;line-height:1.3;margin:0;font-weight:700}
+.v:hover .th,.v:focus-visible .th{outline:3px solid var(--y);outline-offset:2px}
+.altre{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+/* strumenti (generato) */
+.str{background:#0b0b0b;color:#fff;padding:30px max(5vw,16px) 34px;border-bottom:6px solid #FFD400}
+.str .in{max-width:1180px;margin:0 auto;display:block}
+.str h2{font-family:Montserrat,sans-serif;font-weight:900;font-style:italic;font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;color:#FFD400}
+.str .str-dek{margin:8px 0 18px;font-size:17px;font-weight:600;color:#e8e8e8}
+.str-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.str-g a{display:flex;align-items:center;gap:14px;background:#1c1c1c;border:2px solid #333;border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none;min-height:76px;transition:border-color .12s,transform .12s}
+.str-g a:hover,.str-g a:focus-visible{border-color:#FFD400;transform:translateY(-2px)}
+.str-g .em{font-size:32px;line-height:1;flex:none}
+.str-g b{display:block;font-weight:900;font-size:17px;line-height:1.25;color:#FFD400}
+.str-g small{display:block;font-size:14px;line-height:1.35;color:#d6d6d6;margin-top:3px}
+.str-g .go{margin-left:auto;flex:none;font-weight:900;font-size:22px;color:#FFD400}
+.str-g .nw{display:inline-block;background:#FFD400;color:#0b0b0b;font-size:11px;font-weight:900;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:2px}
+.str{scroll-margin-top:70px}
+@media(max-width:700px){.str{scroll-margin-top:200px}.str-g{grid-template-columns:1fr}}
+@media(max-width:600px){.hero .stage{display:none}}
+.str-all{display:inline-block;margin-top:18px;background:#FFD400;color:#0b0b0b;font-weight:900;font-size:17px;padding:13px 20px;border-radius:10px;text-decoration:none}
+/* fine strumenti */
+@media(max-width:700px){nav .menu{width:100%;margin-left:0}nav .menu a{padding:8px 10px;font-size:14px}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFD400">
+<link rel="icon" type="image/png" sizes="48x48" href="/icone/favicon-48.png">
+<link rel="apple-touch-icon" href="/icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trend Lampo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex,follow">
+<meta property="og:image" content="https://trendlampo.it/img/og/index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<nav aria-label="Sezioni">
+  <div class="in">
+    <a class="brand" href="/"><b>⚡ TREND</b> LAMPO</a>
+    <div class="menu">
+      <a href="/pensioni/">Pensioni</a>
+      <a href="/bonus/">Bonus e aiuti</a>
+      <a href="/economia/">Soldi e casa</a>
+      <a href="/auto-e-strade/">Auto e Strade</a>
+      <a href="/video.html">Video</a>
+      <a href="/calcolatori/" style="background:#FFD400;color:#0b0b0b;font-weight:900">🧮 Calcolatori</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="in">
+    <p class="crumb"><a href="/">Home</a> › Archivio</p>
+    <h1>Archivio</h1>
+    <p class="dek">Notizie passate o superate, tenute qui per chi le cerca. Per le regole di oggi usa le altre sezioni.</p>
+    <div class="chips" role="group" aria-label="Filtra per argomento" id="chips"><button type="button" aria-pressed="true" data-sub="">Tutto</button></div>
+  </div>
+</header>
+
+
+<main>
+  <p class="count" id="count">37 approfondimenti</p>
+  
+  <div class="arts" id="arts">
+      <a class="art" href="/approfondimenti/stipendio-conto-cointestato-stop-luglio-2027-pensione-no.html" data-sub="Lavoro">
+        <span class="tag">Soldi e casa · Lavoro</span>
+        <h3>Stipendio su conto cointestato: stop da luglio 2027, la pensione no</h3>
+        <p>Con la Manovra lo stipendio dovrà arrivare su un conto intestato solo a chi lavora. Pensioni, statali, colf e badanti per ora niente. Non è ancora legge: voto finale entro il 31 dicembre.</p>
+        <span class="when">21 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/influenza-2026-regione-per-regione-dati-iss.html" data-sub="Prevenzione">
+        <span class="tag">Salute · Prevenzione</span>
+        <h3>Influenza 2026 regione per regione: dove corre di più (dati ISS)</h3>
+        <p>Liguria e Campania in testa, ma in Italia i casi sono meno dell&#x27;anno scorso: 11,7 ogni 1.000 contro 15,2. La tabella con gli over 65.</p>
+        <span class="when">18 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/bonifici-fermi-natale-2026-date-bonifico-istantaneo.html" data-sub="Banca">
+        <span class="tag">Soldi e casa · Banca</span>
+        <h3>Bonifici fermi a Natale 2026: le date in cui il bonifico non parte</h3>
+        <p>Dal 25 al 27 dicembre e dall&#x27;1 al 3 gennaio il bonifico ordinario è fermo. L&#x27;istantaneo funziona sempre e costa uguale.</p>
+        <span class="when">17 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/scioperi-natale-2026-tregua-sciopero-italo-16-dicembre.html" data-sub="Scioperi e trasporti">
+        <span class="tag">Società · Scioperi e trasporti</span>
+        <h3>Scioperi Natale 2026: domani Italo, poi tregua fino al 7 gennaio</h3>
+        <p>Sciopero Italo il 16 dicembre, 23 ore dalle 3:00. Poi niente scioperi: treni e aerei dal 18 dicembre al 7 gennaio, bus e metro dal 17.</p>
+        <span class="when">15 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/pensione-media-2026-per-lavoro-dati-inps.html" data-sub="Pensioni">
+        <span class="tag">Soldi e casa · Pensioni</span>
+        <h3>Pensione media 2026: quanto prende chi faceva il tuo lavoro</h3>
+        <p>Un ex statale a 67 anni prende in media 2.899 € lordi al mese, un&#x27;ex agricoltrice 682 €. Senza contributi, l&#x27;assegno sociale: 507 €.</p>
+        <span class="when">12 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/diesel-benzina-prezzo-oggi-quanto-costa-il-pieno.html" data-sub="Prezzi e bollette">
+        <span class="tag">Soldi e casa · Prezzi e bollette</span>
+        <h3>Diesel benzina, prezzo oggi: quanto costa il pieno</h3>
+        <p>Il diesel costa 27,5 centesimi in più della benzina: su 50 litri quasi 14 euro. La tabella del pieno.</p>
+        <span class="when">12 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/clima-subtropicale-italia-temperature-citta-15-dicembre.html" data-sub="Meteo">
+        <span class="tag">Società · Meteo</span>
+        <h3>Clima subtropicale: i gradi nella tua città martedì 15</h3>
+        <p>Aria subtropicale da lunedì: ad Aosta 16 gradi, a Milano solo 7. Al Sud fino a 18. La tabella città per città.</p>
+        <span class="when">12 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/meteo-natale-2026-previsioni-tendenza-caldo-pioggia.html" data-sub="Meteo">
+        <span class="tag">Società · Meteo</span>
+        <h3>Meteo Natale 2026: più caldo del normale, ma piove</h3>
+        <p>Freddo fino al 14 dicembre, poi da 1 a 3 gradi sopra la norma. Più pioggia al Nord, neve in pianura quasi impossibile.</p>
+        <span class="when">11 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/concorso-docenti-2027-posti-per-regione-infanzia-primaria.html" data-sub="Scuola">
+        <span class="tag">Società · Scuola</span>
+        <h3>Concorso docenti 2027: i posti regione per regione</h3>
+        <p>Infanzia e primaria: 4.349 posti in Lombardia, zero in Campania, Lazio, Sicilia, Puglia e Calabria. La tabella completa.</p>
+        <span class="when">11 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/anagrafe-ferma-sabato-12-dicembre-carta-identita-certificati.html" data-sub="Servizi">
+        <span class="tag">Società · Servizi</span>
+        <h3>Anagrafe ferma sabato 12 dicembre: niente carta d&#x27;identità e certificati</h3>
+        <p>Dalle 8 alle 17 si ferma l&#x27;ANPR in tutta Italia per le 4 nuove province sarde. Uffici aperti ma senza servizi.</p>
+        <span class="when">11 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/lotteria-italia-2026-registrare-biglietto-entro-13-dicembre.html" data-sub="Consumi">
+        <span class="tag">Società · Consumi</span>
+        <h3>Lotteria Italia 2026: registra il biglietto entro il 13 dicembre</h3>
+        <p>Dal 21 al 27 dicembre i premi giornalieri di Affari Tuoi valgono 20.000 euro. Ecco come registrare il biglietto.</p>
+        <span class="when">11 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/concorso-docenti-2027-domande-dall-11-al-30-dicembre.html" data-sub="Scuola">
+        <span class="tag">Società · Scuola</span>
+        <h3>Concorso docenti 2027: domande dall&#x27;11 al 30 dicembre</h3>
+        <p>13.868 posti, 10.013 comuni e 3.855 di sostegno. Domanda su inPA con SPID, CIE o CNS.</p>
+        <span class="when">11 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/euro-digitale-accordo-ue-contanti-negozi.html" data-sub="Soldi e cripto">
+        <span class="tag">Soldi e casa · Soldi e cripto</span>
+        <h3>Euro digitale, c&#x27;è l&#x27;accordo: i negozi dovranno accettare i contanti</h3>
+        <p>Accordo politico Ue del 10 dicembre: funziona anche offline, conto base gratis, tetto fissato dalla BCE. Prova dal 2027, per tutti forse nel 2029. Non è ancora legge.</p>
+        <span class="when">10 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/sanremo-2027-big-annuncio-11-dicembre-rai1.html" data-sub="Spettacolo">
+        <span class="tag">Società · Spettacolo</span>
+        <h3>Sanremo 2027 Big: ecco i 25 cantanti in gara</h3>
+        <p>La lista ufficiale: 23 scelti da De Martino più Santamarea e Primogenito, passati ex aequo dalla finale dei giovani.</p>
+        <span class="when">10 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/semestre-filtro-medicina-2026-risultati-23-dicembre.html" data-sub="Scuola">
+        <span class="tag">Società · Scuola</span>
+        <h3>Semestre filtro Medicina 2026: risultati il 23 dicembre</h3>
+        <p>Primo appello il 10 dicembre, voti su Universitaly il 23. Secondo appello l&#x27;11 gennaio, graduatoria nazionale il 22 gennaio 2027.</p>
+        <span class="when">10 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/ex-ilva-decreto-legge-cassa-integrazione-12-dicembre.html" data-sub="Lavoro">
+        <span class="tag">Soldi e casa · Lavoro</span>
+        <h3>Ex Ilva, il decreto è legge: cassa integrazione il 12 dicembre</h3>
+        <p>L&#x27;INPS paga entro sabato 12 dicembre, poi entro il 12 di ogni mese. CIGS garantita fino al 30 giugno 2027 per fino a 8.622 lavoratori.</p>
+        <span class="when">10 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/stipendio-netto-2026-tabella-lordo-netto.html" data-sub="Lavoro">
+        <span class="tag">Soldi e casa · Lavoro</span>
+        <h3>Stipendio: quanto ti arriva davvero? La tabella dal lordo al netto</h3>
+        <p>Da 20.000 a 50.000 euro lordi all&#x27;anno: quanto arriva in banca ogni mese con le regole 2026. Con 30.000 euro, 1.848 al mese.</p>
+        <span class="when">8 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/carta-300-euro-over-75-manovra-2027.html" data-sub="Pensioni">
+        <span class="tag">Soldi e casa · Pensioni</span>
+        <h3>Over 75: carta da 300 euro per curarsi</h3>
+        <p>A chi spetta la carta sanitaria della Manovra 2027, cosa non si sa ancora e perché per ora non è legge.</p>
+        <span class="when">7 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/truffa-sms-addebito-996-euro-piacenza.html" data-sub="Truffe">
+        <span class="tag">Soldi e casa · Truffe</span>
+        <h3>SMS «addebito di 996 euro»? È una truffa</h3>
+        <p>Come funziona il raggiro del finto poliziotto e le 3 regole per non cascarci.</p>
+        <span class="when">7 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/assegno-unico-dicembre-2026-date.html" data-sub="Famiglia">
+        <span class="tag">Soldi e casa · Famiglia</span>
+        <h3>Assegno unico, a dicembre arriva prima: 16 e 17</h3>
+        <p>Le date INPS di dicembre, chi aspetta fine mese, niente tredicesima e l&#x27;ISEE da rinnovare entro il 31 dicembre.</p>
+        <span class="when">7 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/tredicesima-2026-netto-quando-arriva.html" data-sub="Lavoro">
+        <span class="tag">Soldi e casa · Lavoro</span>
+        <h3>Tredicesima: su 2.000 € te ne arrivano 1.400</h3>
+        <p>Contributi e IRPEF senza detrazioni: quanto resta davvero in busta, la tabella per stipendio e quando arriva a pensionati, statali e privati.</p>
+        <span class="when">6 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/scuole-chiuse-7-dicembre-2026-ponte-immacolata-regioni.html" data-sub="Scuola">
+        <span class="tag">Società · Scuola</span>
+        <h3>Domani scuole chiuse? Le regioni con il ponte del 7 dicembre</h3>
+        <p>Lezioni sospese lunedì 7 in 11 regioni e nelle province di Trento e Bolzano. L&#x27;elenco completo con i dati del Ministero.</p>
+        <span class="when">6 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/incidente-frosinone-mare-sonnino-ferrari-alfa-romeo.html" data-sub="Cronaca">
+        <span class="tag">Società · Cronaca</span>
+        <h3>Frontale sulla Frosinone-Mare: muore un 35enne</h3>
+        <p>Ferrari 348 contro Alfa Romeo Spider sulla SS699 a Sonnino. Morto Alessandro Colasanti, grave il passeggero. Cause da chiarire.</p>
+        <span class="when">6 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/antonelli-gp-abu-dhabi-2026-orari-tv8-griglia.html" data-sub="Formula 1">
+        <span class="tag">Sport · Formula 1</span>
+        <h3>Antonelli chiude il Mondiale sul podio: com&#x27;è finito il GP di Abu Dhabi</h3>
+        <p>Vince Verstappen, Piastri 2°, Kimi 3°: chiude da campione con 442 punti e 10 vittorie. Ferrari 6ª e 7ª.</p>
+        <span class="when">6 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/kiyosaki-vende-tutte-le-criptovalute-allarme-ia.html" data-sub="Soldi e cripto">
+        <span class="tag">Soldi e casa · Soldi e cripto</span>
+        <h3>Kiyosaki vende tutte le criptovalute: &quot;Sono fuori al 100%&quot;</h3>
+        <p>L&#x27;autore di &quot;Padre ricco, padre povero&quot; esce dalle cripto per paura degli attacchi con l&#x27;IA. Bitcoin a circa 44.000 dollari. Le critiche e come evitare le truffe.</p>
+        <span class="when">6 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/condono-edilizio-2027-silenzio-assenso.html" data-sub="Casa e tasse">
+        <span class="tag">Soldi e casa · Casa e tasse</span>
+        <h3>Condono edilizio 2027: cosa prevede l&#x27;accordo e cosa cambia</h3>
+        <p>Vecchie domande del 1985, 1994 e 2003: Comuni entro il 31 dicembre 2028, poi silenzio-assenso. Costo medio 2.022 euro. Non è ancora legge.</p>
+        <span class="when">5 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/garlasco-garofano-indagato-false-informazioni-pm.html" data-sub="Cronaca">
+        <span class="tag">Società · Cronaca</span>
+        <h3>Garlasco, indagato anche il generale Garofano</h3>
+        <p>L&#x27;ex comandante del RIS di Parma iscritto per false informazioni ai pm, dopo il tenente colonnello Marino. Lui: &quot;Nessun avviso&quot;. Cosa sappiamo e cosa no.</p>
+        <span class="when">5 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/gratta-e-vinci-probabilita-miliardario.html" data-sub="Soldi e cripto">
+        <span class="tag">Soldi e casa · Soldi e cripto</span>
+        <h3>Gratta e Vinci: la matematica che nessuno ti dice</h3>
+        <p>A Fondi 500.000 euro con il Miliardario da 5 euro. Ma il premio esce 1 volta su 6 milioni e su 100 euro giocati ne tornano 73: i numeri ufficiali ADM.</p>
+        <span class="when">5 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/imu-saldo-16-dicembre-2026-calcolatrice.html" data-sub="Casa e tasse">
+        <span class="tag">Soldi e casa · Casa e tasse</span>
+        <h3>Saldo IMU entro il 16 dicembre: chi paga, chi no e quanto</h3>
+        <p>Prima casa esente (tranne A/1, A/8, A/9), sotto 12 euro non si paga, –25% a canone concordato. Con la calcolatrice per sapere quanto ti resta da pagare.</p>
+        <span class="when">5 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/atreju-2026-programma-giorno-per-giorno.html" data-sub="Politica">
+        <span class="tag">Società · Politica</span>
+        <h3>Atreju 2026: il programma giorno per giorno, chi parla e di cosa</h3>
+        <p>Al Circo Massimo dal 4 al 13 dicembre, ingresso gratuito. Meloni sabato 5 alle 18; tra gli ospiti anche Conte, Renzi, Calenda e Magi. Tutti gli orari.</p>
+        <span class="when">4 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/bitcoin-allarme-nsa-crittografia-truffe.html" data-sub="Soldi e cripto">
+        <span class="tag">Soldi e casa · Soldi e cripto</span>
+        <h3>Bitcoin al minimo da 2 anni dopo l&#x27;allarme su IA e crittografia: c&#x27;è pericolo?</h3>
+        <p>L&#x27;NSA avverte su IA e computer quantistici, Bitcoin a -12% in 24 ore. Nessun attacco reso pubblico, Binance: fondi al sicuro. Occhio ai finti wallet anti-quantistici.</p>
+        <span class="when">4 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/musetti-australian-open-2027-testa-di-serie.html" data-sub="Tennis">
+        <span class="tag">Sport · Tennis</span>
+        <h3>Sinner salta l&#x27;Australian Open 2027 e ora rischia anche Musetti</h3>
+        <p>Musetti è n. 27 con 1.785 punti e a gennaio difende i 165 della finale di Hong Kong. Se scende oltre il n. 33 non sarà testa di serie a Melbourne.</p>
+        <span class="when">4 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/sarov-incidente-centro-nucleare.html" data-sub="Esteri">
+        <span class="tag">Mondo · Esteri</span>
+        <h3>Incidente nel centro nucleare russo di Sarov: cosa sappiamo</h3>
+        <p>Incendio in un reparto non nucleare, 5 vittime secondo le autorità russe. Radiazioni nella norma secondo Mosca. Sarov è a oltre 2.500 km dall&#x27;Italia.</p>
+        <span class="when">4 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/bonus-mamme-2026-domanda-31-dicembre.html" data-sub="Bonus">
+        <span class="tag">Soldi e casa · Bonus</span>
+        <h3>Bonus mamme 2026: fino a 720 euro, ma va chiesto entro il 31 dicembre</h3>
+        <p>60 euro per ogni mese di lavoro alle lavoratrici con almeno 2 figli e reddito fino a 40.000 euro. Non è automatico: va chiesto all&#x27;INPS.</p>
+        <span class="when">3 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/eduscopio-2026-napoli.html" data-sub="Scuola">
+        <span class="tag">Società · Scuola</span>
+        <h3>Eduscopio 2026: le scuole migliori di Napoli e provincia</h3>
+        <p>Sannazaro primo tra i classici in città, Convitto Vittorio Emanuele II tra gli scientifici. In provincia vince il Pitagora di Pozzuoli.</p>
+        <span class="when">3 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/sigarette-aumenti-dicembre-2026.html" data-sub="Prezzi e bollette">
+        <span class="tag">Soldi e casa · Prezzi e bollette</span>
+        <h3>Sigarette e tabacco: aumenti fino a 50 centesimi, ecco quali</h3>
+        <p>Nuovo listino dei Monopoli dal 26 novembre: Nuso +50 centesimi, Yesmoke e Chiaravalle da +10 a +30. Le altre marche non cambiano.</p>
+        <span class="when">3 dicembre 2026 · Leggi →</span>
+      </a>
+      <a class="art" href="/approfondimenti/tumore-pancreas-daraxonrasib-aifa.html" data-sub="Farmaci">
+        <span class="tag">Salute · Farmaci</span>
+        <h3>Tumore al pancreas: via libera dell&#x27;Aifa al daraxonrasib, gratis in tutta Italia</h3>
+        <p>Per chi ha un tumore al pancreas metastatico già trattato con chemioterapia. Sopravvivenza mediana da 6,6 a 13,2 mesi nello studio.</p>
+        <span class="when">3 dicembre 2026 · Leggi →</span>
+      </a>
+  </div>
+
+  
+
+  <h2>Le altre sezioni</h2>
+  <div class="altre"><a class="btn l" href="/pensioni/">Pensioni</a><a class="btn l" href="/bonus/">Bonus e aiuti</a><a class="btn l" href="/economia/">Soldi e casa</a><a class="btn l" href="/auto-e-strade/">Auto e Strade</a></div>
+</main>
+
+<footer>
+  <div class="in">
+    <span><strong style="color:#fff;font-style:italic">⚡ TREND LAMPO</strong> · La notizia che ti serve, in un lampo.</span>
+    <span><a href="/privacy/">Privacy e cookie</a> · <a href="/chi-siamo/">Chi siamo</a> · <a href="/archivio/">Archivio</a> · <a href="/">trendlampo.it</a></span>
+  </div>
+</footer>
+<script>
+{
+  const chips=document.getElementById('chips'),cards=[...document.querySelectorAll('#arts .art')],count=document.getElementById('count');
+  function show(sub){
+    let n=0;
+    cards.forEach(c=>{const ok=!sub||c.dataset.sub===sub;c.hidden=!ok;if(ok)n++;});
+    chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sub===sub)));
+    count.textContent=n+(n===1?' approfondimento':' approfondimenti')+(sub?' su '+sub:'');
+  }
+  chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const sub=b.dataset.sub;history.replaceState(null,'',sub?'#'+encodeURIComponent(sub):location.pathname);show(sub);});
+  try{const h=decodeURIComponent(location.hash.slice(1));if(h&&[...chips.querySelectorAll('button')].some(b=>b.dataset.sub===h))show(h);}catch(err){}
+}
+</script>
+<script src="/app.js" defer></script>
+<script data-goatcounter="https://trendlampo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
