@@ -1,5 +1,5 @@
 // Trend Lampo – service worker: pagine sempre aggiornate dalla rete, copia salvata se manca la connessione
-const CACHE = 'trendlampo-v2';
+const CACHE = 'trendlampo-v3';
 const BASE = ['/', '/video.html', '/offline.html', '/icone/icona-192.png', '/icone/icona-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
